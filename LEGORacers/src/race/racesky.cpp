@@ -743,35 +743,34 @@ void RaceSkyState::ModelBuilder::BuildSphere(Params* p_params)
 // FUNCTION: LEGORACERS 0x004910e0
 LegoU32 RaceSkyState::ModelBuilder::BuildSeamedSphere(Params* p_params)
 {
+	Params* params = p_params;
 	LegoU32 triangleIndex = 0;
-	LegoFloat angleStep = 6.2831855f / static_cast<LegoFloat>(static_cast<LegoS32>(p_params->m_segmentCount));
+	LegoFloat angleStep = 6.2831855f / static_cast<LegoFloat>(static_cast<LegoS32>(params->m_segmentCount));
 	LegoU32 ringCount;
-	if (p_params->m_hemisphere) {
+	if (params->m_hemisphere) {
 		ringCount = 1 - static_cast<LegoS32>(g_raceSkyNegativeHalfPi / angleStep);
 	}
 	else {
-		ringCount = (p_params->m_segmentCount >> 1) - 1;
+		ringCount = (params->m_segmentCount >> 1) - 1;
 	}
 
-	LegoU32 vertexCount =
-		static_cast<LegoU32>(ringCount + 2) * p_params->m_segmentCount + static_cast<LegoU32>(ringCount);
-	LegoU32 triangleCount = static_cast<LegoU32>(ringCount) * p_params->m_segmentCount * 2;
-	if (!p_params->m_hasTopCap) {
-		vertexCount -= p_params->m_segmentCount;
-		triangleCount -= p_params->m_segmentCount;
+	LegoU32 vertexCount = (ringCount + 2) * params->m_segmentCount + ringCount;
+	LegoU32 triangleCount = ringCount * params->m_segmentCount * 2;
+	if (!params->m_hasTopCap) {
+		vertexCount -= params->m_segmentCount;
+		triangleCount -= params->m_segmentCount;
 	}
-	if (!p_params->m_hasBottomCap) {
-		vertexCount -= p_params->m_segmentCount;
-		triangleCount -= p_params->m_segmentCount;
+	if (!params->m_hasBottomCap) {
+		vertexCount -= params->m_segmentCount;
+		triangleCount -= params->m_segmentCount;
 	}
 
-	LegoU32 groupCount = static_cast<LegoU32>(ringCount) * 2 + 6;
-	p_params->m_model
-		->Allocate(p_params->m_renderer, p_params->m_vertexType, vertexCount, triangleCount, groupCount, 1);
+	LegoU32 groupCount = ringCount * 2 + 6;
+	params->m_model->Allocate(params->m_renderer, params->m_vertexType, vertexCount, triangleCount, groupCount, 1);
 
 	LegoU32 second;
 	LegoU32 third;
-	if (p_params->m_reverseWinding) {
+	if (params->m_reverseWinding) {
 		second = 2;
 		third = 1;
 	}
@@ -781,7 +780,7 @@ LegoU32 RaceSkyState::ModelBuilder::BuildSeamedSphere(Params* p_params)
 	}
 	LegoFloat textureHalfStep =
 		1.0f /
-		((((((((((((((((static_cast<LegoFloat>(static_cast<LegoS32>(p_params->m_segmentCount)) * 2.0f))))))))))))))));
+		((((((((((((((((static_cast<LegoFloat>(static_cast<LegoS32>(params->m_segmentCount)) * 2.0f))))))))))))))));
 	ColorRGBA color;
 	color.m_red = 0xff;
 	color.m_grn = 0xff;
@@ -791,24 +790,24 @@ LegoU32 RaceSkyState::ModelBuilder::BuildSeamedSphere(Params* p_params)
 	GolVec3 position;
 	GolVec3 normal;
 	GdbVertexArray* vertices;
-	p_params->m_model->GetVertexArray(&vertices);
+	params->m_model->GetVertexArray(&vertices);
 	LegoU32 vertexIndex = 0;
 	LegoU32 segment;
 	LegoFloat segmentAngle;
-	if (p_params->m_hasTopCap) {
-		position.m_x = p_params->m_origin.m_x;
-		position.m_y = p_params->m_origin.m_y;
-		position.m_z = p_params->m_radius + p_params->m_origin.m_z;
+	if (params->m_hasTopCap) {
+		position.m_x = params->m_origin.m_x;
+		position.m_y = params->m_origin.m_y;
+		position.m_z = params->m_radius + params->m_origin.m_z;
 		normal.m_x = 0.0f;
 		normal.m_y = 0.0f;
 		normal.m_z = 1.0f;
 		segmentAngle = 0.0f;
-		for (; vertexIndex < p_params->m_segmentCount; vertexIndex++) {
+		for (; vertexIndex < params->m_segmentCount; vertexIndex++) {
 			vertices->SetPosition(vertexIndex, position);
-			if (p_params->m_vertexType == Params::c_vertexColored) {
+			if (params->m_vertexType == Params::c_vertexColored) {
 				vertices->SetColor(vertexIndex, color);
 			}
-			else if (p_params->m_vertexType == Params::c_vertexLit) {
+			else if (params->m_vertexType == Params::c_vertexLit) {
 				vertices->SetNormal(vertexIndex, normal);
 			}
 			textureCoordinate.m_x = segmentAngle * g_raceSkyInverseTwoPi + textureHalfStep;
@@ -821,26 +820,26 @@ LegoU32 RaceSkyState::ModelBuilder::BuildSeamedSphere(Params* p_params)
 	LegoFloat ringAngle = angleStep;
 	LegoU32 ring;
 	for (ring = 0; ring < ringCount; ring++) {
-		if (p_params->m_hemisphere && ring == ringCount - 1) {
+		if (params->m_hemisphere && ring == ringCount - 1) {
 			ringAngle = 1.5707964f;
 		}
-		position.m_z = static_cast<LegoFloat>(::cos(ringAngle)) * p_params->m_radius + p_params->m_origin.m_z;
-		LegoFloat radius = static_cast<LegoFloat>(::sin(ringAngle)) * p_params->m_radius;
+		position.m_z = static_cast<LegoFloat>(::cos(ringAngle)) * params->m_radius + params->m_origin.m_z;
+		LegoFloat radius = static_cast<LegoFloat>(::sin(ringAngle)) * params->m_radius;
 		segmentAngle = 0.0f;
-		for (segment = 0; segment < p_params->m_segmentCount + 1; segment++) {
-			if (segment < p_params->m_segmentCount) {
-				position.m_x = static_cast<LegoFloat>(::cos(segmentAngle)) * radius + p_params->m_origin.m_x;
-				position.m_y = static_cast<LegoFloat>(::sin(segmentAngle)) * radius + p_params->m_origin.m_y;
+		for (segment = 0; segment < params->m_segmentCount + 1; segment++) {
+			if (segment < params->m_segmentCount) {
+				position.m_x = static_cast<LegoFloat>(::cos(segmentAngle)) * radius + params->m_origin.m_x;
+				position.m_y = static_cast<LegoFloat>(::sin(segmentAngle)) * radius + params->m_origin.m_y;
 				segmentAngle += angleStep;
 				vertices->SetPosition(vertexIndex, position);
-				normal.m_x = position.m_x - p_params->m_origin.m_x;
-				normal.m_y = position.m_y - p_params->m_origin.m_y;
-				normal.m_z = position.m_z - p_params->m_origin.m_z;
+				normal.m_x = position.m_x - params->m_origin.m_x;
+				normal.m_y = position.m_y - params->m_origin.m_y;
+				normal.m_z = position.m_z - params->m_origin.m_z;
 				GolMath::NormalizeVector3(normal, &normal);
-				if (p_params->m_vertexType == Params::c_vertexColored) {
+				if (params->m_vertexType == Params::c_vertexColored) {
 					vertices->SetColor(vertexIndex, color);
 				}
-				else if (p_params->m_vertexType == Params::c_vertexLit) {
+				else if (params->m_vertexType == Params::c_vertexLit) {
 					vertices->SetNormal(vertexIndex, normal);
 				}
 				textureCoordinate.m_x = (segmentAngle - angleStep) * g_raceSkyInverseTwoPi;
@@ -849,13 +848,13 @@ LegoU32 RaceSkyState::ModelBuilder::BuildSeamedSphere(Params* p_params)
 				vertexIndex++;
 			}
 			else {
-				vertices->GetPosition(vertexIndex - p_params->m_segmentCount, &position);
-				vertices->GetColor(vertexIndex - p_params->m_segmentCount, &color);
-				vertices->GetNormal(vertexIndex - p_params->m_segmentCount, &normal);
-				vertices->GetTextureCoordinate(vertexIndex - p_params->m_segmentCount, &textureCoordinate);
+				vertices->GetPosition(vertexIndex - params->m_segmentCount, &position);
+				vertices->GetColor(vertexIndex - params->m_segmentCount, &color);
+				vertices->GetNormal(vertexIndex - params->m_segmentCount, &normal);
+				vertices->GetTextureCoordinate(vertexIndex - params->m_segmentCount, &textureCoordinate);
 				textureCoordinate.m_x = 1.0f;
 				vertices->SetPosition(vertexIndex, position);
-				if (p_params->m_vertexType == Params::c_vertexColored) {
+				if (params->m_vertexType == Params::c_vertexColored) {
 					vertices->SetColor(vertexIndex, color);
 				}
 				else {
@@ -868,25 +867,25 @@ LegoU32 RaceSkyState::ModelBuilder::BuildSeamedSphere(Params* p_params)
 		ringAngle += angleStep;
 	}
 
-	if (p_params->m_hasBottomCap) {
-		position.m_x = p_params->m_origin.m_x;
-		position.m_y = p_params->m_origin.m_y;
-		if (p_params->m_hemisphere) {
-			position.m_z = p_params->m_origin.m_z;
+	if (params->m_hasBottomCap) {
+		position.m_x = params->m_origin.m_x;
+		position.m_y = params->m_origin.m_y;
+		if (params->m_hemisphere) {
+			position.m_z = params->m_origin.m_z;
 		}
 		else {
-			position.m_z = p_params->m_origin.m_z - p_params->m_radius;
+			position.m_z = params->m_origin.m_z - params->m_radius;
 		}
 		normal.m_x = 0.0f;
 		normal.m_y = 0.0f;
 		normal.m_z = -1.0f;
 		segmentAngle = 0.0f;
-		for (segment = 0; segment < p_params->m_segmentCount; segment++) {
+		for (segment = 0; segment < params->m_segmentCount; segment++) {
 			vertices->SetPosition(vertexIndex, position);
-			if (p_params->m_vertexType == Params::c_vertexColored) {
+			if (params->m_vertexType == Params::c_vertexColored) {
 				vertices->SetColor(vertexIndex, color);
 			}
-			else if (p_params->m_vertexType == Params::c_vertexLit) {
+			else if (params->m_vertexType == Params::c_vertexLit) {
 				vertices->SetNormal(vertexIndex, normal);
 			}
 			textureCoordinate.m_x = segmentAngle * g_raceSkyInverseTwoPi + textureHalfStep;
@@ -897,91 +896,87 @@ LegoU32 RaceSkyState::ModelBuilder::BuildSeamedSphere(Params* p_params)
 		}
 	}
 
-	p_params->m_model->AddFlagsWithBounds(1, FALSE);
+	params->m_model->AddFlagsWithBounds(1, FALSE);
 	LegoU32 groupIndex = 0;
-	p_params->m_model->GetMutableGroups()[groupIndex++] = 0x80000000;
-	if (p_params->m_absoluteIndexArray != NULL) {
-		p_params->m_absoluteIndexArray->Allocate(triangleCount);
+	params->m_model->GetMutableGroups()[groupIndex++] = 0x80000000;
+	if (params->m_absoluteIndexArray) {
+		params->m_absoluteIndexArray->Allocate(triangleCount);
 	}
 	GdbModelIndexArrayBase* indexArrayBase;
-	p_params->m_model->GetIndexArrayInto(&indexArrayBase);
+	params->m_model->GetIndexArrayInto(&indexArrayBase);
 	GdbModelIndexArray* indices = static_cast<GdbModelIndexArray*>(indexArrayBase);
 	LegoU8 triangle[3];
 	LegoU32 scratchStart = 0;
-	if (p_params->m_hasTopCap) {
-		scratchStart = p_params->m_segmentCount * 2 + 1;
-		p_params->m_model->GetMutableGroups()[groupIndex++] = ((p_params->m_segmentCount * 2) & 0x3f) << 16;
-		p_params->m_model->GetMutableGroups()[groupIndex++] = ((p_params->m_segmentCount & 0x7f) << 16) | 0x20000000;
-		for (segment = 0; segment < p_params->m_segmentCount; segment++) {
+	if (params->m_hasTopCap) {
+		scratchStart = params->m_segmentCount * 2 + 1;
+		params->m_model->GetMutableGroups()[groupIndex++] = ((params->m_segmentCount * 2) & 0x3f) << 16;
+		params->m_model->GetMutableGroups()[groupIndex++] = ((params->m_segmentCount & 0x7f) << 16) | 0x20000000;
+		for (segment = 0; segment < params->m_segmentCount; segment++) {
 			triangle[0] = static_cast<LegoU8>(segment);
-			triangle[second] = static_cast<LegoU8>(triangle[0] + p_params->m_segmentCount);
+			triangle[second] = static_cast<LegoU8>(triangle[0] + params->m_segmentCount);
 			triangle[third] = static_cast<LegoU8>(triangle[second] + 1);
-			if (p_params->m_absoluteIndexArray != NULL) {
-				p_params->m_absoluteIndexArray
-					->SetTriangleIndices(triangleIndex, triangle[0], triangle[1], triangle[2]);
+			if (params->m_absoluteIndexArray) {
+				params->m_absoluteIndexArray->SetTriangleIndices(triangleIndex, triangle[0], triangle[1], triangle[2]);
 			}
 			indices->SetTriangleIndices(triangleIndex++, triangle[0], triangle[1], triangle[2]);
 		}
 	}
-	if (p_params->m_hasBottomCap) {
-		if (scratchStart + p_params->m_segmentCount * 2 + 1 > 64) {
+	if (params->m_hasBottomCap) {
+		if (scratchStart + params->m_segmentCount * 2 + 1 > 64) {
 			scratchStart = 0;
 		}
-		LegoU32 first = (p_params->m_segmentCount + 1) * (ringCount - 1);
-		if (p_params->m_hasTopCap) {
-			first += p_params->m_segmentCount;
+		LegoU32 first = (params->m_segmentCount + 1) * (ringCount - 1);
+		if (params->m_hasTopCap) {
+			first += params->m_segmentCount;
 		}
-		p_params->m_model->GetMutableGroups()[groupIndex++] =
-			((scratchStart & 0x3f) << 22) | (((p_params->m_segmentCount * 2) & 0x3f) << 16) | (first & 0xffff);
-		p_params->m_model->GetMutableGroups()[groupIndex++] =
-			((p_params->m_segmentCount & 0x7f) << 16) | 0x20000000 | (triangleIndex & 0xffff);
+		params->m_model->GetMutableGroups()[groupIndex++] =
+			((scratchStart & 0x3f) << 22) | (((params->m_segmentCount * 2) & 0x3f) << 16) | (first & 0xffff);
+		params->m_model->GetMutableGroups()[groupIndex++] =
+			((params->m_segmentCount & 0x7f) << 16) | 0x20000000 | (triangleIndex & 0xffff);
 		LegoU32 indexOffset = scratchStart - first;
-		for (segment = 1; segment <= p_params->m_segmentCount; segment++) {
-			triangle[0] = static_cast<LegoU8>(segment + first + p_params->m_segmentCount);
+		for (segment = 1; segment <= params->m_segmentCount; segment++) {
+			triangle[0] = static_cast<LegoU8>(segment + first + params->m_segmentCount);
 			triangle[third] = static_cast<LegoU8>(segment + first - 1);
 			triangle[second] = static_cast<LegoU8>(triangle[third] + 1);
-			if (p_params->m_absoluteIndexArray != NULL) {
-				p_params->m_absoluteIndexArray
-					->SetTriangleIndices(triangleIndex, triangle[0], triangle[1], triangle[2]);
+			if (params->m_absoluteIndexArray) {
+				params->m_absoluteIndexArray->SetTriangleIndices(triangleIndex, triangle[0], triangle[1], triangle[2]);
 			}
 			triangle[0] += static_cast<LegoU8>(indexOffset);
 			triangle[second] += static_cast<LegoU8>(indexOffset);
 			triangle[third] += static_cast<LegoU8>(indexOffset);
 			indices->SetTriangleIndices(triangleIndex++, triangle[0], triangle[1], triangle[2]);
 		}
-		scratchStart += p_params->m_segmentCount * 2 + 1;
+		scratchStart += params->m_segmentCount * 2 + 1;
 	}
 	for (ring = 1; ring < ringCount; ring++) {
-		if (scratchStart + (p_params->m_segmentCount + 1) * 2 > 64) {
+		if (scratchStart + (params->m_segmentCount + 1) * 2 > 64) {
 			scratchStart = 0;
 		}
-		LegoU32 first = (ring - 1) * (p_params->m_segmentCount + 1);
-		if (p_params->m_hasTopCap) {
-			first += p_params->m_segmentCount;
+		LegoU32 first = (ring - 1) * (params->m_segmentCount + 1);
+		if (params->m_hasTopCap) {
+			first += params->m_segmentCount;
 		}
-		p_params->m_model->GetMutableGroups()[groupIndex++] =
-			((scratchStart & 0x3f) << 22) | (((p_params->m_segmentCount * 2 + 1) & 0x3f) << 16) | (first & 0xffff);
-		p_params->m_model->GetMutableGroups()[groupIndex++] =
-			(((p_params->m_segmentCount * 2) & 0x7f) << 16) | 0x20000000 | (triangleIndex & 0xffff);
+		params->m_model->GetMutableGroups()[groupIndex++] =
+			((scratchStart & 0x3f) << 22) | (((params->m_segmentCount * 2 + 1) & 0x3f) << 16) | (first & 0xffff);
+		params->m_model->GetMutableGroups()[groupIndex++] =
+			(((params->m_segmentCount * 2) & 0x7f) << 16) | 0x20000000 | (triangleIndex & 0xffff);
 		LegoU32 indexOffset = scratchStart - first;
-		for (segment = 0; segment < p_params->m_segmentCount; segment++) {
+		for (segment = 0; segment < params->m_segmentCount; segment++) {
 			triangle[0] = static_cast<LegoU8>(first + segment);
-			triangle[second] = static_cast<LegoU8>(triangle[0] + p_params->m_segmentCount + 1);
+			triangle[second] = static_cast<LegoU8>(triangle[0] + params->m_segmentCount + 1);
 			triangle[third] = static_cast<LegoU8>(triangle[second] + 1);
-			if (p_params->m_absoluteIndexArray != NULL) {
-				p_params->m_absoluteIndexArray
-					->SetTriangleIndices(triangleIndex, triangle[0], triangle[1], triangle[2]);
+			if (params->m_absoluteIndexArray) {
+				params->m_absoluteIndexArray->SetTriangleIndices(triangleIndex, triangle[0], triangle[1], triangle[2]);
 			}
 			triangle[0] += static_cast<LegoU8>(indexOffset);
 			triangle[second] += static_cast<LegoU8>(indexOffset);
 			triangle[third] += static_cast<LegoU8>(indexOffset);
 			indices->SetTriangleIndices(triangleIndex++, triangle[0], triangle[1], triangle[2]);
 			triangle[0] = static_cast<LegoU8>(first + segment);
-			triangle[second] = static_cast<LegoU8>(triangle[0] + p_params->m_segmentCount + 2);
+			triangle[second] = static_cast<LegoU8>(triangle[0] + params->m_segmentCount + 2);
 			triangle[third] = static_cast<LegoU8>(triangle[0] + 1);
-			if (p_params->m_absoluteIndexArray != NULL) {
-				p_params->m_absoluteIndexArray
-					->SetTriangleIndices(triangleIndex, triangle[0], triangle[1], triangle[2]);
+			if (params->m_absoluteIndexArray) {
+				params->m_absoluteIndexArray->SetTriangleIndices(triangleIndex, triangle[0], triangle[1], triangle[2]);
 			}
 			triangle[0] += static_cast<LegoU8>(indexOffset);
 			triangle[second] += static_cast<LegoU8>(indexOffset);
@@ -989,8 +984,8 @@ LegoU32 RaceSkyState::ModelBuilder::BuildSeamedSphere(Params* p_params)
 			indices->SetTriangleIndices(triangleIndex++, triangle[0], triangle[1], triangle[2]);
 		}
 	}
-	p_params->m_model->GetMutableGroups()[groupIndex] = 0xc0000000;
-	p_params->m_model->AddFlags(1);
+	params->m_model->GetMutableGroups()[groupIndex] = 0xc0000000;
+	params->m_model->AddFlags(1);
 
 	return vertexCount;
 }

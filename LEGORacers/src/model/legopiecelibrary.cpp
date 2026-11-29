@@ -286,7 +286,7 @@ void LegoPieceLibrary::GetTextureCoordinate(LegoS32 p_index, LegoFloat* p_u, Leg
 }
 
 // FUNCTION: LEGORACERS 0x0049ee30
-LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
+void LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 {
 	GolFileParser* parser;
 	if (p_binary) {
@@ -493,8 +493,6 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 	if (m_maxLowPieceOffset < lowPieceOffset) {
 		m_maxLowPieceOffset = lowPieceOffset;
 	}
-
-	return lowPieceOffset;
 }
 
 // FUNCTION: LEGORACERS 0x0049f410

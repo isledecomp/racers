@@ -106,7 +106,7 @@ public:
 	static LegoS32 ReadBracketedCountAndLeftCurly(GolFileParser* p_parser);
 
 	void Destroy();
-	LegoS32 Load(const LegoChar* p_filename, undefined4 p_binary);
+	void Load(const LegoChar* p_filename, undefined4 p_binary);
 	LegoBool32 IsOriginPosition(LegoS32 p_index) const;
 	void GetPosition(LegoS32 p_index, LegoFloat* p_x, LegoFloat* p_y, LegoFloat* p_z) const;
 	void GetTextureCoordinate(LegoS32 p_index, LegoFloat* p_u, LegoFloat* p_v) const;

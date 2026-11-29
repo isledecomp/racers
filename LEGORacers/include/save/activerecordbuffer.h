@@ -27,6 +27,7 @@ public:
 	void SetSelectedRecord(LegoU32 p_index, SaveRecordList::Record* p_record) { m_selectedRecords[p_index] = p_record; }
 
 private:
+	friend class MenuManager;
 	friend class NewRacerScreen;
 
 	LegoU32 m_selectedRecordCount;                // 0x244

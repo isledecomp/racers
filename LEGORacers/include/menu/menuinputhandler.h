@@ -23,6 +23,8 @@ public:
 	LegoBool32 HasKeyboard() const;
 
 private:
+	friend class MenuManager;
+
 	void MapAllJoystickButtons();
 
 	InputManager* m_inputManager;               // 0x000

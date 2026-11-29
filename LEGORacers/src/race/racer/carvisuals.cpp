@@ -533,9 +533,7 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 
 		SoundVector position;
 		GolVec3 velocity = m_racerPhysics->m_velocity;
-		velocity.m_x *= 0.6f;
-		velocity.m_y *= 0.6f;
-		velocity.m_z *= 0.6f;
+		GolMath::ScaleVector3(&velocity, 0.6f, &velocity);
 
 		for (LegoS32 particleIndex = 0; particleIndex < 4; particleIndex++) {
 			if (m_wheelParticles[particleIndex]) {
@@ -560,10 +558,11 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 			LegoU32 state = m_racer->m_physics.m_contactCount;
 			if (m_lastGroundedWheelCount < state) {
 				m_flags &= ~c_flagAirborne;
+				state -= m_lastGroundedWheelCount;
 
 				m_carEntity->GetPosition(&position);
 
-				switch (state - m_lastGroundedWheelCount) {
+				switch (state) {
 				case 1:
 					m_racer->m_soundSource->PlaySpatialSoundById(
 						0x3f,

@@ -1044,6 +1044,20 @@ done:
 	return;
 }
 
+inline LegoFloat DotVectors(const GolVec3& p_left, const GolVec3& p_right)
+{
+	LegoFloat result = p_left.m_z;
+	LegoFloat z = p_right.m_z;
+	result *= z;
+	LegoFloat y = p_left.m_y;
+	LegoFloat rightY = p_right.m_y;
+	y *= rightY;
+	result += y;
+	result += p_left.m_x * p_right.m_x;
+
+	return result;
+}
+
 // FUNCTION: LEGORACERS 0x0043f1e0
 void CarVisuals::UpdateSkidMarks(LegoU32 p_elapsedMs)
 {
@@ -1062,15 +1076,17 @@ void CarVisuals::UpdateSkidMarks(LegoU32 p_elapsedMs)
 					flags |= c_wheelSkidGrounded;
 					m_wheelSkidFlags[i] = flags;
 				}
-				else if (!(m_racerPhysics->m_wheelProbes[i].m_flags & RacerPhysics::WheelProbe::c_flagContact)) {
-					m_wheelAirTimers[i] += p_elapsedMs;
-					if (m_wheelAirTimers[i] > 150) {
-						m_wheelSkidFlags[i] &= ~c_wheelSkidGrounded;
+				else {
+					if (!(m_racerPhysics->m_wheelProbes[i].m_flags & RacerPhysics::WheelProbe::c_flagContact)) {
+						m_wheelAirTimers[i] += p_elapsedMs;
+						if (m_wheelAirTimers[i] > 150) {
+							m_wheelSkidFlags[i] &= ~c_wheelSkidGrounded;
+							m_wheelAirTimers[i] = 0;
+						}
+					}
+					else {
 						m_wheelAirTimers[i] = 0;
 					}
-				}
-				else {
-					m_wheelAirTimers[i] = 0;
 				}
 			}
 			else {
@@ -1100,7 +1116,7 @@ void CarVisuals::UpdateSkidMarks(LegoU32 p_elapsedMs)
 		GolVec3 slipDirection = m_racerPhysics->m_velocityDirection;
 		GolVec3 side;
 		m_carEntity->GetOrientationRow1(&side);
-		LegoFloat dot = GOLVECTOR3_DOT(side, slipDirection);
+		LegoFloat dot = DotVectors(slipDirection, side);
 		if (dot > 0.0f) {
 			m_wheelSkidFlags[0] &= ~c_wheelSkidActive;
 			m_wheelSkidFlags[2] &= ~c_wheelSkidActive;
@@ -1116,57 +1132,50 @@ void CarVisuals::UpdateSkidMarks(LegoU32 p_elapsedMs)
 	}
 
 	{
-		for (LegoU32 i = 0; i < sizeOfArray(m_skidMarks); i++) {
-			if (((m_flags & c_flagSliding) && m_skidMarks[i] && m_skidMarks[i]->GetDurationMs() == 1000) ||
-				(!(m_flags & c_flagSliding) && m_skidMarks[i] && m_skidMarks[i]->GetDurationMs() == 250)) {
-				m_skidMarkManager->ReleaseTrail(m_skidMarks[i], 0);
-				m_skidMarks[i] = NULL;
+		LegoU32 i = 0;
+		RaceDecalManager::Trail** itemSlot = m_skidMarks;
+		LegoU8 colorByte = 0xff;
+		do {
+			RaceDecalManager::Trail* item;
+			if (((m_flags & c_flagSliding) && (item = *itemSlot) && item->GetDurationMs() == 1000) ||
+				(!(m_flags & c_flagSliding) && (item = *itemSlot) && item->GetDurationMs() == 250)) {
+				m_skidMarkManager->ReleaseTrail(item, 0);
+				*itemSlot = NULL;
 			}
 
-			if ((m_wheelSkidFlags[i] & c_wheelSkidActive) && !m_skidMarks[i]) {
+			if ((m_wheelSkidFlags[i] & c_wheelSkidActive) && !*itemSlot) {
 				if (m_flags & c_flagSliding) {
-					m_skidMarks[i] = m_skidMarkManager->AcquireTrail(250);
+					*itemSlot = m_skidMarkManager->AcquireTrail(250);
 				}
 				else {
-					m_skidMarks[i] = m_skidMarkManager->AcquireTrail(1000);
+					*itemSlot = m_skidMarkManager->AcquireTrail(1000);
 				}
 
-				if (m_skidMarks[i]) {
+				if (*itemSlot) {
 					ColorRGBA color;
-					color.m_red = 0xff;
-					color.m_grn = 0xff;
-					color.m_blu = 0xff;
-					color.m_alp = 0xff;
-					m_skidMarks[i]->SetColor(&color);
-					m_skidMarks[i]->SetMaterialTable(&m_skidMaterialTable);
+					color.m_red = colorByte;
+					color.m_grn = colorByte;
+					color.m_blu = colorByte;
+					color.m_alp = colorByte;
+					(*itemSlot)->SetColor(&color);
+					(*itemSlot)->SetMaterialTable(&m_skidMaterialTable);
 
 					if (i == 0 || i == 1) {
-						m_skidMarks[i]->SetWidth(m_frontSkidWidth);
+						(*itemSlot)->SetWidth(m_frontSkidWidth);
 					}
 					else {
-						m_skidMarks[i]->SetWidth(m_rearSkidWidth);
+						(*itemSlot)->SetWidth(m_rearSkidWidth);
 					}
 				}
 			}
-			else if (!(m_wheelSkidFlags[i] & c_wheelSkidActive) && m_skidMarks[i]) {
-				m_skidMarkManager->ReleaseTrail(m_skidMarks[i], 0);
-				m_skidMarks[i] = NULL;
+			else if (!(m_wheelSkidFlags[i] & c_wheelSkidActive) && *itemSlot) {
+				m_skidMarkManager->ReleaseTrail(*itemSlot, 0);
+				*itemSlot = NULL;
 			}
-		}
+			i++;
+			itemSlot++;
+		} while (i < sizeOfArray(m_skidMarks));
 	}
-}
-
-inline LegoFloat DotVectors(const GolVec3& p_left, const GolVec3& p_right)
-{
-	LegoFloat result = p_left.m_z;
-	LegoFloat z = p_right.m_z;
-	result *= z;
-	LegoFloat y = p_left.m_y;
-	y *= p_right.m_y;
-	result += y;
-	result += p_left.m_x * p_right.m_x;
-
-	return result;
 }
 
 inline void CrossVectors(const GolVec3& p_left, const GolVec3& p_right, GolVec3* p_dest)
@@ -1367,7 +1376,7 @@ void CarVisuals::UpdateShadow(GolCamera* p_camera)
 		m_shadowDecal.SetDepth(g_unk0x004b0af0);
 		center.m_z += g_shadowProbeHeight;
 
-		RaceDecalManager::Trail::Decal* field = &m_shadowDecal;
+		DecalGeometry* field = &m_shadowDecal;
 		MaterialTable* materialTable = &m_shadowMaterialTable;
 		field->m_center.m_x = center.m_x;
 		field->m_center.m_y = center.m_y;
@@ -1412,7 +1421,7 @@ void CarVisuals::DrawTransparent(GolD3DRenderDevice* p_renderer)
 		GolVec3 cameraPosition;
 		camera->m_transform->GetPosition(&cameraPosition);
 
-		RaceDecalManager::Trail::Decal* field = &m_shadowDecal;
+		DecalGeometry* field = &m_shadowDecal;
 		GolVec3 position;
 		LegoFloat deltaX = field->m_center.m_x;
 		if (deltaX == 0) {

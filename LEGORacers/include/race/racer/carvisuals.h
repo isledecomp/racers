@@ -143,7 +143,7 @@ public:
 	GolCollidableEntity* m_trackCollidable;       // 0x064
 	LegoFloat m_modelDistances[3];                // 0x068
 	GolName m_shadowTextureName;                  // 0x074
-	RaceDecalManager::Trail::Decal m_shadowDecal; // 0x07c
+	DecalGeometry m_shadowDecal;                  // 0x07c
 	LegoFloat m_shadowWidth;                      // 0x198
 	LegoFloat m_shadowLength;                     // 0x19c
 	LegoFloat m_frontSkidWidth;                   // 0x1a0

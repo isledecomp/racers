@@ -208,7 +208,7 @@ void OilSlickAction::AdvanceState()
 	m_slickDecal.SetLength(15.0f);
 	m_slickDecal.SetDepth(15.0f);
 	m_slickDecal.SetCenter(position);
-	RaceDecalManager::Trail::Decal* slickDecal = &m_slickDecal;
+	DecalGeometry* slickDecal = &m_slickDecal;
 	position.m_z -= 5.0f;
 	m_slickDecal.GetEntity().SetPrimaryMaterialTable(&m_materialTable);
 

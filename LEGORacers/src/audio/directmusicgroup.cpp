@@ -117,18 +117,23 @@ MusicInstance* DirectMusicGroup::CreateMusicInstance(LegoU32 p_index)
 
 	DirectMusicInstance* instance = new DirectMusicInstance();
 
+	LegoBool32 initialized = FALSE;
 	if (instance) {
 		instance->SetMusicGroup(this);
 
 		if (instance->Initialize()) {
 			instance->SetPath(source);
-			m_musicInstances.Append(instance);
+			initialized = TRUE;
 		}
 		else {
 			instance->SetMusicGroup(NULL);
 			delete instance;
-			return NULL;
+			instance = NULL;
 		}
+	}
+
+	if (initialized) {
+		m_musicInstances.Append(instance);
 	}
 
 	return instance;

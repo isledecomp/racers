@@ -506,7 +506,12 @@ LegoBool32 DirectMusicInstance::SetPath(const LegoChar* p_path)
 	m_path[c_pathLength - 1] = '\0';
 	DWORD attributes = GetFileAttributes(m_path);
 	ReleaseMutex(m_mutex);
-	return (~attributes >> 4) & 1;
+
+	if (attributes & FILE_ATTRIBUTE_DIRECTORY) {
+		return FALSE;
+	}
+
+	return TRUE;
 }
 
 // FUNCTION: LEGORACERS 0x004513d0 FOLDED

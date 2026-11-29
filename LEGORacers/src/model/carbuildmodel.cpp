@@ -870,8 +870,7 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 		LegoFloat xOrigin = static_cast<LegoFloat>(p_x);
 		LegoFloat yOrigin = static_cast<LegoFloat>(p_y);
 		LegoFloat zOrigin = static_cast<LegoFloat>(p_height);
-		LegoS32 rotation = p_rotation & 3;
-		LegoPieceLibrary* library = p_pieceRecord->m_library;
+		p_rotation &= 3;
 
 		BuildVertex vertex;
 		vertex.m_position.m_x = 0.0f;
@@ -882,6 +881,8 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 		vertex.m_normalX = 127;
 		vertex.m_normalY = 0;
 		vertex.m_normalZ = 0;
+
+		LegoPieceLibrary* library = p_pieceRecord->m_library;
 
 		LegoFloat width = static_cast<LegoFloat>(p_pieceRecord->GetWidth());
 		LegoFloat pieceHeight = static_cast<LegoFloat>(p_pieceRecord->GetHeight());
@@ -903,7 +904,7 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 
 				library->GetPosition(coordinateIndex, &sourceX, &sourceY, &sourceZ);
 
-				switch (rotation) {
+				switch (p_rotation) {
 				case 0:
 					vertex.m_position.m_x = sourceX + xOrigin;
 					vertex.m_position.m_y = sourceY + yOrigin;
@@ -962,7 +963,7 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 				LegoS8 normalY = static_cast<LegoS8>(normal[1]);
 				vertex.m_normalZ = static_cast<LegoS8>(normal[2]);
 
-				switch (rotation) {
+				switch (p_rotation) {
 				case 0:
 					vertex.m_normalX = normalX;
 					vertex.m_normalY = normalY;
@@ -1051,7 +1052,7 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 
 					library->GetPosition(coordinateIndex, &sourceX, &sourceY, &sourceZ);
 
-					switch (rotation) {
+					switch (p_rotation) {
 					case 0:
 						vertex.m_position.m_x = sourceX + xOrigin;
 						vertex.m_position.m_y = sourceY + yOrigin;
@@ -1092,7 +1093,7 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 					LegoS8 normalY = static_cast<LegoS8>(normal[1]);
 					vertex.m_normalZ = static_cast<LegoS8>(normal[2]);
 
-					switch (rotation) {
+					switch (p_rotation) {
 					case 0:
 						vertex.m_normalX = normalX;
 						vertex.m_normalY = normalY;

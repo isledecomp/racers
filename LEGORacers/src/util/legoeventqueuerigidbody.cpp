@@ -20,8 +20,8 @@ inline LegoFloat DotContactVectors(const GolVec3& p_left, const GolVec3& p_right
 }
 
 // FUNCTION: LEGORACERS 0x00441330
-LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
-	RigidBody* p_other,
+LegoBool32 RacerBoxBody::CalculateBoxContact(
+	RacerBoxBody* p_other,
 	LegoFloat* p_penetration,
 	GolVec3* p_normal,
 	GolVec3* p_contactPoint
@@ -150,8 +150,8 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 }
 
 // FUNCTION: LEGORACERS 0x00441790
-LegoBool32 LegoEventQueue::Descriptor::RigidBody::TestBoxOverlap(
-	RigidBody* p_other,
+LegoBool32 RacerBoxBody::TestBoxOverlap(
+	RacerBoxBody* p_other,
 	LegoFloat* p_penetration,
 	GolVec3* p_normal,
 	LegoFloat* p_distance0,

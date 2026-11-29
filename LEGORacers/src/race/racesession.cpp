@@ -973,6 +973,7 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 	}
 
 	RacePowerupManager::Params powerupParams;
+	SurfaceTable* surfaceTable = &m_surfaceTable;
 	RaceReset::Params resetParams;
 	RaceEventTable::Params params;
 	HazardContext dispatcherContext;
@@ -999,7 +1000,8 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 
 	DrawLoadProgress(0.51f);
 
-	m_decalManager.Initialize(m_renderer, m_golExport, m_trackCollidable, 4);
+	RaceDecalManager* decalManager = &m_decalManager;
+	decalManager->Initialize(m_renderer, m_golExport, m_trackCollidable, 4);
 	LoadRouteRecords(p_mirror);
 
 	DrawLoadProgress(0.54f);
@@ -1008,47 +1010,44 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 
 	DrawLoadProgress(0.56f);
 
-	GolHashTable* hashTable = g_hashTable;
-	if (hashTable) {
-		hashTable->SetCurrentEntry(hashTable->AddString(m_context->m_commonDataDirectory));
+	LegoChar* commonDataDirectory = m_context->m_commonDataDirectory;
+	if (g_hashTable) {
+		g_hashTable->SetCurrentEntryFromString(commonDataDirectory);
 	}
 
-	racerContext.m_renderer = m_renderer;
 	racerContext.m_golExport = m_golExport;
+	racerContext.m_renderer = m_renderer;
 	racerContext.m_trackCollidable = m_trackCollidable;
 	racerContext.m_trackWorld = m_collisionWorld;
 	racerContext.m_triggerWorld = m_extraTriggerWorldEntity;
 	racerContext.m_soundSource = &m_soundSource;
 	racerContext.m_powerupManager = &m_powerupManager;
-	racerContext.m_particleAnimation = &m_particleAnimation;
 	racerContext.m_sharedParticleAnimation = &m_sharedParticleAnimation;
-	racerContext.m_decalManager = &m_decalManager;
+	racerContext.m_particleAnimation = &m_particleAnimation;
+	racerContext.m_decalManager = decalManager;
 	racerContext.m_eventTable = &m_eventTable;
-	racerContext.m_surfaceTable = &m_surfaceTable;
-	racerContext.m_shadowsEnabled = TRUE;
+	racerContext.m_surfaceTable = surfaceTable;
 	racerContext.m_checkpointGraph = &m_checkpointGraph;
 	racerContext.m_cheatFlags = m_context->m_cheatFlags;
+	racerContext.m_shadowsEnabled = TRUE;
 
-	racerParams.m_racerCount = m_context->m_racerCount;
-	racerParams.m_routeRecords = m_routeRecords;
 	racerParams.m_timeRaceManager = m_timeRaceManager;
+	racerParams.m_routeRecords = m_routeRecords;
+	racerParams.m_racerCount = m_context->m_racerCount;
 	racerParams.m_splitScreen = m_splitScreen;
 	racerParams.m_lapCount = m_lapCount;
 
 	LegoU32 racerIndex;
-	RaceRouteRecord* routeRecord = m_routeRecords;
 	for (racerIndex = 0; racerIndex < racerParams.m_racerCount; racerIndex++) {
-		LegoRacers::Context::PlayerSetupSlot* slot = &m_context->m_playerSetupSlots[racerIndex];
-		racerParams.m_slots[racerIndex] = slot;
+		racerParams.m_slots[racerIndex] = &m_context->m_playerSetupSlots[racerIndex];
 
-		if ((slot->m_slotState == 2 || m_demoMode) && routeRecord->m_pathPoints) {
-			racerParams.m_racerRoutes[racerIndex] = routeRecord;
+		if ((m_context->m_playerSetupSlots[racerIndex].m_slotState == 2 || m_demoMode) &&
+			m_routeRecords[racerIndex].m_pathPoints) {
+			racerParams.m_racerRoutes[racerIndex] = &m_routeRecords[racerIndex];
 		}
 		else {
 			racerParams.m_racerRoutes[racerIndex] = NULL;
 		}
-
-		routeRecord++;
 	}
 
 	for (racerIndex = racerParams.m_racerCount; racerIndex < sizeOfArray(racerParams.m_slots); racerIndex++) {
@@ -1063,34 +1062,33 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 
 	DrawLoadProgress(0.6f);
 
-	hashTable = g_hashTable;
-	LegoChar* gameDataDirectory = m_context->m_gameDataDirectory;
+	GolHashTable* hashTable = g_hashTable;
+	LegoChar* dataDirectory = m_context->m_gameDataDirectory;
 	if (hashTable) {
-		hashTable->SetCurrentEntry(hashTable->AddString(gameDataDirectory));
+		hashTable->SetCurrentEntry(hashTable->AddString(dataDirectory));
 	}
 
+	LegoU32 playerIndex = 0;
 	for (racerIndex = 0; racerIndex < m_context->m_racerCount; racerIndex++) {
 		if (m_context->m_playerSetupSlots[racerIndex].m_slotState == 0) {
-			RaceCameraController* cameraController = &m_cameraControllers[racerIndex];
-			Racer* racer = &m_raceState.GetRacers()[racerIndex];
-			m_raceState.m_playerRacers[racerIndex] = racer;
+			m_raceState.m_playerRacers[playerIndex] = &m_raceState.GetRacers()[racerIndex];
 
-			cameraController->SetRacer(racer);
-			racer->InitializeSounds(cameraController, FALSE);
-			racer->SetCameraView(m_context->m_cameraViewIndex, m_splitScreen);
-			cameraController->Update(1.0f);
-			cameraController->SetMode(0);
-			cameraController->SnapPosition(&m_cameraStartPosition);
-			cameraController->SetOrientation(&m_cameraStartDirection, &m_cameraStartUp);
+			m_cameraControllers[playerIndex].SetRacer(m_raceState.m_playerRacers[playerIndex]);
+			m_raceState.m_playerRacers[playerIndex]->InitializeSounds(&m_cameraControllers[playerIndex], FALSE);
+			m_raceState.m_playerRacers[playerIndex]->SetCameraView(m_context->m_cameraViewIndex, m_splitScreen);
+			m_cameraControllers[playerIndex].Update(1.0f);
+			m_cameraControllers[playerIndex].SetMode(0);
+			m_cameraControllers[playerIndex].SnapPosition(&m_cameraStartPosition);
+			m_cameraControllers[playerIndex].SetOrientation(&m_cameraStartDirection, &m_cameraStartUp);
+			playerIndex++;
 		}
 
 		g_raceLapCount = m_lapCount;
 	}
 
 	if (m_demoMode) {
-		Racer* racer = m_raceState.GetRacers();
-		racer->SwitchToAiControl();
-		racer->m_flags |= Racer::c_flagDemoRacer;
+		m_raceState.GetRacers()->SwitchToAiControl();
+		m_raceState.GetRacers()->m_flags |= Racer::c_flagDemoRacer;
 	}
 
 	if (!m_splitScreen) {
@@ -1140,7 +1138,7 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 	dispatcherContext.m_trackCollidable = m_trackCollidable;
 	dispatcherContext.m_golExport = m_golExport;
 	dispatcherContext.m_renderer = m_renderer;
-	dispatcherContext.m_colliderTable = &m_surfaceTable;
+	dispatcherContext.m_colliderTable = surfaceTable;
 	dispatcherContext.m_raceState = &m_raceState;
 	dispatcherContext.m_triggerWorld = &m_triggerWorld;
 	dispatcherContext.m_powerupManager = &m_powerupManager;
@@ -1151,7 +1149,7 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 	DrawLoadProgress(0.8f);
 
 	m_racerCollisionWorlds.Initialize(m_triggerDatabase, &m_raceState);
-	m_triggerWorld.Initialize(m_triggerDatabase, m_collisionWorldName, &m_eventTable, &m_surfaceTable);
+	m_triggerWorld.Initialize(m_triggerDatabase, m_collisionWorldName, &m_eventTable, surfaceTable);
 	m_racerTriggers.Load(
 		&m_raceState,
 		&m_eventTable,
@@ -1175,9 +1173,9 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 	DrawLoadProgress(0.88f);
 
 	GolMaterial* material = NULL;
-	if (m_materialAnimationDatabase && m_materialAnimationDatabase->GetMaterialLibraryCount() >= 2) {
+	if (m_materialAnimationDatabase != NULL && m_materialAnimationDatabase->GetMaterialLibraryCount() >= 2) {
 		GolMaterialLibrary* materialLibrary = m_materialAnimationDatabase->GetMaterialLibrary(1);
-		if (materialLibrary) {
+		if (materialLibrary != NULL) {
 			material = materialLibrary->GetItem(0);
 		}
 	}
@@ -1208,16 +1206,22 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 		m_huds[1].SetLayout(RaceHud::c_layoutSplitBottom);
 	}
 	else {
-		m_huds[0].SetRacer(m_context->m_playerCount == 1 ? m_raceState.m_playerRacers[0] : m_raceState.GetRacers());
+		if (m_context->m_playerCount == 1) {
+			m_huds[0].SetRacer(m_raceState.m_playerRacers[0]);
+		}
+		else {
+			m_huds[0].SetRacer(m_raceState.GetRacers());
+		}
 		m_huds[0].ResetDisplay(-1);
 		m_huds[0].SetLayout(RaceHud::c_layoutFull);
 	}
 
 	DrawLoadProgress(0.9f);
 
+	dataDirectory = m_context->m_commonDataDirectory;
 	hashTable = g_hashTable;
 	if (hashTable) {
-		hashTable->SetCurrentEntry(hashTable->AddString(m_context->m_commonDataDirectory));
+		hashTable->SetCurrentEntry(hashTable->AddString(dataDirectory));
 	}
 
 	if (!m_demoMode) {
@@ -1235,8 +1239,8 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 	resetParams.m_triggers = &m_triggers;
 	resetParams.m_collisionWorlds = &m_racerCollisionWorlds;
 	resetParams.m_eventTable = &m_eventTable;
-	m_raceReset.Initialize(&resetParams);
 
+	m_raceReset.Initialize(&resetParams);
 	m_particleAnimation.Load(
 		10,
 		m_golExport,
@@ -1257,13 +1261,13 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 	powerupParams.m_soundSource = &m_soundSource;
 	powerupParams.m_cutsceneAnimation = &m_particleAnimation;
 	powerupParams.m_trailManager = &m_trailManager;
+	powerupParams.m_trackDatabase = m_powerupTrackDatabase;
 	powerupParams.m_racerTriggers = &m_racerTriggers;
 	powerupParams.m_animationList = &m_animationList;
-	powerupParams.m_trackDatabase = m_powerupTrackDatabase;
 	powerupParams.m_targetPoints = &m_targetPoints;
-	powerupParams.m_cameraFov =
-		m_splitScreen ? ((m_context->m_cameraFov - g_splitScreenFovDelta)) : ((m_context->m_cameraFov));
 	powerupParams.m_cheatFlags = m_context->m_cheatFlags;
+	powerupParams.m_cameraFov = m_splitScreen ? m_context->m_cameraFov - g_splitScreenFovDelta : m_context->m_cameraFov;
+
 	m_powerupManager.Initialize(&powerupParams);
 
 	m_powerupManager.LoadDatabases(m_powerupDatabaseName, m_turboDatabaseName, m_context->m_useBinaryFiles);
@@ -1271,9 +1275,9 @@ void RaceSession::LoadRaceContent(LegoBool32 p_mirror)
 	DrawLoadProgress(0.97f);
 
 	hashTable = g_hashTable;
-	gameDataDirectory = m_context->m_gameDataDirectory;
+	dataDirectory = m_context->m_gameDataDirectory;
 	if (hashTable) {
-		hashTable->SetCurrentEntry(hashTable->AddString(gameDataDirectory));
+		hashTable->SetCurrentEntry(hashTable->AddString(dataDirectory));
 	}
 
 	if (m_timeRaceManager) {
@@ -1474,34 +1478,40 @@ void RaceSession::StartIntroCamera()
 void RaceSession::InitializeInput()
 {
 	PlayerControls::InputState* inputSink = NULL;
-	m_inputEvents.Allocate(32);
+	InputEventQueue* inputEvents = &m_inputEvents;
+	inputEvents->Allocate(32);
 
 	MouseDevice* mouse = m_inputManager->GetMouse();
 	if (mouse) {
-		mouse->SetCallback(&m_inputEvents);
+		mouse->SetCallback(inputEvents);
 		mouse->SetExclusiveMode();
 		mouse->Acquire();
 	}
 
 	KeyboardDevice* keyboard = m_inputManager->GetKeyboard();
 	if (keyboard) {
-		m_inputRouter.Initialize(keyboard, &m_inputEvents);
+		m_inputRouter.Initialize(keyboard, inputEvents);
 		m_inputRouter.AcquireDevice();
 	}
 
-	LegoU32 playerCount = m_demoMode ? 2 : m_context->m_playerCount;
+	LegoU32 playerCount;
+	if (m_demoMode) {
+		playerCount = 2;
+	}
+	else {
+		playerCount = m_context->m_playerCount;
+	}
 
-	if (playerCount) {
-		PlayerControls* controls = m_playerControls;
-		Racer** racer = m_raceState.m_playerRacers;
-		LegoU32 playerIndex = 0;
+	LegoU32 playerIndex = 0;
+	if (playerCount > 0) {
+		LegoU32 remaining = playerCount;
 
-		for (; playerCount; racer++, playerIndex++, controls++, playerCount--) {
+		for (; remaining; playerIndex++, remaining--) {
 			LegoBool32 bindingAcquired = FALSE;
 
 			if (!m_demoMode) {
-				controls->Initialize(*racer, &m_inputEvents);
-				inputSink = &controls->m_input;
+				m_playerControls[playerIndex].Initialize(m_raceState.m_playerRacers[playerIndex], inputEvents);
+				inputSink = &m_playerControls[playerIndex].m_input;
 			}
 
 			if (m_context->m_inputBindings[playerIndex].m_deviceType == DIDEVTYPE_JOYSTICK &&
@@ -1509,94 +1519,92 @@ void RaceSession::InitializeInput()
 				JoystickDevice* joystick =
 					m_inputManager->FindJoystickByDeviceId(m_context->m_inputBindings[playerIndex].m_deviceId);
 				if (joystick &&
-					joystick->GetDeviceSubType() == m_context->m_inputBindings[playerIndex].m_deviceSubType) {
-					joystick->SetCallback(&m_inputEvents);
+					m_context->m_inputBindings[playerIndex].m_deviceSubType == joystick->GetDeviceSubType()) {
+					joystick->SetCallback(inputEvents);
 					bindingAcquired = TRUE;
 					joystick->Acquire();
 
-					if (!m_demoMode) {
-						if (m_context->m_inputBindings[playerIndex].m_deviceSubType == 4) {
-							joystick->SetAxisButtonEventsEnabled(TRUE);
-						}
+					if (m_demoMode) {
+						continue;
+					}
 
-						LegoU32 event = m_context->m_inputBindings[playerIndex].m_events[0];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 0);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 0);
-						}
+					if (m_context->m_inputBindings[playerIndex].m_deviceSubType == 4) {
+						joystick->SetAxisButtonEventsEnabled(TRUE);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[1];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 1);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 1);
-						}
+					LegoU32 event = m_context->m_inputBindings[playerIndex].m_events[0];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 0);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 0);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[2];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 2);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 2);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[1];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 1);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 1);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[3];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 3);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 3);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[2];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 2);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 2);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[4];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 4);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 4);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[3];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 3);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 3);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[5];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 5);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 5);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[4];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 4);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 4);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[6];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 6);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 6);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[5];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 5);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 5);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[7];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 7);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 7);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[6];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 6);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 6);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[8];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 8);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 8);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[7];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 7);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 7);
+					}
 
-						inputSink->AcquireDevices();
+					event = m_context->m_inputBindings[playerIndex].m_events[8];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 8);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 8);
 					}
 				}
-				else {
-					inputSink->AcquireDevices();
-				}
+				inputSink->AcquireDevices();
 			}
 
 			if (!m_demoMode) {
@@ -1620,14 +1628,14 @@ void RaceSession::InitializeInput()
 				}
 
 				m_forceFeedback[playerIndex].Initialize(inputSink->m_devices[4]);
-				(*racer)->m_forceFeedback = &m_forceFeedback[playerIndex];
-				controls->DetectAnalogDevice();
+				m_raceState.m_playerRacers[playerIndex]->m_forceFeedback = &m_forceFeedback[playerIndex];
+				m_playerControls[playerIndex].DetectAnalogDevice();
 			}
 		}
 	}
 
 	m_inputManager->PollDevices(0);
-	m_inputEvents.ClearQueue();
+	inputEvents->ClearQueue();
 }
 
 // FUNCTION: LEGORACERS 0x004348a0

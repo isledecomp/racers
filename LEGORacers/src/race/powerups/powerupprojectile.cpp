@@ -100,8 +100,10 @@ void PowerupProjectile::LaunchAtRacer(
 	LegoBool32 p_predictiveLead
 )
 {
-	Initialize(p_params);
-	LegoFloat speed = p_params->m_speed;
+	Params* params = p_params;
+	Initialize(params);
+
+	LegoFloat speed = params->m_speed;
 	Racer* targetRacer = p_targetRacer;
 	m_targetRacer = targetRacer;
 	m_ownerRacer = p_racer;
@@ -125,7 +127,10 @@ void PowerupProjectile::LaunchAtRacer(
 	GolVec3 delta;
 	delta.m_x = target->m_x - startPosition->m_x;
 	delta.m_y = m_targetPosition.m_y - m_startPosition.m_y;
-	LegoFloat distance = static_cast<LegoFloat>(sqrt(delta.m_y * delta.m_y + delta.m_x * delta.m_x));
+	static const LegoFloat g_zero = 0.0f;
+	delta.m_z = g_zero;
+	LegoFloat deltaY = delta.m_y;
+	LegoFloat distance = static_cast<LegoFloat>(sqrt(deltaY * deltaY + delta.m_x * delta.m_x));
 	LegoFloat inverseDistance;
 	if (distance == 0.0f) {
 		distance = 1.0f;
@@ -138,8 +143,10 @@ void PowerupProjectile::LaunchAtRacer(
 	LegoFloat normalizedX = delta.m_x * inverseDistance;
 	racerDirection = p_racer->m_physics.m_velocityDirection;
 	delta.m_x = normalizedX;
-	delta.m_y *= inverseDistance;
-	LegoFloat dot = racerDirection.m_z * 0.0f + racerDirection.m_y * delta.m_y + racerDirection.m_x * delta.m_x;
+	LegoFloat dy = delta.m_y;
+	dy *= inverseDistance;
+	delta.m_y = dy;
+	LegoFloat dot = DotVectors(racerDirection, delta);
 	if (dot < 0.0f) {
 		dot = -dot;
 	}
@@ -185,16 +192,16 @@ void PowerupProjectile::LaunchAtRacer(
 		target->m_z += scaledVelocity.m_z;
 	}
 	LegoFloat offset = target->m_x;
-	offset += p_params->m_targetOffset.m_x;
+	offset += params->m_targetOffset.m_x;
 	target->m_x = offset;
 	offset = target->m_y;
-	offset += p_params->m_targetOffset.m_y;
+	offset += params->m_targetOffset.m_y;
 	target->m_y = offset;
 	offset = target->m_z;
-	offset += p_params->m_targetOffset.m_z;
+	offset += params->m_targetOffset.m_z;
 	target->m_z = offset;
 	ComputeTrajectory(speed);
-	RegisterCollisionEvent(p_params->m_eventQueue);
+	RegisterCollisionEvent(params->m_eventQueue);
 }
 
 // FUNCTION: LEGORACERS 0x00431050

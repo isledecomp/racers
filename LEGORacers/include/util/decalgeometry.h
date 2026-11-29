@@ -2,6 +2,7 @@
 #define DECALGEOMETRY_H
 
 #include "decomp.h"
+#include "gdbmodelindexarray.h"
 #include "golmath.h"
 #include "golmodelentity.h"
 #include "surface/color.h"
@@ -125,7 +126,10 @@ public:
 
 private:
 	GdbVertexArray* m_sourceVertices; // 0x114
-	LegoU8* m_sourceIndexBytes;       // 0x118
+	union {
+		LegoU8* m_sourceIndexBytes;
+		const GdbModelIndexArray::Indices* m_sourceIndices;
+	}; // 0x118
 };
 
 #endif // DECALGEOMETRY_H

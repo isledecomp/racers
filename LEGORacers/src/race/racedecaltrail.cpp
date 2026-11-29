@@ -579,22 +579,22 @@ void DecalGeometry::TransformVertices(LegoU32 p_destIndex, LegoU32 p_firstVertex
 // FUNCTION: LEGORACERS 0x00414f40
 void DecalGeometry::EmitPolygon(LegoU32 p_firstPolygon, LegoU32 p_polygonCount)
 {
-	LegoU8* indices = m_sourceIndexBytes + 4 * p_firstPolygon;
-	LegoU8* end = m_sourceIndexBytes + 4 * (p_firstPolygon + p_polygonCount);
+	const GdbModelIndexArray::Indices* indices = m_sourceIndices + p_firstPolygon;
+	const GdbModelIndexArray::Indices* end = m_sourceIndices + (p_firstPolygon + p_polygonCount);
 
 	while (indices < end) {
-		LegoU32 index1 = indices[1];
-		LegoU32 index0 = indices[0];
-		LegoU32 index2 = indices[2];
+		LegoU32 index1 = indices->m_b;
+		LegoU32 index0 = indices->m_a;
+		LegoU32 index2 = indices->m_c;
 		ProjectedVertex* vertex0 = &g_decalProjectedVertices[index0];
-		LegoU32 flags0 = vertex0->m_clipFlags;
+		LegoU32& flags0 = vertex0->m_clipFlags;
 		ProjectedVertex* vertex1 = &g_decalProjectedVertices[index1];
-		LegoU32 flags1 = vertex1->m_clipFlags;
+		LegoU32& flags1 = vertex1->m_clipFlags;
 		ProjectedVertex* vertex2 = &g_decalProjectedVertices[index2];
-		LegoU32 flags2 = vertex2->m_clipFlags;
+		LegoU32& flags2 = vertex2->m_clipFlags;
 
 		if (flags0 & flags1 & flags2) {
-			indices += 4;
+			indices++;
 			continue;
 		}
 
@@ -603,7 +603,7 @@ void DecalGeometry::EmitPolygon(LegoU32 p_firstPolygon, LegoU32 p_polygonCount)
 				  (vertex1->m_projected.m_y.m_float - vertex2->m_projected.m_y.m_float) *
 					  (vertex0->m_projected.m_x.m_float - ((vertex2->m_projected.m_x.m_float))) >
 			  0.0f)) {
-			indices += 4;
+			indices++;
 			continue;
 		}
 
@@ -843,7 +843,7 @@ void DecalGeometry::EmitPolygon(LegoU32 p_firstPolygon, LegoU32 p_polygonCount)
 			}
 		}
 
-		indices += 4;
+		indices++;
 	}
 }
 

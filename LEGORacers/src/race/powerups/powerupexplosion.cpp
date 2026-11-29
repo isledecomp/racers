@@ -209,7 +209,7 @@ void PowerupExplosion::Spawn(const GolVec3* p_position, undefined4 p_leavesScar,
 		m_modelEntity.SetPosition(*p_position);
 	}
 
-	RaceDecalManager::Trail::Decal* scarDecal = &m_scarDecal;
+	DecalGeometry* scarDecal = &m_scarDecal;
 	GolVec3 position;
 	position.m_x = p_position->m_x;
 	position.m_y = p_position->m_y;

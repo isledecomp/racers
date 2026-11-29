@@ -75,6 +75,10 @@ public:
 		return &m_entries[p_index];
 	}
 	CircuitDefinition* GetEntries() const { return m_entries; }
+	RaceNameEntry* GetRaceNameEntry(LegoU32 p_circuit, LegoU32 p_race) const
+	{
+		return m_entries[p_circuit].GetRaceNameEntry(p_race);
+	}
 	CircuitDefinition* FindCircuit(const LegoChar* p_name) { return static_cast<CircuitDefinition*>(GetName(p_name)); }
 	LegoU32 GetEntryCount() const { return m_entryCount; }
 	LegoU32 GetEntryIndex(CircuitDefinition* p_entry) const;

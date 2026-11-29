@@ -616,8 +616,13 @@ void RacerCarBody::AccumulateForces()
 		GolVec2 right;
 		right.m_x = m_physicsEntity.GetOrientation().m_rows[0].m_x;
 		right.m_y = m_physicsEntity.GetOrientation().m_rows[0].m_y;
-		steeringAmount = m_velocityDirection.m_z * m_physicsEntity.GetOrientation().m_rows[0].m_z +
-						 right.m_y * m_velocityDirection.m_y + right.m_x * m_velocityDirection.m_x;
+		steeringAmount = right.m_x;
+		LegoFloat steeringY = right.m_y;
+		LegoFloat steeringZ = m_velocityDirection.m_z * m_physicsEntity.GetOrientation().m_rows[0].m_z;
+		steeringY = GOL_MUL(steeringY, m_velocityDirection.m_y);
+		steeringY += steeringZ;
+		steeringAmount *= m_velocityDirection.m_x;
+		steeringAmount += steeringY;
 		if (steeringAmount <= 0.0f) {
 			StopSteering();
 		}
@@ -625,7 +630,7 @@ void RacerCarBody::AccumulateForces()
 
 	if (m_contactCount == 0) {
 		force.Clear();
-		force.m_z = ((m_gravityForce * 4.0f));
+		force.m_z = GOL_MUL(m_gravityForce, 4.0f);
 		AddForce(&force);
 
 		LegoFloat scale = m_thrust * m_massScale;
@@ -842,10 +847,11 @@ void RacerCarBody::AccumulateForces()
 	drag += m_dragCoefficient;
 	drag *= m_speed;
 	drag = -drag;
-	force.m_x = m_velocity.m_x * drag;
-	force.m_y = m_velocity.m_y;
+	GolVec3& velocity = m_velocity;
+	force.m_x = velocity.m_x * drag;
+	force.m_y = velocity.m_y;
 	force.m_y *= drag;
-	force.m_z = m_velocity.m_z;
+	force.m_z = velocity.m_z;
 	force.m_z *= drag;
 	AddForce(&force);
 

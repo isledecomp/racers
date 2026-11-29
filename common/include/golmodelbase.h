@@ -82,6 +82,10 @@ public:
 	LegoU32 GetGroupCount() const { return m_groupCount; }
 	const LegoU32* GetGroups() const { return m_groups; }
 	LegoU32* GetMutableGroups() { return m_groups; }
+	LegoU32 GetGroupAtOffset(LegoU32 p_offset) const
+	{
+		return *reinterpret_cast<const LegoU32*>(reinterpret_cast<const LegoU8*>(m_groups) + p_offset);
+	}
 	void SetGroup(LegoU32 p_index, LegoU32 p_group) { m_groups[p_index] = p_group; }
 
 	// SYNTHETIC: GOLDP 0x10027070

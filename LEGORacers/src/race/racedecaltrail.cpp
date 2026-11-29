@@ -12,10 +12,10 @@
 
 #include <float.h>
 
-DECOMP_SIZE_ASSERT(RaceDecalManager::Trail::Decal, 0x11c)
-DECOMP_SIZE_ASSERT(RaceDecalManager::Trail::Decal::FloatBits, 0x04)
-DECOMP_SIZE_ASSERT(RaceDecalManager::Trail::Decal::ProjectedCoordinates, 0x08)
-DECOMP_SIZE_ASSERT(RaceDecalManager::Trail::Decal::ProjectedVertex, 0x20)
+DECOMP_SIZE_ASSERT(DecalGeometry, 0x11c)
+DECOMP_SIZE_ASSERT(DecalGeometry::FloatBits, 0x04)
+DECOMP_SIZE_ASSERT(DecalGeometry::ProjectedCoordinates, 0x08)
+DECOMP_SIZE_ASSERT(DecalGeometry::ProjectedVertex, 0x20)
 
 // GLOBAL: LEGORACERS 0x004c47a8
 GolVec3 g_decalQueryPoints[5];
@@ -57,9 +57,7 @@ LegoFloat g_decalVOffset;
 LegoFloat g_decalWOffset;
 
 // GLOBAL: LEGORACERS 0x004c3e28
-RaceDecalManager::Trail::Decal::ProjectedVertex g_decalProjectedVertices[76];
-
-DECOMP_SIZE_ASSERT(DecalGeometry, 0x114)
+DecalGeometry::ProjectedVertex g_decalProjectedVertices[76];
 
 // GLOBAL: LEGORACERS 0x004af90c
 const LegoFloat g_decalGeometryMaxFloat = FLT_MAX;
@@ -322,7 +320,7 @@ void DecalGeometry::Destroy()
 }
 
 // FUNCTION: LEGORACERS 0x00414a30
-void RaceDecalManager::Trail::Decal::Project(GolCollidableEntity* p_collidable)
+void DecalGeometry::Project(GolCollidableEntity* p_collidable)
 {
 	ComputeQueryPoints();
 
@@ -341,7 +339,7 @@ void RaceDecalManager::Trail::Decal::Project(GolCollidableEntity* p_collidable)
 }
 
 // FUNCTION: LEGORACERS 0x00414a90
-void RaceDecalManager::Trail::Decal::BeginGeometry(GolModelBase* p_model)
+void DecalGeometry::BeginGeometry(GolModelBase* p_model)
 {
 	ComputeProjection();
 
@@ -365,61 +363,58 @@ void RaceDecalManager::Trail::Decal::BeginGeometry(GolModelBase* p_model)
 	m_batchTriangleCount = 0;
 
 	model = m_model;
-	model->SetDirty(TRUE);
 	model->GetMutableGroups()[0] = c_commandModelFlags;
+	model->SetDirty(TRUE);
 	m_groupIndex = 1;
 }
 
 // FUNCTION: LEGORACERS 0x00414b30
-void RaceDecalManager::Trail::Decal::ProcessGroups(
-	GolModelBase* p_model,
-	LegoU32 p_firstCommand,
-	LegoU32 p_commandCount
-)
+void DecalGeometry::ProcessGroups(GolModelBase* p_model, LegoU32 p_firstCommand, LegoU32 p_commandCount)
 {
 	LegoU32 start = p_firstCommand;
-	LegoU32 count = p_commandCount;
-	if (count == 0) {
-		count = p_model->GetGroupCount();
+	GolModelBase* model = p_model;
+	LegoU32 end;
+	if (p_commandCount == 0) {
+		end = start + model->GetGroupCount();
+	}
+	else {
+		end = start + p_commandCount;
 	}
 
 	LegoU32 enabled = 1;
-	LegoU32 end = start + count;
 	if (start < end) {
 		do {
-			LegoU32 command = p_model->GetMutableGroups()[start];
-			start++;
+			LegoU32 command = model->GetGroupAtOffset(start++ * sizeof(LegoU32));
 			LegoU32 commandType = command & c_commandMask;
-			switch (commandType) {
-			case static_cast<LegoU32>(c_commandModelFlags):
-				enabled = p_model->GetMaterialTable()->GetMaterial(command & c_commandVertexMask)->GetFlags() &
-						  c_commandModelFlagBit17;
-				break;
-			case c_commandVertices:
-				if (enabled) {
-					TransformVertices(
-						(command >> 22) & 0x3f,
-						command & c_commandVertexMask,
-						((command >> 16) & 0x3f) + 1
-					);
+			if (commandType <= c_commandModelFlags) {
+				if (commandType != c_commandModelFlags) {
+					if (commandType != c_commandVertices) {
+						if (commandType == c_commandPolygon && enabled) {
+							EmitPolygon(command & c_commandVertexMask, (command >> 16) & 0x7f);
+						}
+					}
+					else if (enabled) {
+						TransformVertices(
+							(command >> 22) & 0x3f,
+							command & c_commandVertexMask,
+							((command >> 16) & 0x3f) + 1
+						);
+					}
 				}
-				break;
-			case c_commandPolygon:
-				if (enabled) {
-					EmitPolygon(command & c_commandVertexMask, (command >> 16) & 0x7f);
+				else {
+					enabled = model->GetMaterialTable()->GetMaterial(command & c_commandVertexMask)->GetFlags() &
+							  c_commandModelFlagBit17;
 				}
-				break;
-			case static_cast<LegoU32>(c_commandEnd):
+			}
+			else if (commandType == c_commandEnd) {
 				return;
-			default:
-				break;
 			}
 		} while (start < end);
 	}
 }
 
 // FUNCTION: LEGORACERS 0x00414c00
-void RaceDecalManager::Trail::Decal::EndGeometry(GolModelBase* p_model)
+void DecalGeometry::EndGeometry(GolModelBase* p_model)
 {
 	if (m_batchTriangleCount) {
 		FlushBatch();
@@ -443,7 +438,7 @@ void RaceDecalManager::Trail::Decal::EndGeometry(GolModelBase* p_model)
 }
 
 // FUNCTION: LEGORACERS 0x00414c90
-void RaceDecalManager::Trail::Decal::SetOrientation(GolVec3* p_normal, GolVec3* p_lengthAxis)
+void DecalGeometry::SetOrientation(GolVec3* p_normal, GolVec3* p_lengthAxis)
 {
 	GolVec3* normalized = &m_normal;
 	GolMath::NormalizeVector3(*p_normal, normalized);
@@ -486,7 +481,7 @@ void RaceDecalManager::Trail::Decal::SetOrientation(GolVec3* p_normal, GolVec3* 
 }
 
 // FUNCTION: LEGORACERS 0x00414d50
-void RaceDecalManager::Trail::Decal::ComputeProjection()
+void DecalGeometry::ComputeProjection()
 {
 	LegoFloat scaleX = m_width;
 	scaleX = g_decalMaxTextureCoordinate / scaleX;
@@ -545,13 +540,8 @@ void RaceDecalManager::Trail::Decal::ComputeProjection()
 }
 
 // FUNCTION: LEGORACERS 0x00414e40
-LegoU32 RaceDecalManager::Trail::Decal::TransformVertices(
-	LegoU32 p_destIndex,
-	LegoU32 p_firstVertex,
-	LegoU32 p_vertexCount
-)
+void DecalGeometry::TransformVertices(LegoU32 p_destIndex, LegoU32 p_firstVertex, LegoU32 p_vertexCount)
 {
-	LegoU32 result = p_vertexCount;
 	LegoU32 vertexIndex = p_firstVertex;
 	ProjectedVertex* projected = &g_decalProjectedVertices[p_destIndex];
 	LegoU32 end = p_firstVertex + p_vertexCount;
@@ -576,7 +566,7 @@ LegoU32 RaceDecalManager::Trail::Decal::TransformVertices(
 
 		LegoU32 projectedXBits = projected->m_projected.m_x.m_bits;
 		projected->m_projected.m_y.m_float = g_decalVOffset + projected->m_projected.m_y.m_float;
-		result = ((projectedXBits >> 2) | (projected->m_projected.m_y.m_bits & c_clipYMinMask)) >> 29;
+		LegoU32 result = ((projectedXBits >> 2) | (projected->m_projected.m_y.m_bits & c_clipYMinMask)) >> 29;
 
 		LegoU32 projectedYBits = projected->m_projected.m_y.m_bits;
 		LegoU32 highFlags = (((c_floatOneBits - projectedYBits) & c_clipYMaxMask) |
@@ -587,12 +577,10 @@ LegoU32 RaceDecalManager::Trail::Decal::TransformVertices(
 		vertexIndex++;
 		projected++;
 	}
-
-	return result;
 }
 
 // FUNCTION: LEGORACERS 0x00414f40
-void RaceDecalManager::Trail::Decal::EmitPolygon(LegoU32 p_firstPolygon, LegoU32 p_polygonCount)
+void DecalGeometry::EmitPolygon(LegoU32 p_firstPolygon, LegoU32 p_polygonCount)
 {
 	LegoU8* indices = m_sourceIndexBytes + 4 * p_firstPolygon;
 	LegoU8* end = m_sourceIndexBytes + 4 * (p_firstPolygon + p_polygonCount);
@@ -849,11 +837,7 @@ void RaceDecalManager::Trail::Decal::EmitPolygon(LegoU32 p_firstPolygon, LegoU32
 }
 
 // FUNCTION: LEGORACERS 0x00415810
-void RaceDecalManager::Trail::Decal::EmitTriangle(
-	ProjectedVertex* p_vertex0,
-	ProjectedVertex* p_vertex1,
-	ProjectedVertex* p_vertex2
-)
+void DecalGeometry::EmitTriangle(ProjectedVertex* p_vertex0, ProjectedVertex* p_vertex1, ProjectedVertex* p_vertex2)
 {
 	if (m_triangleCount < m_triangleCapacity) {
 		if (m_batchTriangleCount >= 10) {
@@ -892,7 +876,7 @@ void RaceDecalManager::Trail::Decal::EmitTriangle(
 }
 
 // FUNCTION: LEGORACERS 0x00415980
-void RaceDecalManager::Trail::Decal::FlushBatch()
+void DecalGeometry::FlushBatch()
 {
 	LegoU32 groupIndex = m_groupIndex;
 	LegoU32 vertexCount = m_batchVertexCount;
@@ -926,7 +910,7 @@ void DecalGeometry::Draw(GolRenderDevice* p_renderer)
 }
 
 // FUNCTION: LEGORACERS 0x00415a60
-GolVec3* RaceDecalManager::Trail::Decal::ComputeQueryPoints()
+GolVec3* DecalGeometry::ComputeQueryPoints()
 {
 	LegoFloat scratch[13];
 

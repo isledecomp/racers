@@ -1000,16 +1000,16 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 					vertex.m_textureCoordinate.m_y = 0.0f;
 				}
 
-				if (m_buildPrimitiveCount >= c_buildPrimitiveCapacity) {
+				if ((result = m_buildPrimitiveCount) >= c_buildPrimitiveCapacity) {
 					m_buildStatus |= c_buildStatusOverflow;
-					return static_cast<LegoS16>(m_buildPrimitiveCount);
+					return static_cast<LegoS16>(result);
 				}
 				primitive->m_vertexIndices[3] = AddBuildVertex(&vertex);
 
-				m_buildPrimitiveCount++;
-				if (m_buildPrimitiveCount >= c_buildPrimitiveCapacity) {
+				result = ++m_buildPrimitiveCount;
+				if (result >= c_buildPrimitiveCapacity) {
 					m_buildStatus |= c_buildStatusOverflow;
-					return static_cast<LegoS16>(m_buildPrimitiveCount);
+					return static_cast<LegoS16>(result);
 				}
 			}
 			else {
@@ -1019,7 +1019,8 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 				hasTextureIndex = mode == c_indexCommandTextured;
 				hasNormalIndex = (command >> 14) & 1;
 				LegoBool32 hasSharedNormalIndex = (command >> 15) & 1;
-				LegoU16 commandFlags = command & c_buildPrimitiveCommandMask;
+				command &= c_buildPrimitiveCommandMask;
+				LegoU16 commandFlags = static_cast<LegoU16>(command);
 				LegoU16 materialIndex = command & 0x07ff;
 
 				primitive->m_vertexCount = 3;
@@ -1042,7 +1043,7 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 				}
 
 				LegoU16* vertexIndex = primitive->m_vertexIndices;
-				for (i = 0; i < 3; i++) {
+				for (i = 0; i < 3; i++, vertexIndex++) {
 					LegoS32 coordinateIndex = *cursor++;
 					if (!library->IsOriginPosition(coordinateIndex)) {
 						primitive->m_flags &= ~c_buildPrimitiveFlagAllOrigin;
@@ -1129,13 +1130,13 @@ LegoS16 CarBuildModel::EmitPieceGeometry(
 						vertex.m_textureCoordinate.m_y = 0.0f;
 					}
 
-					*vertexIndex++ = AddBuildVertex(&vertex);
+					*vertexIndex = AddBuildVertex(&vertex);
 				}
 
-				m_buildPrimitiveCount++;
-				if (m_buildPrimitiveCount >= c_buildPrimitiveCapacity) {
+				result = ++m_buildPrimitiveCount;
+				if (result >= c_buildPrimitiveCapacity) {
 					m_buildStatus |= c_buildStatusOverflow;
-					return static_cast<LegoS16>(m_buildPrimitiveCount);
+					return static_cast<LegoS16>(result);
 				}
 			}
 		}
@@ -1957,7 +1958,9 @@ void CarBuildModel::RefreshOverlay(Placement* p_placement, GolModelEntity* p_ent
 			for (LegoS32 i = 0; i < width; i++) {
 				for (LegoS32 j = 0; j < height; j++) {
 					LegoPieceLibrary::ShapeCell* cell = pieceRecord->GetCell(i, j, static_cast<LegoU8>(rotation));
-					if ((cell->m_first | cell->m_second) & 0x3f) {
+					LegoU8 cellFlags = cell->m_second;
+					cellFlags |= cell->m_first;
+					if (cellFlags & 0x3f) {
 						m_overlayCells[x + i + 1][y + j + 1].m_flags |= c_overlayCellFlagOccupied;
 						if (entryIndex != GetCellEntryIndex(x + i, y + j)) {
 							m_overlayCells[x + i + 1][y + j + 1].m_flags |= c_overlayCellFlagDraw;
@@ -1982,16 +1985,18 @@ void CarBuildModel::RefreshOverlay(Placement* p_placement, GolModelEntity* p_ent
 			for (LegoS32 i = 0; i < width; i++) {
 				for (LegoS32 j = 0; j < height; j++) {
 					LegoPieceLibrary::ShapeCell* cell = pieceRecord->GetCell(i, j, static_cast<LegoU8>(rotation));
-					if ((cell->m_first | cell->m_second) & 0x3f) {
+					LegoU8 cellFlags = cell->m_second;
+					cellFlags |= cell->m_first;
+					if (cellFlags & 0x3f) {
 						m_overlayCells[x + i + 1][y + j + 1].m_flags |= c_overlayCellFlagOccupied;
 						m_overlayCells[x + i + 1][y + j + 2].m_flags |= c_overlayCellNeighborPosY;
 						m_overlayCells[x + i + 2][y + j + 1].m_flags |= c_overlayCellNeighborPosX;
 						m_overlayCells[x + i + 1][y + j].m_flags |= c_overlayCellNeighborNegY;
 						m_overlayCells[x + i][y + j + 1].m_flags |= c_overlayCellNeighborNegX;
 
-						LegoS32 gridHeight = m_pieceGrid.m_entries[y + j + ((x + i) * m_pieceGrid.m_height)].m_height;
-						if (m_overlayHeight < gridHeight) {
-							m_overlayHeight = gridHeight;
+						entryHeight = m_pieceGrid.m_entries[((x + i) * m_pieceGrid.m_height + y) + j].m_height;
+						if (m_overlayHeight < entryHeight) {
+							m_overlayHeight = entryHeight;
 						}
 					}
 				}

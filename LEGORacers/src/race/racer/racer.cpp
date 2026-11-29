@@ -1414,7 +1414,7 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 
 	GolVec3* normal = &collision->m_normal;
 	GolVec3 impulse;
-	GolMath::ScaleVector3(normal, collision->m_penetrationDepth, &impulse);
+	GolMath::ScaleVector3(normal, ((collision->m_penetrationDepth)), &impulse);
 
 	firstRacer->m_physics.MoveBy(&impulse);
 
@@ -1432,7 +1432,7 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 
 	LegoFloat collisionNormalLengthSquared = GOLVECTOR3_DOT(collisionNormal, collisionNormal);
 	LegoFloat inverseMassTerm =
-		(secondTarget->m_inverseMass + firstTarget->m_inverseMass) * collisionNormalLengthSquared;
+		(secondTarget->m_inverseMass + ((firstTarget->m_inverseMass))) * collisionNormalLengthSquared;
 
 	GolVec3 firstContactOffset;
 	firstContactOffset.m_x = firstCenter.m_x - collision->m_contactPoint.m_x;
@@ -1446,13 +1446,12 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 	secondContactOffset.m_z = secondCenter.m_z - collision->m_contactPoint.m_z;
 	GolMath::NormalizeVector3(secondContactOffset, &secondContactOffset);
 
-	GolVec3 angularAxis;
-	GolMath::CrossVector3(&firstContactOffset, normal, &angularAxis);
-
 	GolMatrix3 firstInertia;
 	firstInertia.m_rows[0] = firstTarget->m_worldInverseInertia.m_rows[0];
 	firstInertia.m_rows[1] = firstTarget->m_worldInverseInertia.m_rows[1];
 	firstInertia.m_rows[2] = firstTarget->m_worldInverseInertia.m_rows[2];
+	GolVec3& angularAxis = secondCenter;
+	GolMath::CrossVector3(&firstContactOffset, normal, &angularAxis);
 	GolVec3 angular;
 	angular.m_x = firstInertia.m_m[0][0] * angularAxis.m_x;
 	angular.m_y = firstInertia.m_m[0][1] * angularAxis.m_x;
@@ -1464,28 +1463,25 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 	angular.m_y += firstInertia.m_m[2][1] * angularAxis.m_z;
 	angular.m_z += firstInertia.m_m[2][2] * angularAxis.m_z;
 
-	GolVec3 firstAngularContribution;
-	firstAngularContribution.m_x = angular.m_y * firstContactOffset.m_z - angular.m_z * firstContactOffset.m_y;
-	firstAngularContribution.m_y = angular.m_z * firstContactOffset.m_x - angular.m_x * firstContactOffset.m_z;
-	firstAngularContribution.m_z = angular.m_x * firstContactOffset.m_y - angular.m_y * firstContactOffset.m_x;
+	GolVec3& firstAngularContribution = secondCenter;
+	GolMath::CrossVector3(&angular, &firstContactOffset, &firstAngularContribution);
 
-	GolMath::CrossVector3(&secondContactOffset, normal, &angularAxis);
+	GolVec3& secondAngularAxis = firstCenter;
+	GolMath::CrossVector3(&secondContactOffset, normal, &secondAngularAxis);
 
 	const GolMatrix3& secondInertia = firstInertia;
-	angular.m_x = secondInertia.m_m[0][0] * angularAxis.m_x;
-	angular.m_y = secondInertia.m_m[0][1] * angularAxis.m_x;
-	angular.m_z = secondInertia.m_m[0][2] * angularAxis.m_x;
-	angular.m_x += secondInertia.m_m[1][0] * angularAxis.m_y;
-	angular.m_y += secondInertia.m_m[1][1] * angularAxis.m_y;
-	angular.m_z += secondInertia.m_m[1][2] * angularAxis.m_y;
-	angular.m_x += secondInertia.m_m[2][0] * angularAxis.m_z;
-	angular.m_y += secondInertia.m_m[2][1] * angularAxis.m_z;
-	angular.m_z += secondInertia.m_m[2][2] * angularAxis.m_z;
+	angular.m_x = secondInertia.m_m[0][0] * secondAngularAxis.m_x;
+	angular.m_y = secondInertia.m_m[0][1] * secondAngularAxis.m_x;
+	angular.m_z = secondInertia.m_m[0][2] * secondAngularAxis.m_x;
+	angular.m_x += secondInertia.m_m[1][0] * ((secondAngularAxis.m_y));
+	angular.m_y += secondInertia.m_m[1][1] * secondAngularAxis.m_y;
+	angular.m_z += secondInertia.m_m[1][2] * secondAngularAxis.m_y;
+	angular.m_x += secondInertia.m_m[2][0] * secondAngularAxis.m_z;
+	angular.m_y += secondInertia.m_m[2][1] * secondAngularAxis.m_z;
+	angular.m_z += secondInertia.m_m[2][2] * secondAngularAxis.m_z;
 
-	GolVec3 secondAngularContribution;
-	secondAngularContribution.m_x = angular.m_y * secondContactOffset.m_z - angular.m_z * secondContactOffset.m_y;
-	secondAngularContribution.m_y = angular.m_z * secondContactOffset.m_x - angular.m_x * secondContactOffset.m_z;
-	secondAngularContribution.m_z = angular.m_x * secondContactOffset.m_y - angular.m_y * secondContactOffset.m_x;
+	GolVec3& secondAngularContribution = firstCenter;
+	GolMath::CrossVector3(&angular, &secondContactOffset, &secondAngularContribution);
 
 	firstAngularContribution.m_x += secondAngularContribution.m_x;
 	firstAngularContribution.m_y += secondAngularContribution.m_y;

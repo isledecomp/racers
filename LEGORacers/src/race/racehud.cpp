@@ -622,7 +622,8 @@ void RaceHud::DrawRotatingMap()
 	LegoS32 markerHeight = static_cast<LegoS32>(markerHeightScale);
 
 	GolRenderDevice::TexturedVertex vertices[8];
-	for (LegoS32 i = 0; i < sizeOfArray(vertices); i++) {
+	LegoS32 i = 0;
+	for (; i < sizeOfArray(vertices); i++) {
 		vertices[i].m_color.m_red = 0xff;
 		vertices[i].m_color.m_grn = 0xff;
 		vertices[i].m_color.m_blu = 0xff;
@@ -736,11 +737,11 @@ void RaceHud::DrawRotatingMap()
 	Rect destRect;
 	Rect sourceRect;
 
-	LegoS32 racerIndex = static_cast<LegoS32>(m_raceState->GetRacerCount());
-	while (racerIndex > 0) {
-		racerIndex--;
+	i = static_cast<LegoS32>(m_raceState->GetRacerCount());
+	while (i > 0) {
+		i--;
 
-		Racer* racer = &m_raceState->GetRacers()[racerIndex];
+		Racer* racer = &m_raceState->GetRacers()[i];
 		if (racer != m_racer) {
 			racer->m_visuals.m_carEntity->GetPosition(&position);
 
@@ -758,7 +759,7 @@ void RaceHud::DrawRotatingMap()
 			destRect.m_bottom = destRect.m_top + markerHeight;
 			destRect.m_right = destRect.m_left + markerWidth;
 
-			if (racer->m_controlMode == Racer::c_controlAi && racerIndex == 1) {
+			if (racer->m_controlMode == Racer::c_controlAi && i == 1) {
 				sourceRect.m_left = 0x10;
 			}
 			else {
@@ -835,8 +836,8 @@ void RaceHud::DrawRotatingMap()
 
 	DrawMapArrow(mapCenterX + halfMarkerWidth, mapCenterY + halfMarkerHeight, 0.0f, -1.0f);
 
-	for (LegoS32 j = 0; j < sizeOfArray(vertices); j++) {
-		vertices[j].m_color.m_alp = 0xff;
+	for (i = 0; i < sizeOfArray(vertices); i++) {
+		vertices[i].m_color.m_alp = 0xff;
 	}
 
 	vertices[0].m_x = static_cast<LegoFloat>(mapRect.m_left);

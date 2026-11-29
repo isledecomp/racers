@@ -133,55 +133,52 @@ void CutsceneParticle::Initialize(GolExport* p_golExport, GolD3DRenderDevice* p_
 // FUNCTION: LEGORACERS 0x00489540
 void CutsceneParticle::SetOrientation(GolVec3* p_param1, GolVec3* p_param2)
 {
-	GolVec3 v0;
-	GolVec3 v1;
-	GolVec3 v2;
-	GolVec3 v3;
+	GolVec3 forward;
+	GolVec3 direction;
+	GolVec3 up;
+	GolVec3 projection;
 
-	GolMath::NormalizeVector3(*p_param1, &v0);
-	GolMath::NormalizeVector3(*p_param1, &v1);
+	GolMath::NormalizeVector3(*p_param1, &forward);
+	GolMath::NormalizeVector3(*p_param1, &direction);
 	LegoFloat dot = p_param2->m_y;
-	dot = ((((((((((dot * v1.m_y))))))))));
-	dot += ((v1.m_z * p_param2->m_z));
-	dot += v1.m_x * p_param2->m_x;
+	dot = (((((((((((dot * direction.m_y)))))))))));
+	dot += ((direction.m_z * p_param2->m_z));
+	dot += direction.m_x * p_param2->m_x;
 
-	v3 = dot * v1;
+	projection = dot * direction;
 
-	v2.m_x = p_param2->m_x - v3.m_x;
-	v2.m_y = p_param2->m_y - v3.m_y;
-	v2.m_z = p_param2->m_z - v3.m_z;
+	up.m_x = p_param2->m_x - projection.m_x;
+	up.m_y = p_param2->m_y - projection.m_y;
+	up.m_z = p_param2->m_z - projection.m_z;
 
-	GolMath::NormalizeVector3(v2, &v2);
+	GolMath::NormalizeVector3(up, &up);
 
 	GolVec3 cross;
-	cross.m_x = v2.m_y;
-	cross.m_x *= v0.m_z;
-	LegoFloat term = v2.m_z;
-	term *= v0.m_y;
+	cross.m_x = up.m_y;
+	cross.m_x *= forward.m_z;
+	LegoFloat term = up.m_z;
+	term *= forward.m_y;
 	cross.m_x -= term;
 
-	cross.m_y = v2.m_z;
-	cross.m_y *= v0.m_x;
-	cross.m_y -= v2.m_x * v0.m_z;
+	cross.m_y = up.m_z;
+	cross.m_y *= forward.m_x;
+	cross.m_y -= up.m_x * forward.m_z;
 
-	term = v2.m_y;
-	term *= v0.m_x;
-	cross.m_z = v0.m_y;
-	cross.m_z *= v2.m_x;
+	term = up.m_y;
+	term *= forward.m_x;
+	cross.m_z = forward.m_y;
+	cross.m_z *= up.m_x;
 	cross.m_z -= term;
 
-	LegoFloat* row0 = &m_basis.m_m[0][0];
-	LegoFloat* row1 = &m_basis.m_m[1][0];
-	LegoFloat* row2 = &m_basis.m_m[2][0];
-	row1[0] = cross.m_x;
-	row0[0] = v0.m_x;
-	row0[1] = v0.m_y;
-	row0[2] = v0.m_z;
-	row1[1] = cross.m_y;
-	row1[2] = cross.m_z;
-	row2[0] = v2.m_x;
-	row2[1] = v2.m_y;
-	row2[2] = v2.m_z;
+	m_basis.m_m[1][0] = cross.m_x;
+	m_basis.m_m[0][0] = forward.m_x;
+	m_basis.m_m[0][1] = forward.m_y;
+	m_basis.m_m[0][2] = forward.m_z;
+	m_basis.m_m[1][1] = cross.m_y;
+	m_basis.m_m[1][2] = cross.m_z;
+	m_basis.m_m[2][0] = up.m_x;
+	m_basis.m_m[2][1] = up.m_y;
+	m_basis.m_m[2][2] = up.m_z;
 }
 
 // FUNCTION: LEGORACERS 0x00489660

@@ -180,7 +180,7 @@ public:
 	void LimitUprightTilt();
 	void UpdateWheelContacts(LegoS32 p_elapsedMs);
 	void UpdateSlideBank(LegoS32 p_elapsedMs);
-	void UpdateSlideContacts(LegoU32 p_elapsedMs);
+	void UpdateSlideContacts(LegoS32 p_elapsedMs);
 	void SetWheelGeometry(GolVec3* p_anchorWheel, LegoFloat p_trackWidth, LegoFloat p_wheelbase);
 	void SetBodyPoint(LegoU32 p_index, GolVec3* p_point);
 	void SnapFacingDirection();

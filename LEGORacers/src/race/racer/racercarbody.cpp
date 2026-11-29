@@ -1198,7 +1198,7 @@ void RacerCarBody::UpdateSlideBank(LegoS32 p_elapsedMs)
 }
 
 // FUNCTION: LEGORACERS 0x004465c0
-void RacerCarBody::UpdateSlideContacts(LegoU32 p_elapsedMs)
+void RacerCarBody::UpdateSlideContacts(LegoS32 p_elapsedMs)
 {
 	GolVec3 collisionNormal;
 	GolVec3 direction;
@@ -1217,7 +1217,7 @@ void RacerCarBody::UpdateSlideContacts(LegoU32 p_elapsedMs)
 
 	AgePlaneCache();
 
-	LegoFloat elapsedMs = static_cast<LegoFloat>(static_cast<LegoS32>(p_elapsedMs));
+	LegoFloat elapsedMs = static_cast<LegoFloat>(p_elapsedMs);
 	ComputeWheelPositions();
 
 	LegoFloat average = m_wheelProbes[0].m_wheelPosition.m_x;
@@ -1292,8 +1292,9 @@ void RacerCarBody::UpdateSlideContacts(LegoU32 p_elapsedMs)
 	GolBoundingVolume::HitTriangle* eventContext = &g_carBodyHitTriangle;
 	GolBoundingVolume::HitTriangle* collisionContext = eventContext;
 
-	for (LegoU32 resourceIndex = 1; resourceIndex < m_collisionWorldCount; resourceIndex++) {
-		GolBoundedEntity* resource = m_collisionWorlds[resourceIndex];
+	GolBoundedEntity** world = &m_collisionWorlds[1];
+	for (LegoU32 resourceIndex = 1; resourceIndex < m_collisionWorldCount; resourceIndex++, world++) {
+		GolBoundedEntity* resource = *world;
 
 		entryIndex = 0;
 		for (; entryIndex < sizeOfArray(m_axleMidpoints); entryIndex++) {

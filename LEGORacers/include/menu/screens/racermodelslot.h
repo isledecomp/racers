@@ -54,11 +54,11 @@ private:
 		undefined4 m_unk0x08; // 0x08
 	};
 
-	Triple m_unk0x7c;            // 0x7c
-	Triple m_unk0x88;            // 0x88
-	LegoU32 m_timerAMs;          // 0x94
-	LegoU32 m_timerBMs;          // 0x98
-	LegoBool32 m_promoteA;       // 0x9c
+	Triple m_unk0x7c;      // 0x7c
+	Triple m_unk0x88;      // 0x88
+	LegoU32 m_timerAMs;    // 0x94
+	LegoU32 m_timerBMs;    // 0x98
+	LegoBool32 m_promoteA; // 0x9c
 };
 
 #endif // RACERMODELSLOT_H

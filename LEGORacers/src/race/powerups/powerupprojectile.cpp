@@ -222,9 +222,8 @@ void PowerupProjectile::LaunchAtPoint(
 	GolVec3 delta;
 	delta.m_x = target->m_x - startPosition->m_x;
 	delta.m_y = m_targetPosition.m_y - m_startPosition.m_y;
-	// SCRATCH: see LaunchAtRacer
-	static const LegoFloat zeroB = 0.0f;
-	delta.m_z = zeroB;
+	static const LegoFloat g_zero = 0.0f;
+	delta.m_z = g_zero;
 	LegoFloat deltaY = delta.m_y;
 	LegoFloat distance = static_cast<LegoFloat>(sqrt(deltaY * deltaY + delta.m_x * delta.m_x));
 	LegoFloat inverseDistance;

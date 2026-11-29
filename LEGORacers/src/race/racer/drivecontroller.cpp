@@ -417,7 +417,7 @@ void DriveController::StartReturnToPath(RaceRouteRecord* p_record)
 {
 	LegoU32 flags = m_flags;
 	m_returnPreviewMs = 1000;
-	flags |= 0x40;
+	flags |= c_flagReturnToPath;
 	m_returnRecord = p_record;
 	m_flags = flags;
 	ReleaseSlide();

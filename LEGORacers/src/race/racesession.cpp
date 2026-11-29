@@ -1527,82 +1527,81 @@ void RaceSession::InitializeInput()
 					if (m_demoMode) {
 						continue;
 					}
-					{
-						if (m_context->m_inputBindings[playerIndex].m_deviceSubType == 4) {
-							joystick->SetAxisButtonEventsEnabled(TRUE);
-						}
 
-						LegoU32 event = m_context->m_inputBindings[playerIndex].m_events[0];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 0);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 0);
-						}
+					if (m_context->m_inputBindings[playerIndex].m_deviceSubType == 4) {
+						joystick->SetAxisButtonEventsEnabled(TRUE);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[1];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 1);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 1);
-						}
+					LegoU32 event = m_context->m_inputBindings[playerIndex].m_events[0];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 0);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 0);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[2];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 2);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 2);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[1];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 1);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 1);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[3];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 3);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 3);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[2];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 2);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 2);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[4];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 4);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 4);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[3];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 3);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 3);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[5];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 5);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 5);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[4];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 4);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 4);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[6];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 6);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 6);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[5];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 5);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 5);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[7];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 7);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 7);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[6];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 6);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 6);
+					}
 
-						event = m_context->m_inputBindings[playerIndex].m_events[8];
-						if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
-							inputSink->SetBinding(keyboard, event, 8);
-						}
-						else {
-							inputSink->SetBinding(joystick, event, 8);
-						}
+					event = m_context->m_inputBindings[playerIndex].m_events[7];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 7);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 7);
+					}
+
+					event = m_context->m_inputBindings[playerIndex].m_events[8];
+					if ((event & InputDevice::c_sourceCharacter) == InputDevice::c_sourceKeyboard && keyboard) {
+						inputSink->SetBinding(keyboard, event, 8);
+					}
+					else {
+						inputSink->SetBinding(joystick, event, 8);
 					}
 				}
 				inputSink->AcquireDevices();

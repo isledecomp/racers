@@ -1186,8 +1186,8 @@ void RaceHud::SetLayout(LegoS32 p_mode)
 	rowOffsetSteps = (static_cast<LegoU32>(7 * scaledTextHeight)) >> 3;
 	LegoFloat rowOffset = static_cast<LegoFloat>(rowOffsetSteps);
 	m_lapTimeY = topTextY;
-	m_positionY = topTextY;
 	m_positionX = positionX;
+	m_positionY = topTextY;
 	m_bestLapX = timeX;
 
 	rowOffset *= m_scaleY;

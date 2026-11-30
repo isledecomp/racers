@@ -141,8 +141,8 @@ void PowerupProjectile::LaunchAtRacer(
 	normalizedY *= inverseDistance;
 	delta.m_y = normalizedY;
 	racerDirection = p_racer->m_physics.m_velocityDirection;
-	static const LegoFloat zeroZ = 0.0f;
-	delta.m_z = zeroZ;
+	static const LegoFloat g_launchZeroZ = 0.0f;
+	delta.m_z = g_launchZeroZ;
 	LegoFloat dot = DotVectors(racerDirection, delta);
 	if (dot < 0.0f) {
 		dot = -dot;

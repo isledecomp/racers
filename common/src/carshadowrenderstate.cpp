@@ -32,8 +32,6 @@ extern const LegoU32 g_nextVertexIndex[3] = {1, 2, 0};
 // GLOBAL: LEGORACERS 0x004af568
 extern const LegoU32 g_previousVertexIndex[3] = {2, 0, 1};
 
-// A float array, not a GolMatrix3: any struct of 8 bytes or more makes VC6 align the object's .data
-// to 8, and both originals keep this object's .data 4-aligned (GOLDP 0x1005cd64).
 // GLOBAL: GOLDP 0x1005cd6c
 // GLOBAL: LEGORACERS 0x004be234
 LegoFloat g_identityMatrix[3][3] = {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}};

@@ -13,8 +13,6 @@ DECOMP_SIZE_ASSERT(GolD3DRenderSurface, 0x5c)
 #include <stdio.h>
 #include <string.h>
 
-// The original keeps the GolD3DRenderDevice draw tables in this object: in GolDP .data they come after
-// all of gold3drenderdevice's strings and right before this file's strings.
 // GLOBAL: GOLDP 0x1005c8a8
 DrawTriangleFunction GolD3DRenderDevice::g_drawTriangleLitTable[8] = {
 	&GolD3DRenderDevice::FUN_10011e60,

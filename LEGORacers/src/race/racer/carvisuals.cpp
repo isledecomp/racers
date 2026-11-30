@@ -102,8 +102,6 @@ extern const LegoFloat g_lookAtDotBeside = -0.2f;
 extern LegoU16 g_randomTable[1024];
 extern LegoU32 g_randomTableIndex;
 
-// Original object: these statics open the carvisuals object (initializers at LEGORACERS 0x43d540-0x43d590).
-
 // GLOBAL: LEGORACERS 0x004c67f8
 CarShadowRenderState g_carShadowRenderState;
 

@@ -231,7 +231,6 @@ LegoU32 SaveRecordList::Record::GetTrophy(undefined4 p_raceIndex) const
 }
 
 // Writes p_trophy into race p_raceIndex's two bits of the trophy word p_trophies and stores the word.
-// SetTrophy calls it from both of its success paths (the compiler merges the two copies back into one).
 // p_trophy comes back shifted into place and p_keepMask with the bits that were kept.
 inline static LegoBool32 StoreTrophy(
 	SaveRecordList::Record* p_record,

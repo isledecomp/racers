@@ -119,7 +119,6 @@ LegoFloat g_carBodySavedSlideBankAngle = 0.0f;
 // GLOBAL: LEGORACERS 0x004c6ea8
 GolVec3 g_carBodyContactForce = {0};
 
-// A float array, not a GolMatrix3: the original's copy is only 4-aligned (0x4c6eb4).
 // GLOBAL: LEGORACERS 0x004c6eb4
 LegoFloat g_carBodySavedInverseInertia[3][3] = {0};
 

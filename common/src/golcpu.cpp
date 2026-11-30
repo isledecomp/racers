@@ -18,7 +18,6 @@
 #endif
 #endif
 
-// Explicit zero initializers keep these in declaration order in .bss, as in the original.
 // GLOBAL: GOLDP 0x10065ed8
 LegoBool32 g_cpuidDetected = FALSE;
 

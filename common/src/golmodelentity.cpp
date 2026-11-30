@@ -9,8 +9,6 @@
 
 DECOMP_SIZE_ASSERT(GolModelEntity, 0x90)
 
-// Both originals keep g_maxFloat before -1.0f. The texture-scroll factors (1/65536, 1000/65536)
-// are literals: they sit after the vtable with the other pooled constants.
 // GLOBAL: GOLDP 0x10057268
 // GLOBAL: LEGORACERS 0x004af74c
 const LegoFloat g_maxFloat = FLT_MAX;

@@ -41,8 +41,6 @@ const LegoChar* g_fileFormatStr = "file %s\n";
 const GolFileParser::ParserTokenType g_binParserBracketSequence[] =
 	{GolFileParser::e_leftBracket, GolFileParser::e_int, GolFileParser::e_rightBracket, GolFileParser::e_rightBracket};
 
-// Both originals keep 127.0f in this object, right after the bracket sequence. It is defined
-// after g_dequant127 so that 1.0f / 127.0f stays a dynamic initializer (.bss), as in both.
 // GLOBAL: GOLDP 0x10057808
 // GLOBAL: LEGORACERS 0x004b0e08
 const LegoFloat g_floatConst127 = 127.0f;

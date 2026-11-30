@@ -16,8 +16,7 @@ DECOMP_SIZE_ASSERT(DecalGeometry::FloatBits, 0x04)
 DECOMP_SIZE_ASSERT(DecalGeometry::ProjectedCoordinates, 0x08)
 DECOMP_SIZE_ASSERT(DecalGeometry::ProjectedVertex, 0x20)
 
-// Explicit zero initializers keep these in declaration order in .bss, as in both originals. The four
-// g_unk floats are unreferenced. GolDP links this object too (its code is dropped there, the data stays).
+// The four g_unk floats are unreferenced.
 
 // GLOBAL: GOLDP 0x10065158
 // GLOBAL: LEGORACERS 0x004c3de8
@@ -91,7 +90,7 @@ DecalGeometry::ProjectedVertex g_decalProjectedVertices[76] = {0};
 // GLOBAL: LEGORACERS 0x004c47a8
 GolVec3 g_decalQueryPoints[5] = {0};
 
-// The two 0.001f constants are unreferenced in both originals.
+// The two 0.001f constants are unreferenced.
 
 // GLOBAL: GOLDP 0x10057650
 // GLOBAL: LEGORACERS 0x004af90c

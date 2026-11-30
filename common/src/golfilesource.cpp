@@ -11,7 +11,6 @@ DECOMP_SIZE_ASSERT(GolFileSource, 0x34)
 // GLOBAL: LEGORACERS 0x004c1a3c
 const LegoChar* g_jamReadError = "Error reading JAM file.";
 
-// Explicit zero initializers keep the buffers in declaration order in .bss, as in both originals.
 // GLOBAL: GOLDP 0x10065e88
 // GLOBAL: LEGORACERS 0x004c73a4
 LegoChar g_nameBuffer[GOL_NAME_LENGTH] = {0};

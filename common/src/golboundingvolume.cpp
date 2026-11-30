@@ -13,13 +13,11 @@ DECOMP_SIZE_ASSERT(GolBoundingVolume::TraversalEntry, 0x0c)
 DECOMP_SIZE_ASSERT(GolBoundingVolume, 0x64)
 DECOMP_SIZE_ASSERT(GolBoundingVolume::BvbTxtParser, 0x1fc)
 
-// The BSP plane normals are stored as 2.30 fixed point. Both originals keep this scale first in the
-// object's .rdata, before the vtables, so it is named (a literal would come after them).
+// The BSP plane normals are stored as 2.30 fixed point.
 // GLOBAL: GOLDP 0x10056c38
 const LegoFloat g_planeNormalScale = 1.0f / 1073741824.0f;
 
-// The explicit zero initializers keep these in declaration order in .bss, as in both originals
-// (the compiler orders uninitialized globals by name). The first four are unreferenced.
+// The first four are unreferenced.
 
 // GLOBAL: GOLDP 0x10063b70
 // GLOBAL: LEGORACERS 0x004c26d8

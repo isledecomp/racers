@@ -33,8 +33,7 @@ DECOMP_SIZE_ASSERT(GolViewFrustum, 0xcc)
 DECOMP_SIZE_ASSERT(GolRenderDevice, 0x140)
 
 #ifdef BUILDING_GOL
-// GolDP's copy of this object starts its .rdata with a FLT_MAX nothing references (before the
-// vtable); LEGORacers' copy has none (its .rdata starts with -511.5, 0x4af870).
+// A FLT_MAX nothing references.
 // GLOBAL: GOLDP 0x10057334
 extern const LegoFloat g_unk0x10057334 = FLT_MAX;
 #endif

@@ -4,9 +4,7 @@
 #include "golcpu.h"
 #include "render/golsoftwarerenderer.h"
 
-// The software rasterizers' float constants, in the original's order (GOLDP 0x10057970-0x100579dc). They
-// come before this object's own tables; golrasterizers2 uses most of them. The ones nothing references
-// are kept as defined.
+// The software rasterizers' float constants; golrasterizers2 uses most of them.
 
 // GLOBAL: GOLDP 0x10057970
 extern const float g_unk0x10057970 = 0.000015258789f;

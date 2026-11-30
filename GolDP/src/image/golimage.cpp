@@ -23,7 +23,6 @@ extern GolBmpFile g_bmpFile;
 // GLOBAL: GOLDP 0x10062b18
 static GolImgFile g_tileImgFile;
 
-// The explicit initializer places the quad after g_tileImgFile in .bss, as in the original.
 // GLOBAL: GOLDP 0x100630c8
 static D3DTLVERTEX g_imageQuad[4] = {0};
 

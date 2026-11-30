@@ -62,10 +62,6 @@ extern LegoU32 g_randomTableIndex;
 
 DECOMP_SIZE_ASSERT(RaceModeRunner, 0x37b8)
 
-// The original's .bss holds these in declaration order, so all of them have explicit zero initializers
-// (VC6 orders uninitialized globals by a hash of the name). g_raceModeRunner (0x4c4914) is racemoderunner.cpp's:
-// this object's .bss is 8-aligned (g_displayDriverGuid), so it starts at 0x4c4918.
-
 // GLOBAL: LEGORACERS 0x004c4918
 MenuManager* g_menuManager = NULL;
 
@@ -75,7 +71,7 @@ LegoChar g_raceNameBuffer[9] = {0};
 // GLOBAL: LEGORACERS 0x004c4928
 DisplayDriverGuid g_displayDriverGuid = {0};
 
-// Unreferenced: the original reserves these 0x100 bytes after g_displayDriverGuid.
+// Unreferenced.
 // GLOBAL: LEGORACERS 0x004c4938
 undefined g_unk0x004c4938[0x100] = {0};
 
@@ -474,7 +470,7 @@ void MenuManager::UnloadMenuImages()
 	}
 }
 
-// Copies one save record; the size is a parameter, so the count is loaded before the addresses.
+// Copies one save record.
 inline void CopySaveRecord(void* p_dest, const void* p_src, LegoU32 p_size)
 {
 	::memcpy(p_dest, p_src, p_size);

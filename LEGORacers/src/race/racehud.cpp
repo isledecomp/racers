@@ -842,14 +842,14 @@ void RaceHud::DrawRotatingMap()
 
 	vertices[0].m_x = static_cast<LegoFloat>(mapRect.m_left);
 	vertices[0].m_y = static_cast<LegoFloat>(mapRect.m_top);
-	LegoFloat value = static_cast<LegoFloat>(mapRect.m_right);
-	vertices[1].m_x = value;
+	directionLengthScale = static_cast<LegoFloat>(mapRect.m_right);
+	vertices[1].m_x = directionLengthScale;
 	vertices[1].m_y = static_cast<LegoFloat>(mapRect.m_top);
-	vertices[2].m_x = value;
-	value = static_cast<LegoFloat>(mapRect.m_bottom);
-	vertices[2].m_y = value;
+	vertices[2].m_x = directionLengthScale;
+	directionLengthScale = static_cast<LegoFloat>(mapRect.m_bottom);
+	vertices[2].m_y = directionLengthScale;
 	vertices[3].m_x = static_cast<LegoFloat>(mapRect.m_left);
-	vertices[3].m_y = value;
+	vertices[3].m_y = directionLengthScale;
 	vertices[4].m_x = vertices[0].m_x + 1.0f;
 	vertices[4].m_y = vertices[0].m_y + 1.0f;
 	vertices[5].m_x = vertices[1].m_x - 1.0f;

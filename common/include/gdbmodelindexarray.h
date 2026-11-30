@@ -42,7 +42,7 @@ public:
 	{
 		m_indices[p_index].m_a = p_a;
 		m_indices[p_index].m_b = p_b;
-		m_indices[p_index].m_c = p_c;
+		GetMutableIndex(p_index)->m_c = p_c;
 	}
 
 protected:

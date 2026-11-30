@@ -52,6 +52,9 @@ extern LegoU32 g_silhouetteFlattenFlag;
 extern LegoU32 g_raceLapCount;
 extern LegoFloat g_cursePhaseScale;
 
+// GLOBAL: LEGORACERS 0x004b0b08
+extern const LegoFloat g_wheelParticleVelocityScale = 0.60000002f;
+
 // FUNCTION: LEGORACERS 0x0043d5a0
 CarVisuals::CarVisuals()
 {
@@ -508,12 +511,12 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 			StopSlideSkid();
 		}
 
-		for (LegoU32 wheelIndex = 0; wheelIndex < sizeOfArray(m_wheelSkidFlags); wheelIndex++) {
-			if (m_wheelSkidFlags[wheelIndex] & c_wheelSkidFading) {
-				m_skidFadeTimers[wheelIndex] += p_elapsedMs;
-				if (m_skidFadeTimers[wheelIndex] > 1000) {
-					m_wheelSkidFlags[wheelIndex] &= ~c_wheelSkidFading;
-					m_skidFadeTimers[wheelIndex] = 0;
+		for (LegoU32 i = 0; i < sizeOfArray(m_wheelSkidFlags); i++) {
+			if (m_wheelSkidFlags[i] & c_wheelSkidFading) {
+				m_skidFadeTimers[i] += p_elapsedMs;
+				if (m_skidFadeTimers[i] > 1000) {
+					m_wheelSkidFlags[i] &= ~c_wheelSkidFading;
+					m_skidFadeTimers[i] = 0;
 				}
 			}
 		}
@@ -533,22 +536,22 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 
 		SoundVector position;
 		GolVec3 velocity = m_racerPhysics->m_velocity;
-		velocity.m_x *= 0.6f;
-		velocity.m_y *= 0.6f;
-		velocity.m_z *= 0.6f;
+		velocity.m_x *= g_wheelParticleVelocityScale;
+		LegoFloat y = velocity.m_y;
+		y *= g_wheelParticleVelocityScale;
+		velocity.m_y = y;
+		LegoFloat z = velocity.m_z;
+		z *= g_wheelParticleVelocityScale;
+		velocity.m_z = z;
 
 		for (LegoS32 particleIndex = 0; particleIndex < 4; particleIndex++) {
 			if (m_wheelParticles[particleIndex]) {
 				static_cast<GolVec3&>(position) = m_racerPhysics->m_wheelProbes[particleIndex].m_wheelPosition;
 				CopyParticleOrientation(m_carEntity, m_wheelParticles[particleIndex]);
 
-				if (m_wheelParticles[particleIndex]->m_particle) {
-					m_wheelParticles[particleIndex]->m_particle->SetPosition(&position);
-				}
+				m_wheelParticles[particleIndex]->SetPosition(&position);
 
-				if (m_wheelParticles[particleIndex]->m_particle) {
-					m_wheelParticles[particleIndex]->m_particle->SetVelocity(&velocity);
-				}
+				m_wheelParticles[particleIndex]->SetVelocity(&velocity);
 			}
 		}
 
@@ -558,12 +561,15 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 
 		if (m_flags & c_flagAirborne) {
 			LegoU32 state = m_racer->m_physics.m_contactCount;
-			if (m_lastGroundedWheelCount < state) {
+			LegoU32 previousGroundedWheelCount = m_lastGroundedWheelCount;
+			if (previousGroundedWheelCount < state) {
+				LegoU32 wheelContactDelta = state - previousGroundedWheelCount;
+				if (wheelContactDelta == 0) {
+				}
 				m_flags &= ~c_flagAirborne;
-
 				m_carEntity->GetPosition(&position);
 
-				switch (state - m_lastGroundedWheelCount) {
+				switch (wheelContactDelta) {
 				case 1:
 					m_racer->m_soundSource->PlaySpatialSoundById(
 						0x3f,
@@ -603,7 +609,8 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 		m_lastGroundedWheelCount = m_racer->m_physics.m_contactCount;
 
 		if (m_dustParticle) {
-			if (!m_dustParticle->m_particle || m_dustParticle->m_particle->GetSpawnedCount() >= 10) {
+			LegoBool32 finished = !m_dustParticle->m_particle || m_dustParticle->m_particle->GetSpawnedCount() >= 10;
+			if (finished) {
 				m_particleAnimation->FinishRef(m_dustParticle);
 				m_dustParticle = NULL;
 			}
@@ -618,18 +625,16 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 
 				CopyParticleOrientation(m_carEntity, m_dustParticle);
 
-				if (m_dustParticle->m_particle) {
-					m_dustParticle->m_particle->SetPosition(&position);
-				}
+				m_dustParticle->SetPosition(&position);
 
-				if (m_dustParticle->m_particle) {
-					m_dustParticle->m_particle->SetVelocity(&velocity);
-				}
+				m_dustParticle->SetVelocity(&velocity);
 			}
 		}
 
 		if (m_carSmokeParticle) {
-			if (!m_carSmokeParticle->m_particle || m_carSmokeParticle->m_particle->GetSpawnedCount() >= 4) {
+			LegoBool32 finished =
+				!m_carSmokeParticle->m_particle || m_carSmokeParticle->m_particle->GetSpawnedCount() >= 4;
+			if (finished) {
 				m_particleAnimation->FinishRef(m_carSmokeParticle);
 				m_carSmokeParticle = NULL;
 			}
@@ -642,13 +647,9 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 
 				CopyParticleOrientation(m_carEntity, m_carSmokeParticle);
 
-				if (m_carSmokeParticle->m_particle) {
-					m_carSmokeParticle->m_particle->SetPosition(&position);
-				}
+				m_carSmokeParticle->SetPosition(&position);
 
-				if (m_carSmokeParticle->m_particle) {
-					m_carSmokeParticle->m_particle->SetVelocity(&velocity);
-				}
+				m_carSmokeParticle->SetVelocity(&velocity);
 			}
 		}
 
@@ -656,12 +657,12 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 			position.Clear();
 
 			g_randomTableIndex = (g_randomTableIndex + 1) & c_randomTableMask;
-			LegoBool32 chooseSecond = (g_randomTable[g_randomTableIndex] >> 1) & 1;
 			LegoBool32 found = FALSE;
+			LegoU32 randomByte = static_cast<LegoU8>(g_randomTable[g_randomTableIndex]);
 
-			LegoU8* tireFlags = m_wheelSkidFlags;
-			for (LegoS32 tireIndex = 0; tireIndex < sizeOfArray(m_wheelSkidFlags); tireIndex++, tireFlags++) {
-				if (*tireFlags & c_wheelSkidActive) {
+			for (LegoS32 tireIndex = 0; tireIndex < 4; tireIndex++) {
+				LegoBool32 chooseSecond = (randomByte >> 1) & 1;
+				if (m_wheelSkidFlags[tireIndex] & c_wheelSkidActive) {
 					if ((chooseSecond && !found) || (!chooseSecond && found)) {
 						static_cast<GolVec3&>(position) = m_racerPhysics->m_wheelProbes[tireIndex].m_wheelPosition;
 					}
@@ -671,13 +672,9 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 
 			CopyParticleOrientation(m_carEntity, m_tireSmokeParticle);
 
-			if (m_tireSmokeParticle->m_particle) {
-				m_tireSmokeParticle->m_particle->SetPosition(&position);
-			}
+			m_tireSmokeParticle->SetPosition(&position);
 
-			if (m_tireSmokeParticle->m_particle) {
-				m_tireSmokeParticle->m_particle->SetVelocity(&velocity);
-			}
+			m_tireSmokeParticle->SetVelocity(&velocity);
 		}
 		m_flags &= ~c_flagShadowVisible;
 	}

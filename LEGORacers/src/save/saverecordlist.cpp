@@ -230,6 +230,29 @@ LegoU32 SaveRecordList::Record::GetTrophy(undefined4 p_raceIndex) const
 	return (value >> shift) & 3;
 }
 
+// Writes p_trophy into race p_raceIndex's two bits of the trophy word p_trophies and stores the word.
+// p_trophy comes back shifted into place and p_keepMask with the bits that were kept.
+inline static LegoBool32 StoreTrophy(
+	SaveRecordList::Record* p_record,
+	LegoU16 p_trophies,
+	LegoU32 p_raceIndex,
+	LegoU32& p_trophy,
+	LegoU16& p_keepMask
+)
+{
+	LegoU32 bitShift = p_raceIndex << 1;
+	p_trophy <<= bitShift;
+	p_keepMask = ~(3 << bitShift);
+	if (p_keepMask) {
+	}
+
+	p_trophies = static_cast<LegoU16>((p_trophies & p_keepMask) | p_trophy);
+	p_record->m_data[0x22b] = static_cast<LegoU8>(p_trophies);
+	p_record->m_data[0x22c] = static_cast<LegoU8>(p_trophies >> 8);
+	p_record->MarkDirty();
+	return TRUE;
+}
+
 // FUNCTION: LEGORACERS 0x0042b640
 LegoBool32 SaveRecordList::Record::SetTrophy(LegoU32 p_raceIndex, LegoU32 p_trophy)
 {
@@ -237,24 +260,22 @@ LegoBool32 SaveRecordList::Record::SetTrophy(LegoU32 p_raceIndex, LegoU32 p_trop
 		return FALSE;
 	}
 
-	LegoU16 value = static_cast<LegoU16>((m_data[0x22c] << 8) + m_data[0x22b]);
+	LegoU16 keepMask = 0;
+	LegoU16 trophies = static_cast<LegoU16>((m_data[0x22c] << 8) + m_data[0x22b]);
 
-	LegoU16 existing = value;
+	LegoU16 existing = trophies;
 	LegoU16 shift = static_cast<LegoU16>(p_raceIndex);
 	shift <<= 1;
 	existing >>= shift;
 	existing &= 3;
-	if (existing && static_cast<LegoU16>(p_trophy) >= existing) {
+	if (!existing) {
+		return StoreTrophy(this, trophies, p_raceIndex, p_trophy, keepMask);
+	}
+	if (static_cast<LegoU16>(p_trophy) >= existing) {
 		return FALSE;
 	}
 
-	LegoU32 bitShift = p_raceIndex << 1;
-	value = static_cast<LegoU16>((value & ~(3 << bitShift)) | (p_trophy << bitShift));
-	m_data[0x22b] = static_cast<LegoU8>(value);
-	m_data[0x22c] = static_cast<LegoU8>(value >> 8);
-	MarkDirty();
-
-	return TRUE;
+	return StoreTrophy(this, trophies, p_raceIndex, p_trophy, keepMask);
 }
 
 // FUNCTION: LEGORACERS 0x0042b6d0

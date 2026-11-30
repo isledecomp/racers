@@ -56,7 +56,7 @@ public:
 		PieceRecord();
 		~PieceRecord();
 
-		LegoS32 SetName(LegoChar* p_name);
+		void SetName(LegoChar* p_name);
 		LegoS32 GetWidth() const;
 		LegoS32 GetHeight() const;
 		LegoS32 GetMaxCellValue() const;

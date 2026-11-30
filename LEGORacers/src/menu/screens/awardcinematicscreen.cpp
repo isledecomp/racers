@@ -432,26 +432,28 @@ void AwardCinematicScreen::CreateWidgets()
 LegoBool32 AwardCinematicScreen::GrantAwards()
 {
 	GameState* gameState = &m_context->m_saveSystem.GetGameState();
+	LegoU16 menuId = m_resourceMenuId;
 
-	if (m_resourceMenuId != c_menuChampAward1 && m_resourceMenuId != c_menuChampAward2 &&
-		m_resourceMenuId != c_menuChampAward3) {
+	if (menuId != c_menuChampAward1 && menuId != c_menuChampAward2 && menuId != c_menuChampAward3) {
 		return FALSE;
 	}
 
-	if (m_context->m_context->m_playerRecordStates[0].m_recordSource == 0) {
+	LegoRacers::Context* context = m_context->m_context;
+
+	if (context->m_playerRecordStates[0].m_recordSource == 0) {
 		return FALSE;
 	}
 
-	SaveRecordList* records;
+	SaveRecordList* records = NULL;
 
-	switch (m_context->m_context->m_playerRecordStates[0].m_recordSource) {
+	switch (context->m_playerRecordStates[0].m_recordSource) {
 	case 1:
 	case 3:
 		records = &m_context->m_saveSystem.GetSessionSave();
 		break;
 	case 2:
-		records =
-			&m_context->m_saveSystem.GetMemoryCardSaves()[m_context->m_context->m_playerRecordStates[0].m_saveIndex];
+		context = m_context->m_context;
+		records = &m_context->m_saveSystem.GetMemoryCardSaves()[context->m_playerRecordStates[0].m_saveIndex];
 		break;
 	default:
 		return FALSE;
@@ -462,9 +464,7 @@ LegoBool32 AwardCinematicScreen::GrantAwards()
 	}
 
 	CircuitDefinitionList::CircuitDefinition* circuitDefinition =
-		static_cast<CircuitDefinitionList::CircuitDefinition*>(
-			m_context->m_circuitList.GetName(m_context->m_context->m_circuitName)
-		);
+		m_context->m_circuitList.FindCircuit(m_context->m_context->m_circuitName);
 	m_trophyAwarded = GrantTrophy(records, circuitDefinition);
 
 	if (m_resourceMenuId != c_menuChampAward1 && m_resourceMenuId != c_menuChampAward2) {

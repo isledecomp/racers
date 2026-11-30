@@ -188,22 +188,22 @@ MenuWidget* MenuTextField::HandleCharacterInput(InputEventQueue::Event* p_event)
 				m_soundGroupBinding->PlaySoundByIndex(m_editSoundIds.m_ids[2]);
 				return this;
 			}
+
+			m_soundGroupBinding->PlaySoundByIndex(m_editSoundIds.m_ids[3]);
+			return this;
 		}
 		else {
 			LegoS32 charsetLength = m_charset.SelectionLength();
-			for (LegoS32 i = 0;;) {
-				if (i >= charsetLength) {
-					m_soundGroupBinding->PlaySoundByIndex(m_editSoundIds.m_ids[3]);
-					return NULL;
-				}
-
+			for (LegoS32 i = 0; i < charsetLength; i++) {
 				if (character == *m_charset.FromCursor(i)) {
-					break;
+					goto found;
 				}
-
-				i++;
 			}
 
+			m_soundGroupBinding->PlaySoundByIndex(m_editSoundIds.m_ids[3]);
+			return NULL;
+
+		found:
 			if (m_length != m_maxLength) {
 				*m_text.FromCursor(m_length++) = character;
 				m_text.FirstLine();

@@ -134,29 +134,32 @@ LegoS32 LegoPieceLibrary::PieceRecord::GetMaxCellValue() const
 }
 
 // FUNCTION: LEGORACERS 0x0049eb90
-LegoS32 LegoPieceLibrary::PieceRecord::SetName(LegoChar* p_name)
+void LegoPieceLibrary::PieceRecord::SetName(LegoChar* p_name)
 {
 	LegoS32 length = 0;
+	LegoChar value = *p_name;
 
-	while (*p_name) {
+	while (value) {
 		if (length >= 8) {
 			break;
 		}
 
-		m_name[length] = *p_name;
+		m_name[length] = value;
 		p_name++;
 		length++;
+		value = *p_name;
 	}
 
 	if (length < 8) {
 		LegoS32 remaining = 8 - length;
 		LegoChar* dest = &m_name[length];
 		length = 0;
-		::memset(dest, 0, remaining);
+		::memset(dest, length, remaining);
+		m_name[8] = length;
 	}
-
-	m_name[8] = 0;
-	return length;
+	else {
+		m_name[8] = 0;
+	}
 }
 
 // FUNCTION: LEGORACERS 0x0049ebf0
@@ -289,6 +292,9 @@ void LegoPieceLibrary::GetTextureCoordinate(LegoS32 p_index, LegoFloat* p_u, Leg
 LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 {
 	GolFileParser* parser;
+	LegoS32 x;
+	LegoS32 y;
+	LegoS32 z;
 	if (p_binary) {
 		parser = new GolBinParser;
 		if (parser == NULL) {
@@ -318,11 +324,15 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 			LegoS32 i;
 			for (i = 0; i < m_pieceCount; i++) {
 				m_pieces[i].m_library = this;
-				m_pieces[i].SetName(parser->ReadString());
+				LegoChar* name = parser->ReadString();
+				m_pieces[i].SetName(name);
 				m_pieces[i].m_pieceType = static_cast<LegoU16>(parser->ReadInteger());
-				m_pieces[i].m_shapeData = &m_shapeData[parser->ReadInteger()];
-				m_pieces[i].m_indexCommandCount = static_cast<LegoU16>(parser->ReadInteger());
-				m_pieces[i].m_indexOffset = parser->ReadInteger();
+				x = parser->ReadInteger();
+				m_pieces[i].m_shapeData = &m_shapeData[x];
+				y = parser->ReadInteger();
+				m_pieces[i].m_indexCommandCount = static_cast<LegoU16>(y);
+				z = parser->ReadInteger();
+				m_pieces[i].m_indexOffset = z;
 			}
 			SkipCurrentBlock(*parser);
 			break;
@@ -348,9 +358,9 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 			}
 			LegoS32 i;
 			for (i = 0; i < m_positionCount; i++) {
-				LegoS32 x = parser->ReadInteger();
-				LegoS32 y = parser->ReadInteger();
-				LegoS32 z = parser->ReadInteger();
+				x = parser->ReadInteger();
+				y = parser->ReadInteger();
+				z = parser->ReadInteger();
 				Position* position = &m_positions[i];
 				position->m_x = static_cast<LegoS16>(x);
 				position->m_y = static_cast<LegoS16>(y);
@@ -367,9 +377,9 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 			}
 			LegoS32 i;
 			for (i = 0; i < m_normalCount; i++) {
-				LegoS32 x = parser->ReadInteger();
-				LegoS32 y = parser->ReadInteger();
-				LegoS32 z = parser->ReadInteger();
+				x = parser->ReadInteger();
+				y = parser->ReadInteger();
+				z = parser->ReadInteger();
 				LegoU8* normal = &m_normals[i * 3];
 				normal[0] = static_cast<LegoU8>(x);
 				normal[1] = static_cast<LegoU8>(y);
@@ -385,11 +395,11 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 				GOL_FATALERROR(c_golErrorOutOfMemory);
 			}
 			for (LegoS32 i = 0; i < m_textureCoordinateCount; i++) {
-				LegoS32 u = parser->ReadInteger();
-				LegoS32 v = parser->ReadInteger();
+				x = parser->ReadInteger();
+				y = parser->ReadInteger();
 				TextureCoordinate* textureCoordinate = &m_textureCoordinates[i];
-				textureCoordinate->m_u = static_cast<LegoS16>(u);
-				textureCoordinate->m_v = static_cast<LegoS16>(v);
+				textureCoordinate->m_u = static_cast<LegoS16>(x);
+				textureCoordinate->m_v = static_cast<LegoS16>(y);
 			}
 			SkipCurrentBlock(*parser);
 			break;
@@ -402,11 +412,11 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 			}
 			LegoS32 i;
 			for (i = 0; i < m_shapeDataPairCount; i++) {
-				LegoS32 first = parser->ReadInteger();
-				LegoS32 second = parser->ReadInteger();
+				x = parser->ReadInteger();
+				y = parser->ReadInteger();
 				ShapeCell* shapeData = &m_shapeData[i];
-				shapeData->m_first = static_cast<LegoU8>(first);
-				shapeData->m_second = static_cast<LegoU8>(second);
+				shapeData->m_first = static_cast<LegoU8>(x);
+				shapeData->m_second = static_cast<LegoU8>(y);
 			}
 			SkipCurrentBlock(*parser);
 			break;
@@ -433,7 +443,7 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 				variantCount++;
 			}
 			else {
-				piece->m_variantIndex = 0;
+				m_pieces[i].m_variantIndex = 0;
 				previousPieceType = pieceType;
 
 				if (variantCount > 0) {
@@ -446,10 +456,8 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 			}
 		}
 
-		if (variantCount > 0) {
-			for (LegoS32 j = 0; j < variantCount; j++) {
-				m_pieces[i - j - 1].m_variantCount = static_cast<LegoU8>(variantCount);
-			}
+		for (LegoS32 j = 0; j < variantCount; j++) {
+			m_pieces[i - j - 1].m_variantCount = static_cast<LegoU8>(variantCount);
 		}
 	}
 
@@ -462,8 +470,6 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 		highPieceBaseOffset = highBasePiece->m_indexCommandCount;
 	}
 
-	LegoS32 x;
-	LegoS32 y;
 	for (i = 0; i < m_pieceCount; i++) {
 		PieceRecord& piece = m_pieces[i];
 		LegoS32 offset = piece.m_indexCommandCount;
@@ -487,14 +493,15 @@ LegoS32 LegoPieceLibrary::Load(const LegoChar* p_filename, undefined4 p_binary)
 		}
 	}
 
+	LegoS32 result = lowPieceOffset;
 	if (m_maxHighPieceOffset < highPieceOffset) {
 		m_maxHighPieceOffset = highPieceOffset;
 	}
-	if (m_maxLowPieceOffset < lowPieceOffset) {
-		m_maxLowPieceOffset = lowPieceOffset;
+	if (m_maxLowPieceOffset < result) {
+		m_maxLowPieceOffset = result;
 	}
 
-	return lowPieceOffset;
+	return result;
 }
 
 // FUNCTION: LEGORACERS 0x0049f410

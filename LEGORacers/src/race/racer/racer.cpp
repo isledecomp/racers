@@ -50,14 +50,14 @@ extern LegoFloat g_cosineTable[1024];
 
 inline LegoFloat DotVectors(const GolVec3& p_left, const GolVec3& p_right)
 {
+	LegoFloat rightY = p_right.m_y;
 	LegoFloat result = p_left.m_z;
 	LegoFloat z = p_right.m_z;
 	result *= z;
 	LegoFloat y = p_left.m_y;
-	LegoFloat rightY = p_right.m_y;
 	y *= rightY;
-	result += y;
-	result += p_left.m_x * p_right.m_x;
+	LegoFloat x = p_left.m_x * p_right.m_x;
+	result = result + y + x;
 
 	return result;
 }
@@ -1363,6 +1363,19 @@ void Racer::StopEngineSounds()
 	}
 }
 
+inline LegoFloat DotProduct(const GolVec3& p_left, const GolVec3& p_right)
+{
+	LegoFloat result = p_left.m_z;
+	LegoFloat rz = p_right.m_z;
+	result *= rz;
+	LegoFloat y = p_left.m_y;
+	y *= p_right.m_y;
+	result += y;
+	result += p_left.m_x * p_right.m_x;
+
+	return result;
+}
+
 // FUNCTION: LEGORACERS 0x00438560
 void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 {
@@ -1399,7 +1412,6 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 	if (firstRacer->m_flags & c_flagGhost) {
 		return;
 	}
-
 	if (secondRacer && (secondRacer->m_flags & c_flagGhost)) {
 		return;
 	}
@@ -1414,30 +1426,45 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 
 	GolVec3* normal = &collision->m_normal;
 	GolVec3 impulse;
-	GolMath::ScaleVector3(normal, ((collision->m_penetrationDepth)), &impulse);
+	GolMath::ScaleVector3(normal, collision->m_penetrationDepth, &impulse);
 
+	RacerPhysics* firstPhysics = &firstRacer->m_physics;
 	firstRacer->m_physics.MoveBy(&impulse);
 
-	GolVec3 firstVelocity = firstTarget->m_velocity;
-	GolVec3 secondVelocity = secondTarget->m_velocity;
+	GolVec3 firstAxis;
+	firstAxis.m_x = 0.0f;
+	firstAxis.m_y = 0.0f;
+	firstAxis.m_z = 0.0f;
+	GolVec3 angular;
+	angular.m_x = 0.0f;
+	GolVec3 firstVector;
+	firstVector.m_x = firstTarget->m_velocity.m_x;
+	firstVector.m_y = firstTarget->m_velocity.m_y;
+	firstVector.m_z = firstTarget->m_velocity.m_z;
+	GolVec3 secondVelocity;
+	secondVelocity.m_x = secondTarget->m_velocity.m_x;
+	secondVelocity.m_y = secondTarget->m_velocity.m_y;
+	secondVelocity.m_z = secondTarget->m_velocity.m_z;
 	GolVec3 collisionNormal = *normal;
-	GolVec3 firstCenter = firstTarget->m_centerOfMassWorld;
-	GolVec3 secondCenter = secondTarget->m_centerOfMassWorld;
 	GolVec3 relativeVelocity;
-	relativeVelocity.m_x = firstVelocity.m_x - secondVelocity.m_x;
-	relativeVelocity.m_y = firstVelocity.m_y - secondVelocity.m_y;
-	relativeVelocity.m_z = firstVelocity.m_z - secondVelocity.m_z;
+	relativeVelocity.m_x = firstVector.m_x - secondVelocity.m_x;
+	relativeVelocity.m_y = firstVector.m_y - secondVelocity.m_y;
+	relativeVelocity.m_z = firstVector.m_z - secondVelocity.m_z;
+	firstVector = firstTarget->m_centerOfMassWorld;
+	GolVec3 secondCenter = secondTarget->m_centerOfMassWorld;
+	LegoFloat impulseNumerator = -DotVectors(relativeVelocity, collisionNormal);
+	impulseNumerator *= (g_collisionRestitution + 1.0f);
 
-	LegoFloat impulseNumerator = ((-DotVectors(relativeVelocity, collisionNormal)) * ((g_collisionRestitution + 1.0f)));
-
-	LegoFloat collisionNormalLengthSquared = GOLVECTOR3_DOT(collisionNormal, collisionNormal);
+	LegoFloat collisionNormalLengthSquared = DotVectors(collisionNormal, collisionNormal);
 	LegoFloat inverseMassTerm =
-		(secondTarget->m_inverseMass + ((firstTarget->m_inverseMass))) * collisionNormalLengthSquared;
+		GOL_MUL(((secondTarget->m_inverseMass + firstTarget->m_inverseMass)), collisionNormalLengthSquared);
+
+	SoundVector* contactPosition = reinterpret_cast<SoundVector*>(&collision->m_contactPoint);
 
 	GolVec3 firstContactOffset;
-	firstContactOffset.m_x = firstCenter.m_x - collision->m_contactPoint.m_x;
-	firstContactOffset.m_y = firstCenter.m_y - collision->m_contactPoint.m_y;
-	firstContactOffset.m_z = firstCenter.m_z - collision->m_contactPoint.m_z;
+	firstContactOffset.m_x = firstVector.m_x - collision->m_contactPoint.m_x;
+	firstContactOffset.m_y = firstVector.m_y - collision->m_contactPoint.m_y;
+	firstContactOffset.m_z = firstVector.m_z - collision->m_contactPoint.m_z;
 	GolMath::NormalizeVector3(firstContactOffset, &firstContactOffset);
 
 	GolVec3 secondContactOffset;
@@ -1447,47 +1474,57 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 	GolMath::NormalizeVector3(secondContactOffset, &secondContactOffset);
 
 	GolMatrix3 firstInertia;
-	firstInertia.m_rows[0] = firstTarget->m_worldInverseInertia.m_rows[0];
-	firstInertia.m_rows[1] = firstTarget->m_worldInverseInertia.m_rows[1];
-	firstInertia.m_rows[2] = firstTarget->m_worldInverseInertia.m_rows[2];
-	GolVec3& angularAxis = secondCenter;
-	GolMath::CrossVector3(&firstContactOffset, normal, &angularAxis);
-	GolVec3 angular;
-	angular.m_x = firstInertia.m_m[0][0] * angularAxis.m_x;
-	angular.m_y = firstInertia.m_m[0][1] * angularAxis.m_x;
-	angular.m_z = firstInertia.m_m[0][2] * angularAxis.m_x;
-	angular.m_x += firstInertia.m_m[1][0] * angularAxis.m_y;
-	angular.m_y += firstInertia.m_m[1][1] * angularAxis.m_y;
-	angular.m_z += firstInertia.m_m[1][2] * angularAxis.m_y;
-	angular.m_x += firstInertia.m_m[2][0] * angularAxis.m_z;
-	angular.m_y += firstInertia.m_m[2][1] * angularAxis.m_z;
-	angular.m_z += firstInertia.m_m[2][2] * angularAxis.m_z;
+	firstInertia.m_m[0][0] = firstTarget->m_worldInverseInertia.m_m[0][0];
+	firstInertia.m_m[0][1] = firstTarget->m_worldInverseInertia.m_m[0][1];
+	firstInertia.m_m[0][2] = firstTarget->m_worldInverseInertia.m_m[0][2];
+	firstInertia.m_m[1][0] = firstTarget->m_worldInverseInertia.m_m[1][0];
+	firstInertia.m_m[1][1] = firstTarget->m_worldInverseInertia.m_m[1][1];
+	firstInertia.m_m[1][2] = firstTarget->m_worldInverseInertia.m_m[1][2];
+	firstInertia.m_m[2][0] = firstTarget->m_worldInverseInertia.m_m[2][0];
+	firstInertia.m_m[2][1] = firstTarget->m_worldInverseInertia.m_m[2][1];
+	firstInertia.m_m[2][2] = firstTarget->m_worldInverseInertia.m_m[2][2];
 
-	GolVec3& firstAngularContribution = secondCenter;
-	GolMath::CrossVector3(&angular, &firstContactOffset, &firstAngularContribution);
+	GolMath::CrossVector3(&firstContactOffset, normal, &firstAxis);
 
-	GolVec3& secondAngularAxis = firstCenter;
-	GolMath::CrossVector3(&secondContactOffset, normal, &secondAngularAxis);
+	angular.m_x = (GOL_MUL((firstInertia.m_m[0][0]), firstAxis.m_x));
+	angular.m_y = GOL_MUL((firstInertia.m_m[0][1]), firstAxis.m_x);
+	angular.m_z = GOL_MUL((firstInertia.m_m[0][2]), firstAxis.m_x);
+	angular.m_x += GOL_MUL((firstInertia.m_m[1][0]), firstAxis.m_y);
+	angular.m_y += GOL_MUL((firstInertia.m_m[1][1]), firstAxis.m_y);
+	angular.m_z += GOL_MUL((firstInertia.m_m[1][2]), firstAxis.m_y);
+	angular.m_x += GOL_MUL((firstInertia.m_m[2][0]), firstAxis.m_z);
+	angular.m_y += GOL_MUL((firstInertia.m_m[2][1]), firstAxis.m_z);
+	angular.m_z += GOL_MUL((firstInertia.m_m[2][2]), firstAxis.m_z);
 
-	const GolMatrix3& secondInertia = firstInertia;
-	angular.m_x = secondInertia.m_m[0][0] * secondAngularAxis.m_x;
-	angular.m_y = secondInertia.m_m[0][1] * secondAngularAxis.m_x;
-	angular.m_z = secondInertia.m_m[0][2] * secondAngularAxis.m_x;
-	angular.m_x += secondInertia.m_m[1][0] * ((secondAngularAxis.m_y));
-	angular.m_y += secondInertia.m_m[1][1] * secondAngularAxis.m_y;
-	angular.m_z += secondInertia.m_m[1][2] * secondAngularAxis.m_y;
-	angular.m_x += secondInertia.m_m[2][0] * secondAngularAxis.m_z;
-	angular.m_y += secondInertia.m_m[2][1] * secondAngularAxis.m_z;
-	angular.m_z += secondInertia.m_m[2][2] * secondAngularAxis.m_z;
+	firstAxis.m_x = GOL_MUL((angular.m_y), firstContactOffset.m_z) - GOL_MUL((angular.m_z), firstContactOffset.m_y);
+	firstAxis.m_y = GOL_MUL((angular.m_z), firstContactOffset.m_x) - GOL_MUL((firstContactOffset.m_z), angular.m_x);
+	firstAxis.m_z = GOL_MUL((firstContactOffset.m_y), angular.m_x) - GOL_MUL((angular.m_y), firstContactOffset.m_x);
 
-	GolVec3& secondAngularContribution = firstCenter;
-	GolMath::CrossVector3(&angular, &secondContactOffset, &secondAngularContribution);
+	GolVec3 secondAxis;
+	GolMath::CrossVector3(&secondContactOffset, normal, &secondAxis);
+	angular.m_x = GOL_MUL((firstInertia.m_m[0][0]), secondAxis.m_x);
+	angular.m_y = GOL_MUL((firstInertia.m_m[0][1]), secondAxis.m_x);
+	angular.m_z = GOL_MUL((firstInertia.m_m[0][2]), secondAxis.m_x);
+	angular.m_x += GOL_MUL((firstInertia.m_m[1][0]), secondAxis.m_y);
+	angular.m_y += GOL_MUL((firstInertia.m_m[1][1]), secondAxis.m_y);
+	angular.m_z += GOL_MUL((firstInertia.m_m[1][2]), secondAxis.m_y);
+	angular.m_x += GOL_MUL((firstInertia.m_m[2][0]), secondAxis.m_z);
+	angular.m_y += GOL_MUL((firstInertia.m_m[2][1]), secondAxis.m_z);
+	angular.m_z += GOL_MUL((firstInertia.m_m[2][2]), secondAxis.m_z);
 
-	firstAngularContribution.m_x += secondAngularContribution.m_x;
-	firstAngularContribution.m_y += secondAngularContribution.m_y;
-	firstAngularContribution.m_z += secondAngularContribution.m_z;
+	GolVec3 secondAngularContribution;
+	secondAngularContribution.m_x =
+		GOL_MUL((angular.m_y), secondContactOffset.m_z) - GOL_MUL((angular.m_z), secondContactOffset.m_y);
+	secondAngularContribution.m_y =
+		GOL_MUL((angular.m_z), secondContactOffset.m_x) - GOL_MUL((secondContactOffset.m_z), angular.m_x);
+	secondAngularContribution.m_z =
+		GOL_MUL((secondContactOffset.m_y), angular.m_x) - GOL_MUL((angular.m_y), secondContactOffset.m_x);
 
-	LegoFloat impulseDenominator = DotVectors(*normal, firstAngularContribution) + inverseMassTerm;
+	firstAxis.m_x += secondAngularContribution.m_x;
+	firstAxis.m_y += secondAngularContribution.m_y;
+	firstAxis.m_z += secondAngularContribution.m_z;
+
+	LegoFloat impulseDenominator = DotProduct(*normal, firstAxis) + inverseMassTerm;
 	impulseNumerator /= impulseDenominator;
 
 	firstRacer->m_physics.ApplyDirectionalImpulse(&collisionNormal, impulseNumerator);
@@ -1513,33 +1550,32 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 			secondRacer->m_speedRampTimerMs = 750;
 		}
 	}
-	else if (firstRacer->m_physics.GetSpeed() > secondRacer->m_physics.GetSpeed()) {
-		SoundVector* contactPosition = reinterpret_cast<SoundVector*>(&collision->m_contactPoint);
-
+	else if (firstPhysics->GetSpeed() > secondRacer->m_physics.GetSpeed()) {
 		if (!firstRacer->m_scrapeSoundCooldownMs && !secondRacer->m_scrapeSoundCooldownMs) {
-			secondVelocity.m_x = firstRacer->m_physics.m_velocity.m_x;
-			secondVelocity.m_y = firstRacer->m_physics.m_velocity.m_y;
-			secondVelocity.m_z = firstRacer->m_physics.m_velocity.m_z;
+			secondVelocity = firstPhysics->m_velocity;
 			GolMath::NormalizeVector3(secondVelocity, &secondVelocity);
 
 			g_randomTableIndex = (g_randomTableIndex + 1) & c_randomTableMask;
-			LegoS32 randomValue = g_randomTable[g_randomTableIndex];
-			LegoU32 soundId;
-			if (randomValue % 2) {
-				soundId = 0x37;
+			if (g_randomTable[g_randomTableIndex] % 2) {
+				m_soundSource->PlaySpatialSoundById(
+					0x37,
+					contactPosition,
+					g_shieldSoundMinDistance,
+					g_shieldSoundMaxDistance,
+					1.0f,
+					1.0f
+				);
 			}
 			else {
-				soundId = 0x18;
+				m_soundSource->PlaySpatialSoundById(
+					0x18,
+					contactPosition,
+					g_shieldSoundMinDistance,
+					g_shieldSoundMaxDistance,
+					1.0f,
+					1.0f
+				);
 			}
-			m_soundSource->PlaySpatialSoundById(
-				soundId,
-				contactPosition,
-				g_shieldSoundMinDistance,
-				g_shieldSoundMaxDistance,
-				1.0f,
-				1.0f
-			);
-
 			firstRacer->m_scrapeSoundCooldownMs = 250;
 			secondRacer->m_scrapeSoundCooldownMs = 250;
 		}

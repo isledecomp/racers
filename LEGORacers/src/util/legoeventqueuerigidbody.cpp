@@ -35,9 +35,10 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 
 	LegoS32 contactCount = 0;
 	LegoU32 shapeIndex = 0;
-	p_contactPoint->m_x = 0.0f;
+	LegoFloat& contactX = p_contactPoint->m_x;
+	contactX = 0.0f;
 	p_contactPoint->m_y = 0.0f;
-	p_contactPoint->m_z = 0.0f;
+	p_contactPoint->m_z = p_contactPoint->m_x;
 
 	for (; shapeIndex < 2; shapeIndex++) {
 		LegoU32 cornerIndex = 0;
@@ -47,16 +48,19 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 		GolVec3 axisY;
 		GolVec3 axisZ;
 		if (!shapeIndex) {
-			axisX.m_x = m_body->m_orientation.m_m[0][0];
+			GolOrientedEntity* body = m_body;
+			axisX.m_x = (body->m_orientation.m_m[0][0]);
 			axisX.m_y = m_body->m_orientation.m_m[0][1];
 			axisX.m_z = m_body->m_orientation.m_m[0][2];
-			GolMath::ScaleVector3(&axisX, m_boxSizeX * 0.5f, &axisX);
 			axisY.m_x = m_body->m_orientation.m_m[1][0];
 			axisY.m_y = m_body->m_orientation.m_m[1][1];
 			axisY.m_z = m_body->m_orientation.m_m[1][2];
-			GolMath::ScaleVector3(&axisY, ((((((((((((((((m_boxSizeY * 0.5f)))))))))))))))), &axisY);
-			axisZ = m_body->m_orientation.m_rows[2];
-			GolMath::ScaleVector3(&axisZ, m_boxSizeZ * 0.5f, &axisZ);
+			axisZ.m_x = m_body->m_orientation.m_m[2][0];
+			axisZ.m_y = m_body->m_orientation.m_m[2][1];
+			axisZ.m_z = m_body->m_orientation.m_m[2][2];
+			GolMath::ScaleVector3(&axisX, GOL_MUL(m_boxSizeX, 0.5f), &axisX);
+			GolMath::ScaleVector3(&axisY, ((((m_boxSizeY * 0.5f)))), &axisY);
+			GolMath::ScaleVector3(&axisZ, (m_boxSizeZ * 0.5f), &axisZ);
 
 			if (m_boxScale != 1.0f) {
 				if (m_boxScale == 0.0f) {
@@ -75,13 +79,15 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 			axisX.m_x = p_other->m_body->m_orientation.m_m[0][0];
 			axisX.m_y = p_other->m_body->m_orientation.m_m[0][1];
 			axisX.m_z = p_other->m_body->m_orientation.m_m[0][2];
-			GolMath::ScaleVector3(&axisX, p_other->m_boxSizeX * 0.5f, &axisX);
 			axisY.m_x = p_other->m_body->m_orientation.m_m[1][0];
 			axisY.m_y = p_other->m_body->m_orientation.m_m[1][1];
 			axisY.m_z = p_other->m_body->m_orientation.m_m[1][2];
-			GolMath::ScaleVector3(&axisY, ((((((((((((((((p_other->m_boxSizeY * 0.5f)))))))))))))))), &axisY);
-			axisZ = p_other->m_body->m_orientation.m_rows[2];
-			GolMath::ScaleVector3(&axisZ, p_other->m_boxSizeZ * 0.5f, &axisZ);
+			axisZ.m_x = p_other->m_body->m_orientation.m_m[2][0];
+			axisZ.m_y = p_other->m_body->m_orientation.m_m[2][1];
+			axisZ.m_z = p_other->m_body->m_orientation.m_m[2][2];
+			GolMath::ScaleVector3(&axisX, GOL_MUL(p_other->m_boxSizeX, 0.5f), &axisX);
+			GolMath::ScaleVector3(&axisY, ((((p_other->m_boxSizeY * 0.5f)))), &axisY);
+			GolMath::ScaleVector3(&axisZ, (p_other->m_boxSizeZ * 0.5f), &axisZ);
 
 			if (p_other->m_boxScale != 1.0f) {
 				if (p_other->m_boxScale == 0.0f) {
@@ -110,15 +116,40 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 				corner.m_z = -axisX.m_z;
 			}
 
-			if (cornerIndex >= 2 && (cornerIndex < 4 || cornerIndex >= 6)) {
-				corner -= axisY;
+			if (cornerIndex < 2) {
+				LegoFloat ayx = axisY.m_x;
+				LegoFloat ayy = axisY.m_y;
+				LegoFloat ayz = axisY.m_z;
+				corner.m_x = ayx + corner.m_x;
+				corner.m_y = ayy + corner.m_y;
+				corner.m_z = ayz + corner.m_z;
+			}
+			else if (cornerIndex < 4) {
+				corner.m_x -= axisY.m_x;
+				corner.m_y -= axisY.m_y;
+				corner.m_z -= axisY.m_z;
+			}
+			else if (cornerIndex < 6) {
+				LegoFloat ayx = axisY.m_x;
+				LegoFloat ayy = axisY.m_y;
+				LegoFloat ayz = axisY.m_z;
+				corner.m_x = ayx + corner.m_x;
+				corner.m_y = ayy + corner.m_y;
+				corner.m_z = ayz + corner.m_z;
 			}
 			else {
-				corner += axisY;
+				corner.m_x -= axisY.m_x;
+				corner.m_y -= axisY.m_y;
+				corner.m_z -= axisY.m_z;
 			}
 
 			if (!cornerIndex || cornerIndex == 2 || cornerIndex == 4 || cornerIndex == 6) {
-				corner += axisZ;
+				LegoFloat azx = axisZ.m_x;
+				LegoFloat azy = axisZ.m_y;
+				LegoFloat azz = axisZ.m_z;
+				corner.m_x = azx + corner.m_x;
+				corner.m_y = azy + corner.m_y;
+				corner.m_z = azz + corner.m_z;
 			}
 			else {
 				corner -= axisZ;
@@ -131,10 +162,7 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 
 			if (projected >= distance) {
 				contactCount++;
-				LegoFloat contactX = position->m_x;
-				contactX += p_contactPoint->m_x;
-				contactX += corner.m_x;
-				p_contactPoint->m_x = static_cast<LegoFloat>(contactX);
+				p_contactPoint->m_x = position->m_x + p_contactPoint->m_x + corner.m_x;
 				p_contactPoint->m_y = position->m_y + p_contactPoint->m_y + corner.m_y;
 				p_contactPoint->m_z = corner.m_z + position->m_z + p_contactPoint->m_z;
 			}

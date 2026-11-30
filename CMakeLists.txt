@@ -877,6 +877,7 @@ endforeach()
 if(MSVC_FOR_DECOMP)
   add_subdirectory(3rdparty/libcmt)
   target_link_libraries(goldp PRIVATE patched-libcmt)
+  target_link_libraries(legoracers PRIVATE patched-msvcrt)
 endif()
 
 if(MSVC_FOR_DECOMP)
@@ -892,6 +893,7 @@ if(MSVC_FOR_DECOMP)
     winmm
     $<$<BOOL:${RACERS_HAVE_DX61_DXGUID}>:dxguid>
     $<$<BOOL:${RACERS_HAVE_DX61_DXGUID}>:strmiids>
+    patched-msvcrt
   )
   set_target_properties(legoracers_nodebug PROPERTIES OUTPUT_NAME "LEGORacers"
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/nodebug")

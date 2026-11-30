@@ -98,6 +98,12 @@
 // LIBRARY: GOLDP 0x1004b630
 // _qsort
 
+// LIBRARY: GOLDP 0x1004b784
+// _shortsort
+
+// LIBRARY: GOLDP 0x1004b7d2
+// _swap
+
 // LIBRARY: GOLDP 0x1004b7fe
 // __purecall
 
@@ -251,6 +257,24 @@
 // LIBRARY: GOLDP 0x1004d420
 // __output
 
+// LIBRARY: GOLDP 0x1004db61
+// _write_char
+
+// LIBRARY: GOLDP 0x1004db96
+// _write_multi_char
+
+// LIBRARY: GOLDP 0x1004dbc7
+// _write_string
+
+// LIBRARY: GOLDP 0x1004dbff
+// _get_int_arg
+
+// LIBRARY: GOLDP 0x1004dc0c
+// _get_int64_arg
+
+// LIBRARY: GOLDP 0x1004dc1c
+// _get_short_arg
+
 // LIBRARY: GOLDP 0x1004dc2a
 // _malloc
 
@@ -284,14 +308,23 @@
 // LIBRARY: GOLDP 0x1004dedb
 // __cftoe
 
+// LIBRARY: GOLDP 0x1004df3c
+// __cftoe2
+
 // LIBRARY: GOLDP 0x1004dffe
 // __cftof
+
+// LIBRARY: GOLDP 0x1004e053
+// __cftof2
 
 // LIBRARY: GOLDP 0x1004e0fa
 // __cftog
 
 // LIBRARY: GOLDP 0x1004e18d
 // __cfltcvt
+
+// LIBRARY: GOLDP 0x1004e1de
+// __shift
 
 // LIBRARY: GOLDP 0x1004e20c
 // __except_handler3
@@ -308,11 +341,17 @@
 // LIBRARY: GOLDP 0x1004e322
 // __cexit
 
+// LIBRARY: GOLDP 0x1004e331
+// _doexit
+
 // LIBRARY: GOLDP 0x1004e3d6
 // __lockexit
 
 // LIBRARY: GOLDP 0x1004e3df
 // __unlockexit
+
+// LIBRARY: GOLDP 0x1004e3e8
+// __initterm
 
 // LIBRARY: GOLDP 0x1004e402
 // _realloc
@@ -455,6 +494,9 @@
 // LIBRARY: GOLDP 0x1004f3cc
 // ___crtLCMapStringA
 
+// LIBRARY: GOLDP 0x1004f5f0
+// _strncnt
+
 // LIBRARY: GOLDP 0x1004f61b
 // __alloc_osfhnd
 
@@ -488,6 +530,9 @@
 // LIBRARY: GOLDP 0x1004fcea
 // __setargv
 
+// LIBRARY: GOLDP 0x1004fd83
+// _parse_cmdline
+
 // LIBRARY: GOLDP 0x1004ff37
 // ___crtGetEnvironmentStringsA
 
@@ -511,6 +556,12 @@
 
 // LIBRARY: GOLDP 0x10050475
 // ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z
+
+// LIBRARY: GOLDP 0x100504bb
+// ?__CxxSetUnhandledExceptionFilter@@YAXXZ
+
+// LIBRARY: GOLDP 0x100504cc
+// ?__CxxRestoreUnhandledExceptionFilter@@YAXXZ
 
 // LIBRARY: GOLDP 0x100504d9
 // ?_ValidateRead@@YAHPBXI@Z
@@ -626,6 +677,12 @@
 // LIBRARY: GOLDP 0x100520a5
 // __controlfp
 
+// LIBRARY: GOLDP 0x100520bb
+// __abstract_cw
+
+// LIBRARY: GOLDP 0x1005214d
+// __hw_cw
+
 // LIBRARY: GOLDP 0x100521d6
 // _tolower
 
@@ -716,11 +773,26 @@
 // LIBRARY: GOLDP 0x10053060
 // __setmbcp
 
+// LIBRARY: GOLDP 0x1005320d
+// _getSystemCP
+
+// LIBRARY: GOLDP 0x10053257
+// _CPtoLCID
+
+// LIBRARY: GOLDP 0x1005328a
+// _setSBCS
+
+// LIBRARY: GOLDP 0x100532b3
+// _setSBUpLow
+
 // LIBRARY: GOLDP 0x10053438
 // ___initmbctable
 
 // LIBRARY: GOLDP 0x10053454
 // _strtol
+
+// LIBRARY: GOLDP 0x1005346b
+// _strtoxl
 
 // LIBRARY: GOLDP 0x10053680
 // _strchr
@@ -737,6 +809,9 @@
 // LIBRARY: GOLDP 0x10053849
 // _raise
 
+// LIBRARY: GOLDP 0x100539cb
+// _siglookup
+
 // LIBRARY: GOLDP 0x10053a08
 // __fcloseall
 
@@ -748,6 +823,9 @@
 
 // LIBRARY: GOLDP 0x10053b13
 // __flushall
+
+// LIBRARY: GOLDP 0x10053b1c
+// _flsall
 
 // LIBRARY: GOLDP 0x10053bc0
 // ___addl
@@ -1068,5 +1146,26 @@ static const wchar_t* ___crtLCMapStringA_wstr = L"\0";
 
 // GLOBAL: GOLDP 0x10059b5a
 // __pi_by_2_to_61
+
+// GLOBAL: GOLDP 0x1005c054
+// ___xp_a
+
+// GLOBAL: GOLDP 0x1005c05c
+// ___xp_z
+
+// GLOBAL: GOLDP 0x1005c060
+// ___xt_a
+
+// GLOBAL: GOLDP 0x1005c068
+// ___xt_z
+
+// GLOBAL: GOLDP 0x1005fc94
+// __XcptActTabCount
+
+// GLOBAL: GOLDP 0x10065f50
+// __C_Exit_Done
+
+// GLOBAL: GOLDP 0x100662a0
+// __mbcasemap
 
 #endif

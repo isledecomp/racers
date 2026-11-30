@@ -3,6 +3,7 @@
 
 #include "decomp.h"
 #include "golmath.h"
+#include "race/racer/racerboxbody.h"
 #include "types.h"
 
 class GolOrientedEntity;
@@ -25,52 +26,7 @@ public:
 			c_typeRacerTrigger = 4,
 		};
 
-		// Layout mirror of the racer physics chain (RacerRigidBody 0x04-0xd0,
-		// RacerBoxBody 0xd0-0xe4); racer bodies are the only implementers.
-		// SIZE 0xe4
-		class RigidBody {
-		public:
-			virtual void ComputeInertiaTensor() = 0; // vtable+0x00
-			virtual void Update(LegoS32) = 0;        // vtable+0x04
-			virtual GolWorldEntity* GetEntity() = 0; // vtable+0x08
-			LegoBool32 CalculateBoxContact(
-				RigidBody* p_other,
-				LegoFloat* p_penetration,
-				GolVec3* p_normal,
-				GolVec3* p_contactPoint
-			);
-
-			GolOrientedEntity* m_body;         // 0x004
-			GolVec3 m_velocity;                // 0x008
-			GolVec3 m_centerOfMassLocal;       // 0x014
-			GolVec3 m_centerOfMassWorld;       // 0x020
-			GolMatrix3 m_inertiaTensor;        // 0x02c
-			GolMatrix3 m_inverseInertiaTensor; // 0x050
-			GolMatrix3 m_worldInverseInertia;  // 0x074
-			GolVec3 m_angularVelocity;         // 0x098
-			GolVec3 m_angularMomentum;         // 0x0a4
-			GolVec3 m_force;                   // 0x0b0
-			GolVec3 m_torque;                  // 0x0bc
-			LegoFloat m_mass;                  // 0x0c8
-			LegoFloat m_inverseMass;           // 0x0cc
-			LegoFloat m_boxSizeX;              // 0x0d0
-			LegoFloat m_boxSizeY;              // 0x0d4
-			LegoFloat m_boxSizeZ;              // 0x0d8
-			LegoFloat m_boxScale;              // 0x0dc
-			union {
-				Racer* m_ownerData; // 0x0e0
-				void* m_owner;      // 0x0e0
-			};
-
-		private:
-			LegoBool32 TestBoxOverlap(
-				RigidBody* p_other,
-				LegoFloat* p_penetration,
-				GolVec3* p_normal,
-				LegoFloat* p_distance0,
-				LegoFloat* p_distance1
-			);
-		};
+		typedef RacerBoxBody RigidBody;
 
 		undefined4 m_type;         // 0x00
 		undefined4 m_flags;        // 0x04

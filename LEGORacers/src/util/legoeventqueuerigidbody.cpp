@@ -20,8 +20,8 @@ inline LegoFloat DotContactVectors(const GolVec3& p_left, const GolVec3& p_right
 }
 
 // FUNCTION: LEGORACERS 0x00441330
-LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
-	RigidBody* p_other,
+LegoBool32 RacerBoxBody::CalculateBoxContact(
+	RacerBoxBody* p_other,
 	LegoFloat* p_penetration,
 	GolVec3* p_normal,
 	GolVec3* p_contactPoint
@@ -58,18 +58,18 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 			axisZ.m_x = m_body->m_orientation.m_m[2][0];
 			axisZ.m_y = m_body->m_orientation.m_m[2][1];
 			axisZ.m_z = m_body->m_orientation.m_m[2][2];
-			GolMath::ScaleVector3(&axisX, GOL_MUL(m_boxSizeX, 0.5f), &axisX);
-			GolMath::ScaleVector3(&axisY, ((((m_boxSizeY * 0.5f)))), &axisY);
-			GolMath::ScaleVector3(&axisZ, (m_boxSizeZ * 0.5f), &axisZ);
+			GolMath::ScaleVector3(&axisX, GOL_MUL(m_sizeX, 0.5f), &axisX);
+			GolMath::ScaleVector3(&axisY, ((((m_sizeY * 0.5f)))), &axisY);
+			GolMath::ScaleVector3(&axisZ, (m_sizeZ * 0.5f), &axisZ);
 
-			if (m_boxScale != 1.0f) {
-				if (m_boxScale == 0.0f) {
+			if (m_speedRampScale != 1.0f) {
+				if (m_speedRampScale == 0.0f) {
 					return FALSE;
 				}
 
-				GolMath::ScaleVector3(&axisX, m_boxScale, &axisX);
-				GolMath::ScaleVector3(&axisY, m_boxScale, &axisY);
-				GolMath::ScaleVector3(&axisZ, m_boxScale, &axisZ);
+				GolMath::ScaleVector3(&axisX, m_speedRampScale, &axisX);
+				GolMath::ScaleVector3(&axisY, m_speedRampScale, &axisY);
+				GolMath::ScaleVector3(&axisZ, m_speedRampScale, &axisZ);
 			}
 
 			position = &m_centerOfMassWorld;
@@ -85,18 +85,18 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 			axisZ.m_x = p_other->m_body->m_orientation.m_m[2][0];
 			axisZ.m_y = p_other->m_body->m_orientation.m_m[2][1];
 			axisZ.m_z = p_other->m_body->m_orientation.m_m[2][2];
-			GolMath::ScaleVector3(&axisX, GOL_MUL(p_other->m_boxSizeX, 0.5f), &axisX);
-			GolMath::ScaleVector3(&axisY, ((((p_other->m_boxSizeY * 0.5f)))), &axisY);
-			GolMath::ScaleVector3(&axisZ, (p_other->m_boxSizeZ * 0.5f), &axisZ);
+			GolMath::ScaleVector3(&axisX, GOL_MUL(p_other->m_sizeX, 0.5f), &axisX);
+			GolMath::ScaleVector3(&axisY, ((((p_other->m_sizeY * 0.5f)))), &axisY);
+			GolMath::ScaleVector3(&axisZ, (p_other->m_sizeZ * 0.5f), &axisZ);
 
-			if (p_other->m_boxScale != 1.0f) {
-				if (p_other->m_boxScale == 0.0f) {
+			if (p_other->m_speedRampScale != 1.0f) {
+				if (p_other->m_speedRampScale == 0.0f) {
 					return FALSE;
 				}
 
-				GolMath::ScaleVector3(&axisX, p_other->m_boxScale, &axisX);
-				GolMath::ScaleVector3(&axisY, p_other->m_boxScale, &axisY);
-				GolMath::ScaleVector3(&axisZ, p_other->m_boxScale, &axisZ);
+				GolMath::ScaleVector3(&axisX, p_other->m_speedRampScale, &axisX);
+				GolMath::ScaleVector3(&axisY, p_other->m_speedRampScale, &axisY);
+				GolMath::ScaleVector3(&axisZ, p_other->m_speedRampScale, &axisZ);
 			}
 
 			position = &p_other->m_centerOfMassWorld;
@@ -181,8 +181,8 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 }
 
 // FUNCTION: LEGORACERS 0x00441790
-LegoBool32 LegoEventQueue::Descriptor::RigidBody::TestBoxOverlap(
-	RigidBody* p_other,
+LegoBool32 RacerBoxBody::TestBoxOverlap(
+	RacerBoxBody* p_other,
 	LegoFloat* p_penetration,
 	GolVec3* p_normal,
 	LegoFloat* p_distance0,
@@ -226,30 +226,30 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::TestBoxOverlap(
 		&relativeOrientation.m_m[0][0]
 	);
 
-	half0x = m_boxSizeX * 0.5f;
-	half0y = m_boxSizeY * 0.5f;
-	half0z = m_boxSizeZ * 0.5f;
-	if (m_boxScale != 1.0f) {
-		if (m_boxScale == 0.0f) {
+	half0x = m_sizeX * 0.5f;
+	half0y = m_sizeY * 0.5f;
+	half0z = m_sizeZ * 0.5f;
+	if (m_speedRampScale != 1.0f) {
+		if (m_speedRampScale == 0.0f) {
 			return FALSE;
 		}
 
-		half0x = GOL_MUL(m_boxScale, half0x);
-		half0y = GOL_MUL(m_boxScale, half0y);
-		half0z = GOL_MUL(m_boxScale, half0z);
+		half0x = GOL_MUL(m_speedRampScale, half0x);
+		half0y = GOL_MUL(m_speedRampScale, half0y);
+		half0z = GOL_MUL(m_speedRampScale, half0z);
 	}
 
-	half1x = p_other->m_boxSizeX * 0.5f;
-	half1y = p_other->m_boxSizeY * 0.5f;
-	half1z = p_other->m_boxSizeZ * 0.5f;
-	if (p_other->m_boxScale != 1.0f) {
-		if (p_other->m_boxScale == 0.0f) {
+	half1x = p_other->m_sizeX * 0.5f;
+	half1y = p_other->m_sizeY * 0.5f;
+	half1z = p_other->m_sizeZ * 0.5f;
+	if (p_other->m_speedRampScale != 1.0f) {
+		if (p_other->m_speedRampScale == 0.0f) {
 			return FALSE;
 		}
 
-		half1x = GOL_MUL(p_other->m_boxScale, half1x);
-		half1y = GOL_MUL(p_other->m_boxScale, half1y);
-		half1z = GOL_MUL(p_other->m_boxScale, half1z);
+		half1x = GOL_MUL(p_other->m_speedRampScale, half1x);
+		half1y = GOL_MUL(p_other->m_speedRampScale, half1y);
+		half1z = GOL_MUL(p_other->m_speedRampScale, half1z);
 	}
 
 	absOrientation.m_m[0][0] = static_cast<LegoFloat>(fabs(relativeOrientation.m_m[0][0]));

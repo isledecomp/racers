@@ -99,8 +99,12 @@ if(patch_libcmd)
   message(STATUS "Original LIBCMT.LIB: ${LIBCMT_MSVC6_RTM_LIB}")
   message(STATUS "Patched LIBCMT.LIB: ${PATCHED_LIBCMT}")
 
-  # Tell the linker to use our patched LIBCMT instead of RTM's
-  target_link_options(patched-libcmt INTERFACE "-NODEFAULTLIB:LIBCMT.LIB" "${PATCHED_LIBCMT}")
+  # Tell the linker to use our patched LIBCMT instead of RTM's. It goes in as a library, not a link option,
+  # so it stays behind the import libraries (ddraw.lib) with every generator: NMake puts link options before
+  # the libraries, Ninja after them, and the import thunks only land where the original has them when the
+  # import libraries come first.
+  target_link_options(patched-libcmt INTERFACE "-NODEFAULTLIB:LIBCMT.LIB")
+  target_link_libraries(patched-libcmt INTERFACE "${PATCHED_LIBCMT}")
 else()
   message(STATUS "CRT will not be 100% matching")
 endif()

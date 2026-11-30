@@ -1063,4 +1063,10 @@ static const wchar_t* ___crtLCMapStringA_wstr = L"\0";
 // GLOBAL: GOLDP 0x10065f48
 // __exitflag
 
+// GLOBAL: GOLDP 0x10059b58
+// __DEFAULT_CW_in_mem
+
+// GLOBAL: GOLDP 0x10059b5a
+// __pi_by_2_to_61
+
 #endif

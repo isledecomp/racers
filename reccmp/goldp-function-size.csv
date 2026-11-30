@@ -1135,9 +1135,7 @@ address,type,size
 1004b5ef,function,18
 1004b601,function,47
 1004b630,function,340
-# _shortsort: static CRT function with no recomp symbol; a LIBRARY name would break the _qsort compare
 1004b784,library,78
-# _swap: static CRT function with no recomp symbol; a LIBRARY name would break the _qsort compare
 1004b7d2,library,44
 1004b7fe,function,9
 1004b808,function,39
@@ -1190,17 +1188,11 @@ address,type,size
 1004d21f,function,233
 1004d308,function,280
 1004d420,function,1857
-# _write_char: static CRT function with no recomp symbol; a LIBRARY name would break the __output compare
 1004db61,library,53
-# _write_multi_char: static CRT function with no recomp symbol; a LIBRARY name would break the __output compare
 1004db96,library,49
-# _write_string: static CRT function with no recomp symbol; a LIBRARY name would break the __output compare
 1004dbc7,library,56
-# _get_int_arg: static CRT function with no recomp symbol; a LIBRARY name would break the __output compare
 1004dbff,library,13
-# _get_int64_arg: static CRT function with no recomp symbol; a LIBRARY name would break the __output compare
 1004dc0c,library,16
-# _get_short_arg: static CRT function with no recomp symbol; a LIBRARY name would break the __output compare
 1004dc1c,library,14
 1004dc2a,function,18
 1004dc3c,function,44
@@ -1213,25 +1205,20 @@ address,type,size
 1004de85,function,24
 1004de9d,function,62
 1004dedb,function,97
-# __cftoe2: static CRT function with no recomp symbol; a LIBRARY name would break the __cftoe compare
 1004df3c,library,194
 1004dffe,function,85
-# __cftof2: static CRT function with no recomp symbol; a LIBRARY name would break the __cftof compare
 1004e053,library,167
 1004e0fa,function,147
 1004e18d,function,81
-# __shift: static CRT function with no recomp symbol; a LIBRARY name would break the __cftof compare
 1004e1de,library,37
 1004e20c,function,189
 1004e2c9,function,27
 1004e2e4,function,45
 1004e311,function,17
 1004e322,function,15
-# _doexit: static CRT function with no recomp symbol; a LIBRARY name would break the __exit compare
 1004e331,library,165
 1004e3d6,function,9
 1004e3df,function,9
-# __initterm: static CRT function with no recomp symbol; a LIBRARY name would break the __cinit compare
 1004e3e8,library,26
 1004e402,function,808
 1004e72a,function,238
@@ -1280,7 +1267,6 @@ address,type,size
 1004f356,function,97
 1004f3b7,function,21
 1004f3cc,function,548
-# _strncnt: static CRT function with no recomp symbol; a LIBRARY name would break the ___crtLCMapStringA compare
 1004f5f0,library,43
 1004f61b,function,291
 1004f73e,function,124
@@ -1293,7 +1279,6 @@ address,type,size
 1004fb0c,function,293
 1004fc31,function,185
 1004fcea,function,153
-# _parse_cmdline: static CRT function with no recomp symbol; a LIBRARY name would break the __setargv compare
 1004fd83,library,436
 1004ff37,function,306
 10050069,function,45
@@ -1340,9 +1325,7 @@ address,type,size
 10052055,function,27
 10052070,function,53
 100520a5,function,22
-# __abstract_cw: static CRT function with no recomp symbol; a LIBRARY name would break the __control87 compare
 100520bb,library,146
-# __hw_cw: static CRT function with no recomp symbol; a LIBRARY name would break the __control87 compare
 1005214d,library,137
 100521d6,function,111
 10052245,function,203
@@ -1372,30 +1355,23 @@ address,type,size
 10052fd0,function,47
 10052fff,function,97
 10053060,function,429
-# _getSystemCP: static CRT function with no recomp symbol; a LIBRARY name would break the __setmbcp compare
 1005320d,library,74
-# _CPtoLCID: static CRT function with no recomp symbol; a LIBRARY name would break the __setmbcp compare
 10053257,library,51
-# _setSBCS: static CRT function with no recomp symbol; a LIBRARY name would break the __setmbcp compare
 1005328a,library,41
-# _setSBUpLow: static CRT function with no recomp symbol; a LIBRARY name would break the __setmbcp compare
 100532b3,library,389
 10053438,function,28
 10053454,function,23
-# _strtoxl: static CRT function with no recomp symbol; a LIBRARY name would break the _strtol compare
 1005346b,library,517
 10053680,function,6
 10053686,function,182
 10053740,function,128
 100537c0,function,137
 10053849,function,386
-# _siglookup: static CRT function with no recomp symbol; a LIBRARY name would break the _raise compare
 100539cb,library,61
 10053a08,function,129
 10053a89,function,46
 10053ab7,function,92
 10053b13,function,9
-# _flsall: static CRT function with no recomp symbol; a LIBRARY name would break the __flushall compare
 10053b1c,library,164
 10053bc0,function,33
 10053be1,function,94

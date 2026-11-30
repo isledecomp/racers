@@ -753,13 +753,10 @@ void GolMath::LerpQuat(const GolQuat& p_from, const GolQuat& p_to, LegoFloat p_a
 	}
 }
 
-// Fills g_arcCosineTable with acos(-1 .. 1). Referenced by neither binary: the table is stored precomputed. GolDP still
-// links LIBCMT's acos (0x1004b970, after strncmp) and its x87 error handling (RaiseException) because this calls it.
+// Fills g_arcCosineTable with acos(-1 .. 1). Referenced by neither binary: the table is stored precomputed.
 void GolMath::BuildArcCosTable()
 {
 	for (LegoS32 i = 0; i < 1024; i++) {
-		// (i - 511.5) / 511.5, not i / 511.5 - 1.0: neither original has a 1.0 double in this object (GolDP's
-		// first one belongs to LIBCMT's testfdiv, 0x100598f8), and a dead function's literal still claims it.
 		g_arcCosineTable[i] = static_cast<LegoFloat>(acos((i - 511.5) / 511.5));
 	}
 }

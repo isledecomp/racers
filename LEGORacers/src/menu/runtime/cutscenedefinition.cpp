@@ -23,9 +23,7 @@
 LegoS32 __cdecl CompareEventStart(const void* p_left, const void* p_right);
 LegoS32 __cdecl CompareEventEnd(const void* p_left, const void* p_right);
 
-// Milliseconds per cutscene frame. The original keeps a second copy of this value here, at the start
-// of this object's .rdata, so it is a named constant rather than a literal (which would be pooled
-// with the one DirectionalLightEvent::Parse uses).
+// Milliseconds per cutscene frame.
 // GLOBAL: LEGORACERS 0x004af354
 static const LegoFloat g_frameDurationMs = 33.333328f;
 

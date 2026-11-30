@@ -16,9 +16,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// The map, speedometer and time drawing of RaceHud. In the original these are a separate object
-// from the rest of RaceHud (racehud.cpp): its .rdata named constants come after this object's
-// literals, and its .data font names come after the position digit strings.
+// The map, speedometer and time drawing of RaceHud.
 
 // GLOBAL: LEGORACERS 0x004c4814
 undefined2 g_textConversionBuffer[42];

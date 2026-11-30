@@ -374,7 +374,6 @@ void JoystickDevice::SetAxisValue(undefined4 p_arg1, LegoFloat p_arg2)
 	}
 }
 
-// The original keeps DirectInputDevice's two mode queries in this object.
 // FUNCTION: LEGORACERS 0x0044f220 FOLDED
 inline undefined4 DirectInputDevice::IsBackgroundMode()
 {

@@ -23,11 +23,6 @@ extern GolBmpFile g_bmpFile;
 
 DECOMP_SIZE_ASSERT(GolFontBase, 0x40)
 
-// The shared paletted texture is defined at the top of this object in both originals: its
-// initializers come before GolFontBase's code (LEGORACERS 0x408b00-0x408bd0, GOLDP 0x1001de20),
-// and its .bss sits between g_glyphIndices and g_fontSourceImage (GOLDP 0x10063c50). VC6 orders this
-// object's .bss by a hash of each name, and these three names hash in that order.
-
 // GLOBAL: GOLDP 0x10063c50
 // GLOBAL: LEGORACERS 0x004c28e0
 GolPalettedTexture g_palettedTexture;

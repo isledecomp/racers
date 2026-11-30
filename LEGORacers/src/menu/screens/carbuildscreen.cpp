@@ -23,7 +23,6 @@ DECOMP_SIZE_ASSERT(CarBuildScreen, 0x3c34)
 // GLOBAL: LEGORACERS 0x004c1d14
 LegoU16 g_carBuildTextIds[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 0};
 
-// Defined in carmodelscreenbase.cpp, whose object holds them in the original (0x4c1d78)
 extern LegoS32 g_carBuildDragHorizontalOffsets[];
 extern LegoS32 g_carBuildDragVerticalOffsets[];
 
@@ -847,7 +846,6 @@ GolFont* CarBuildScreen::GetHelpFont(undefined4 p_helpStringId)
 	return m_renderer->FindFontByName(fontName);
 }
 
-// The original keeps these three after GetHelpFont, in this object.
 // FUNCTION: LEGORACERS 0x00474be0
 inline void CarBuildScreen::GetTooltipLayout(LegoS32*, LegoS32*, LegoS32* p_wrapWidth, LegoS32*)
 {

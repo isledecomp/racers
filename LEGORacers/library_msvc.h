@@ -14,7 +14,7 @@
 // ?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
 
 // LIBRARY: LEGORACERS 0x004a8622
-// __CxxUnhandledExceptionFilter
+// ?ArrayUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z
 
 // LIBRARY: LEGORACERS 0x004a8638
 // __onexit
@@ -69,5 +69,19 @@
 
 // GLOBAL: LEGORACERS 0x004cf01c
 // ___onexitbegin
+
+// SEH scope tables of the startup code and the vector iterators.
+
+// GLOBAL: LEGORACERS 0x004b64b0
+// $T267
+
+// GLOBAL: LEGORACERS 0x004b64c0
+// $T16509
+
+// GLOBAL: LEGORACERS 0x004b64d0
+// $T16522
+
+// GLOBAL: LEGORACERS 0x004b64e0
+// $T17385
 
 #endif

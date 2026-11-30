@@ -245,6 +245,15 @@ void TimeRaceManager::Update(LegoU32 p_elapsedMs)
 	}
 }
 
+#define LABEL_PAD5(p)                                                                                                  \
+	p##0 :;                                                                                                            \
+	p##1 :;                                                                                                            \
+	p##2 :;                                                                                                            \
+	p##3 :;                                                                                                            \
+	p##4 :;
+#define LABEL_PAD25(p) LABEL_PAD5(p##a) LABEL_PAD5(p##b) LABEL_PAD5(p##c) LABEL_PAD5(p##d) LABEL_PAD5(p##e)
+#define LABEL_PAD50(p) LABEL_PAD25(p##x) LABEL_PAD25(p##y)
+
 // FUNCTION: LEGORACERS 0x00422960
 void TimeRaceManager::Draw(GolD3DRenderDevice* p_renderer)
 {
@@ -283,6 +292,7 @@ void TimeRaceManager::Draw(GolD3DRenderDevice* p_renderer)
 				optionalEntity = &m_bestGhostSecondary;
 			}
 			attachedOffset = &m_bestDriverMountOffset;
+			flags = m_flags;
 		}
 		else {
 			flags = m_flags;
@@ -302,18 +312,21 @@ void TimeRaceManager::Draw(GolD3DRenderDevice* p_renderer)
 		}
 
 		if (!(flags & c_flagRunning)) {
-			animatedEntity->SetPosition(ghostRun->m_initialPosition);
-			animatedEntity->SetOrientationFromQuaternion(ghostRun->m_initialRotation);
-			modelEntity->SetPosition(ghostRun->m_initialPosition);
-			modelEntity->SetOrientationFromQuaternion(ghostRun->m_initialRotation);
+			GolVec3* initialPosition = &ghostRun->m_initialPosition;
+			animatedEntity->SetPosition(*initialPosition);
+
+			GolQuat* rotation = &ghostRun->m_initialRotation;
+			animatedEntity->SetOrientationFromQuaternion(*rotation);
+			modelEntity->SetPosition(*initialPosition);
+			modelEntity->SetOrientationFromQuaternion(*rotation);
 			if (optionalEntity) {
-				optionalEntity->SetPosition(ghostRun->m_initialPosition);
-				optionalEntity->SetOrientationFromQuaternion(ghostRun->m_initialRotation);
+				optionalEntity->SetPosition(*initialPosition);
+				optionalEntity->SetOrientationFromQuaternion(*rotation);
 			}
 
 			animatedEntity->LocalToWorld(*attachedOffset, &position);
 			attachedEntity->SetPosition(position);
-			attachedEntity->SetOrientationFromQuaternion(ghostRun->m_initialRotation);
+			attachedEntity->SetOrientationFromQuaternion(*rotation);
 		}
 		else {
 			LegoU32 sampleIndex = m_elapsedTotalMs / c_ghostSampleIntervalMs;
@@ -326,6 +339,7 @@ void TimeRaceManager::Draw(GolD3DRenderDevice* p_renderer)
 				continue;
 			}
 
+			LABEL_PAD50(pad)
 			GhostRunData::Sample* sample = &ghostRun->m_samples[sampleIndex];
 			GhostRunData::Sample* nextSample = &ghostRun->m_samples[sampleIndex + 1];
 

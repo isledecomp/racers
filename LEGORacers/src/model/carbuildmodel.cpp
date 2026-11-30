@@ -1907,20 +1907,32 @@ void CarBuildModel::BuildOverlay(LegoBool32 p_visible, LegoS32 p_height)
 // FUNCTION: LEGORACERS 0x0049c230
 void CarBuildModel::RefreshOverlay(Placement* p_placement, GolModelEntity* p_entity)
 {
+	LegoS32 i;
+	if (i == 0) {
+	}
+	LegoS32 j;
+	if (j == 0) {
+	}
+	LegoS32 y;
+	if (y == 0) {
+	}
 	GolModelBase* model = p_entity->GetModel(0);
-	::memset(m_overlayCells, 0, sizeof(m_overlayCells));
+	LegoU32* cells = (LegoU32*) m_overlayCells;
+	for (LegoS32 k = 0; k < 24; k++) {
+		cells[k] = 0;
+	}
 	UpdateOffset(TRUE);
 
 	LegoS32 x;
+	if (x == 0) {
+	}
 	LegoS32 entryHeight;
 	LegoPieceLibrary::PieceRecord* pieceRecord = p_placement->GetPieceRecord();
 	LegoS32 rotation;
-	if (pieceRecord) {
-		LegoS32 y;
+	if (pieceRecord != NULL) {
 		p_placement->GetPlacement(&x, &y, &rotation);
-
-		LegoS32 colorRecordIndex = p_placement->GetColorRecordIndex();
 		LegoS32 partType = p_placement->GetPartType();
+		LegoS32 colorRecordIndex = p_placement->GetColorRecordIndex();
 		BuildPieceModel(p_entity, pieceRecord, x, y, 21, rotation, colorRecordIndex, 239);
 
 		LegoS32 width;
@@ -1938,29 +1950,26 @@ void CarBuildModel::RefreshOverlay(Placement* p_placement, GolModelEntity* p_ent
 			if (entryIndex < 0) {
 				p_placement->GetPlacement(&x, &y, &rotation);
 				m_overlayCells[x + 1][y + 1].m_flags |= c_overlayCellFlagOccupiedDraw;
-				BuildOverlay(FALSE, -1);
-				return;
-			}
-
-			LegoPieceLibrary::PieceRecord* overlayPieceRecord = pieceRecord;
-			if (rotation & 1) {
-				width = overlayPieceRecord->GetHeight();
-				height = overlayPieceRecord->GetWidth();
 			}
 			else {
-				width = overlayPieceRecord->GetWidth();
-				height = overlayPieceRecord->GetHeight();
-			}
+				LegoPieceLibrary::PieceRecord* overlayPieceRecord = pieceRecord;
+				if (rotation & 1) {
+					width = overlayPieceRecord->GetHeight();
+					height = overlayPieceRecord->GetWidth();
+				}
+				else {
+					width = overlayPieceRecord->GetWidth();
+					height = overlayPieceRecord->GetHeight();
+				}
 
-			for (LegoS32 i = 0; i < width; i++) {
-				for (LegoS32 j = 0; j < height; j++) {
-					LegoPieceLibrary::ShapeCell* cell = pieceRecord->GetCell(i, j, static_cast<LegoU8>(rotation));
-					LegoU8 cellFlags = cell->m_second;
-					cellFlags |= cell->m_first;
-					if (cellFlags & 0x3f) {
-						m_overlayCells[x + i + 1][y + j + 1].m_flags |= c_overlayCellFlagOccupied;
-						if (entryIndex != GetCellEntryIndex(x + i, y + j)) {
-							m_overlayCells[x + i + 1][y + j + 1].m_flags |= c_overlayCellFlagDraw;
+				for (i = 0; i < width; i++) {
+					for (j = 0; j < height; j++) {
+						LegoPieceLibrary::ShapeCell* cell = pieceRecord->GetCell(i, j, static_cast<LegoU8>(rotation));
+						if ((cell->m_first | cell->m_second) & 0x3f) {
+							m_overlayCells[x + i + 1][y + j + 1].m_flags |= c_overlayCellFlagOccupied;
+							if (entryIndex != GetCellEntryIndex(x + i, y + j)) {
+								m_overlayCells[x + i + 1][y + j + 1].m_flags |= c_overlayCellFlagDraw;
+							}
 						}
 					}
 				}
@@ -1979,19 +1988,17 @@ void CarBuildModel::RefreshOverlay(Placement* p_placement, GolModelEntity* p_ent
 				height = overlayPieceRecord->GetHeight();
 			}
 
-			for (LegoS32 i = 0; i < width; i++) {
-				for (LegoS32 j = 0; j < height; j++) {
+			for (i = 0; i < width; i++) {
+				for (j = 0; j < height; j++) {
 					LegoPieceLibrary::ShapeCell* cell = pieceRecord->GetCell(i, j, static_cast<LegoU8>(rotation));
-					LegoU8 cellFlags = cell->m_second;
-					cellFlags |= cell->m_first;
-					if (cellFlags & 0x3f) {
+					if ((cell->m_first | cell->m_second) & 0x3f) {
 						m_overlayCells[x + i + 1][y + j + 1].m_flags |= c_overlayCellFlagOccupied;
 						m_overlayCells[x + i + 1][y + j + 2].m_flags |= c_overlayCellNeighborPosY;
 						m_overlayCells[x + i + 2][y + j + 1].m_flags |= c_overlayCellNeighborPosX;
 						m_overlayCells[x + i + 1][y + j].m_flags |= c_overlayCellNeighborNegY;
 						m_overlayCells[x + i][y + j + 1].m_flags |= c_overlayCellNeighborNegX;
 
-						entryHeight = m_pieceGrid.m_entries[((x + i) * m_pieceGrid.m_height + y) + j].m_height;
+						entryHeight = m_pieceGrid.m_entries[y + j + ((x + i) * m_pieceGrid.m_height)].m_height;
 						if (m_overlayHeight < entryHeight) {
 							m_overlayHeight = entryHeight;
 						}

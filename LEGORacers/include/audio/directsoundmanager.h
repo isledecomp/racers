@@ -123,27 +123,7 @@ private:
 
 		p_list.Append(p_soundLink);
 	}
-	void InsertByPriorityForUpdate(SoundBufferList& p_list, SoundBuffer& p_sound, LegoBool32 p_inlineFirst)
-	{
-		GolListLink* link;
-		if (p_inlineFirst) {
-			link = p_list.FirstLink();
-			link = p_list.IsValidLink(link) ? link : NULL;
-		}
-		else {
-			link = p_list.FirstValidLink();
-		}
-
-		while (link) {
-			if (p_sound.m_priority <= p_list.GetItem(*link).m_priority) {
-				p_sound.GetLink().InsertBefore(link);
-				return;
-			}
-			link = link->NextValid();
-		}
-
-		p_sound.GetLink().InsertBefore(p_list.EndLink());
-	}
+	void InsertSoundByPriority(SoundBufferList& p_list, GolListLink* p_soundLink);
 
 	void InsertByPriority(SoundBufferList& p_list, SoundBuffer& p_sound)
 	{

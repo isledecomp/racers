@@ -13,10 +13,10 @@
 // LIBRARY: GOLDP 0x1004af82
 // ?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z
 
-// Depending on the compile run, this one has also appeared as `?_CallMemberFunction0@@YGXPAX0@Z`.
+// Depending on the compile run, this one has also appeared as `?_CallMemberFunction1@@YGXPAX00@Z`.
 // Appears to be somewhat unstable.
 // LIBRARY: GOLDP 0x1004afb6
-// ?_CallMemberFunction1@@YGXPAX00@Z
+// ?_CallMemberFunction0@@YGXPAX0@Z
 
 // LIBRARY: GOLDP 0x1004afbd
 // ?_CallMemberFunction2@@YGXPAX00H@Z
@@ -356,14 +356,29 @@
 // LIBRARY: GOLDP 0x1004ef83
 // __rttospopde
 
+// LIBRARY: GOLDP 0x1004ef88
+// __rttospop
+
+// LIBRARY: GOLDP 0x1004ef8a
+// __rtnospop
+
+// LIBRARY: GOLDP 0x1004ef8c
+// __rttosnpop
+
 // LIBRARY: GOLDP 0x1004ef8d
 // __rtnospopde
 
 // LIBRARY: GOLDP 0x1004ef94
 // __rtzeropop
 
+// LIBRARY: GOLDP 0x1004ef96
+// __rtzeronpop
+
 // LIBRARY: GOLDP 0x1004ef9b
 // __rtonepop
+
+// LIBRARY: GOLDP 0x1004ef9d
+// __rtonenpop
 
 // LIBRARY: GOLDP 0x1004efa2
 // __tosnan1
@@ -371,11 +386,20 @@
 // LIBRARY: GOLDP 0x1004efcd
 // __nosnan2
 
+// LIBRARY: GOLDP 0x1004efcf
+// __tosnan2
+
 // LIBRARY: GOLDP 0x1004eff7
 // __nan2
 
 // LIBRARY: GOLDP 0x1004f036
 // __rtindfpop
+
+// LIBRARY: GOLDP 0x1004f038
+// __rtindfnpop
+
+// LIBRARY: GOLDP 0x1004f049
+// __rttosnpopde
 
 // LIBRARY: GOLDP 0x1004f053
 // __rtchsifneg
@@ -409,6 +433,9 @@
 
 // LIBRARY: GOLDP 0x1004f195
 // __check_overflow_exit
+
+// LIBRARY: GOLDP 0x1004f1a9
+// __check_range_exit
 
 // LIBRARY: GOLDP 0x1004f24c
 // __isctype
@@ -1017,5 +1044,23 @@ static const char* ___crtLCMapStringA_str = "\0";
 
 // STRING: GOLDP 0x10059b98
 static const wchar_t* ___crtLCMapStringA_wstr = L"\0";
+
+// GLOBAL: GOLDP 0x1005f700
+// __d_inf
+
+// GLOBAL: GOLDP 0x1005f710
+// __d_max
+
+// GLOBAL: GOLDP 0x1005f740
+// __indefinite
+
+// GLOBAL: GOLDP 0x10061f70
+// __matherr_flag
+
+// GLOBAL: GOLDP 0x10065ef4
+// ___fastflag
+
+// GLOBAL: GOLDP 0x10065f48
+// __exitflag
 
 #endif

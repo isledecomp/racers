@@ -150,91 +150,131 @@ void DirectSoundManager::Shutdown()
 	m_maxActiveSoundCount = 0;
 }
 
+inline void DirectSoundManager::InsertSoundByPriority(SoundBufferList& p_list, GolListLink* p_soundLink)
+{
+	GolListLink* link = p_list.FirstLink();
+	if (p_list.IsValidLink(link)) {
+		while (link) {
+			if (p_list.GetItem(*p_soundLink).m_priority <= p_list.GetItem(*link).m_priority) {
+				p_soundLink->InsertBefore(link);
+				return;
+			}
+			link = link->NextValid();
+		}
+	}
+
+	p_soundLink->InsertAtEnd(p_list.EndLink());
+}
+
 // FUNCTION: LEGORACERS 0x00418940
 void DirectSoundManager::Update(undefined4)
 {
-	LegoBool32 haveSound;
+	SoundBuffer* sound = NULL;
 	SoundBufferList spatialSounds;
-	SoundBuffer* currentSound;
+	GolListLink* link;
+	GolListLink* soundLink;
 
 	ReleaseStoppedSounds();
 	m_activeSpatialSounds.Swap(spatialSounds);
-	GolListLink* link;
 	while ((link = spatialSounds.PopLastLink()) != NULL) {
-		currentSound = &spatialSounds.GetItem(*link);
-		currentSound->m_streamingSoundInstance->UpdateSpatial(m_activeSoundNodes);
-		InsertByPriorityForUpdate(m_activeSpatialSounds, *currentSound, TRUE);
+		sound = &spatialSounds.GetItem(*link);
+		sound->m_streamingSoundInstance->UpdateSpatial(m_activeSoundNodes);
+		soundLink = &sound->GetLink();
+		InsertSoundByPriority(m_activeSpatialSounds, soundLink);
 	}
-	SoundBufferList& queuedSpatialSounds = m_queuedSpatialSounds;
-	queuedSpatialSounds.Swap(spatialSounds);
+
+	m_queuedSpatialSounds.Swap(spatialSounds);
 	while ((link = spatialSounds.PopLastLink()) != NULL) {
-		currentSound = &spatialSounds.GetItem(*link);
-		currentSound->m_streamingSoundInstance->UpdateSpatial(m_activeSoundNodes);
-		InsertByPriorityForUpdate(queuedSpatialSounds, *currentSound, TRUE);
+		sound = &spatialSounds.GetItem(*link);
+		sound->m_streamingSoundInstance->UpdateSpatial(m_activeSoundNodes);
+		soundLink = &sound->GetLink();
+		InsertSoundByPriority(m_queuedSpatialSounds, soundLink);
 	}
 
 	link = m_activeSpatialSounds.FirstLink();
 	if (m_activeSpatialSounds.IsValidLink(link)) {
-		do {
-			currentSound = &m_activeSpatialSounds.GetItem(*link);
-			if (currentSound->m_priority) {
+		while (link) {
+			sound = &m_activeSpatialSounds.GetItem(*link);
+			if (sound->m_priority) {
 				break;
 			}
 			link = m_activeSpatialSounds.NextLink(link);
-			if (currentSound->m_stopWhenPaused) {
-				currentSound->StopOrRelease();
+			if (sound->m_stopWhenPaused) {
+				sound->StopOrRelease();
 			}
 			else {
 				m_availableSoundCount++;
-				currentSound->StopDirectSoundBuffer();
-				currentSound->GetLink().Remove();
-				currentSound->SetPlaybackState(SoundBuffer::c_playbackStateQueued);
-				queuedSpatialSounds.Prepend(*currentSound);
+				sound->StopDirectSoundBuffer();
+				sound->GetLink().Remove();
+				sound->SetPlaybackState(SoundBuffer::c_playbackStateQueued);
+				m_queuedSpatialSounds.Prepend(&sound->GetLink());
 			}
-		} while (link);
+		}
 	}
 
-	if (m_paused) {
-		DestroyPendingStoppedSounds();
-		return;
-	}
-
-	for (;;) {
-		link = m_queuedSounds.LastLink();
-		if (m_queuedSounds.IsValidLastLink(link)) {
-			currentSound = &m_queuedSounds.GetItem(*link);
-			haveSound = TRUE;
-		}
-		else {
-			haveSound = FALSE;
-		}
-		link = queuedSpatialSounds.LastLink();
-		if (queuedSpatialSounds.IsValidLastLink(link)) {
-			SoundBuffer* spatialCandidate = &queuedSpatialSounds.GetItem(*link);
-			LegoS32 spatialPriority = spatialCandidate->m_priority;
-			if (!haveSound || spatialPriority > currentSound->m_priority) {
-				if ((!haveSound && !spatialPriority) || !MakeSoundAvailable(spatialPriority)) {
+	if (!m_paused) {
+		while (TRUE) {
+			LegoBool32 haveSound;
+			link = m_queuedSounds.LastLink();
+			if (m_queuedSounds.IsValidLastLink(link)) {
+				sound = &m_queuedSounds.GetItem(*link);
+				haveSound = TRUE;
+			}
+			else {
+				haveSound = FALSE;
+			}
+			link = m_queuedSpatialSounds.LastLink();
+			LegoBool32 found = FALSE;
+			LegoBool32 playSpatial = FALSE;
+			SoundBuffer* spatialSound;
+			if (m_queuedSpatialSounds.IsValidLastLink(link)) {
+				spatialSound = &m_queuedSpatialSounds.GetItem(*link);
+				if (!haveSound || spatialSound->m_priority > sound->m_priority) {
+					if (!haveSound && !spatialSound->m_priority) {
+						break;
+					}
+					playSpatial = TRUE;
+				}
+			}
+			else if (!haveSound) {
+				break;
+			}
+			if (!playSpatial) {
+				if (!MakeSoundAvailable(sound->m_priority)) {
 					break;
 				}
+				soundLink = &sound->GetLink();
 				m_availableSoundCount--;
-				spatialCandidate->GetLink().Remove();
-				InsertByPriorityForUpdate(m_activeSpatialSounds, *spatialCandidate, FALSE);
-				spatialCandidate->SetPlaybackState(SoundBuffer::c_playbackStateActive);
-				spatialCandidate->StartDirectSoundBuffer();
+				soundLink->Remove();
+				InsertSoundByPriority(m_activeSounds, soundLink);
+				sound->SetPlaybackState(SoundBuffer::c_playbackStateActive);
+				sound->StartDirectSoundBuffer();
 				continue;
 			}
+			if (!MakeSoundAvailable(spatialSound->m_priority)) {
+				break;
+			}
+			m_availableSoundCount--;
+			soundLink = &spatialSound->GetLink();
+			soundLink->Remove();
+			link = m_activeSpatialSounds.FirstValidLink();
+			while (link) {
+				if (m_activeSpatialSounds.GetItem(*soundLink).m_priority <=
+					m_activeSpatialSounds.GetItem(*link).m_priority) {
+					found = TRUE;
+					break;
+				}
+				link = link->NextValid();
+			}
+			if (found) {
+				soundLink->InsertBefore(link);
+			}
+			else {
+				soundLink->InsertAtEnd(m_activeSpatialSounds.EndLink());
+			}
+			spatialSound->SetPlaybackState(SoundBuffer::c_playbackStateActive);
+			spatialSound->StartDirectSoundBuffer();
 		}
-		else if (!haveSound) {
-			break;
-		}
-		if (!MakeSoundAvailable(currentSound->m_priority)) {
-			break;
-		}
-		m_availableSoundCount--;
-		currentSound->GetLink().Remove();
-		InsertByPriorityForUpdate(m_activeSounds, *currentSound, TRUE);
-		currentSound->SetPlaybackState(SoundBuffer::c_playbackStateActive);
-		currentSound->StartDirectSoundBuffer();
 	}
 	DestroyPendingStoppedSounds();
 }

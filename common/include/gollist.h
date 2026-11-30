@@ -19,6 +19,7 @@ struct GolListLink {
 
 	GolListLink* InsertBefore(GolListLink* p_link);
 	GolListLink* NextValid();
+	GolListLink* InsertAtEnd(GolListLink* p_link);
 	GolListLink* NextOrNull() { return m_next->m_next ? m_next : NULL; }
 	GolListLink* PrevOrNull() { return m_prev->m_prev ? m_prev : NULL; }
 
@@ -95,12 +96,14 @@ struct GolList {
 		first->m_next = (GolListLink*) &p_list.m_first;
 		firstLink->m_prev = (GolListLink*) &p_list.m_sentinel;
 
+		otherFirst = p_list.m_first;
 		first = m_first;
-		firstLink = m_sentinel.m_next;
-		m_first = p_list.m_first;
-		m_sentinel.m_next = p_list.m_sentinel.m_next;
 		p_list.m_first = first;
+		m_first = otherFirst;
+		firstLink = m_sentinel.m_next;
+		otherFirstLink = p_list.m_sentinel.m_next;
 		p_list.m_sentinel.m_next = firstLink;
+		m_sentinel.m_next = otherFirstLink;
 	}
 
 	void Append(GolListLink* p_link)

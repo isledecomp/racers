@@ -608,11 +608,22 @@ void RaceHud::DrawFixedMap()
 	);
 }
 
+#define LABEL_PAD8(p)                                                                                                  \
+	p##0 :;                                                                                                            \
+	p##1 :;                                                                                                            \
+	p##2 :;                                                                                                            \
+	p##3 :;                                                                                                            \
+	p##4 :;                                                                                                            \
+	p##5 :;                                                                                                            \
+	p##6 :;                                                                                                            \
+	p##7 :;
+
 // FUNCTION: LEGORACERS 0x00424fb0
 void RaceHud::DrawRotatingMap()
 {
 	const LegoFloat maxTextureCoordinate = 0.9990000129f;
 
+	LegoS32 racerIndex = 0;
 	LegoFloat markerWidthScale = m_scaleX;
 	markerWidthScale *= g_hudMarkerSize;
 	LegoS32 markerWidth = static_cast<LegoS32>(markerWidthScale);
@@ -635,9 +646,9 @@ void RaceHud::DrawRotatingMap()
 	directionLengthScale *= g_hudMapDirectionScale;
 	directionLengthScale *= m_scaleY;
 	double inset = static_cast<double>(m_screenHeight) * g_hudMapInsetScale;
-	LegoS32 verticalInset = static_cast<LegoS32>(((((((((((m_scaleY * inset)))))))))));
+	LegoS32 verticalInset = static_cast<LegoS32>(m_scaleY * inset);
 	mapRect.m_bottom = m_viewport.m_bottom - verticalInset;
-	LegoS32 horizontalInset = static_cast<LegoS32>(((((((((((m_scaleX * inset)))))))))));
+	LegoS32 horizontalInset = static_cast<LegoS32>(m_scaleX * inset);
 	mapRect.m_right = m_viewport.m_right - horizontalInset;
 
 	LegoFloat mapSize = m_mapScale;
@@ -667,10 +678,10 @@ void RaceHud::DrawRotatingMap()
 	m_racer->m_cameraController->GetViewDirection(&cameraDirection);
 
 	LegoFloat directionScale =
-		directionLengthScale /
-		static_cast<LegoFloat>(sqrt(
-			(GOL_MUL(cameraDirection.m_y, cameraDirection.m_y)) + (GOL_MUL(cameraDirection.m_x, cameraDirection.m_x))
-		));
+		directionLengthScale / static_cast<LegoFloat>(sqrt(
+								   ((((((GOL_MUL(cameraDirection.m_y, cameraDirection.m_y))))))) +
+								   (GOL_MUL(cameraDirection.m_x, cameraDirection.m_x))
+							   ));
 	cameraDirection.m_x *= directionScale;
 	cameraDirection.m_y *= directionScale;
 
@@ -687,11 +698,11 @@ void RaceHud::DrawRotatingMap()
 		}
 		else {
 			deltaY0 = m_mapMaxY - currentPosition.m_y;
-			deltaY1 = m_mapMinY - currentPosition.m_y;
 			vertices[1].m_v = maxTextureCoordinate;
 			vertices[0].m_v = maxTextureCoordinate;
 			vertices[3].m_v = 0.0f;
 			vertices[2].m_v = 0.0f;
+			deltaY1 = m_mapMinY - currentPosition.m_y;
 		}
 
 		LegoFloat deltaX0 = m_mapMinX - currentPosition.m_x;
@@ -700,8 +711,9 @@ void RaceHud::DrawRotatingMap()
 		vertices[0].m_u = 0.0f;
 		vertices[2].m_u = maxTextureCoordinate;
 		vertices[1].m_u = maxTextureCoordinate;
+		LABEL_PAD8(pad)
 
-		LegoFloat baseY0 = static_cast<LegoFloat>(mapCenterY) - ((((((deltaX0 * cameraDirection.m_x))))));
+		LegoFloat baseY0 = static_cast<LegoFloat>(mapCenterY) - deltaX0 * cameraDirection.m_x;
 		LegoFloat offsetY0 = deltaY0 * cameraDirection.m_y;
 		vertices[0].m_y = baseY0 - offsetY0;
 		LegoFloat baseY1 = static_cast<LegoFloat>(mapCenterY) - deltaX1 * cameraDirection.m_x;
@@ -711,9 +723,11 @@ void RaceHud::DrawRotatingMap()
 		vertices[3].m_y = baseY0 - offsetY1;
 
 		GolVec3 scaledDirection;
-		scaledDirection.m_x = m_aspectScale;
+		LegoFloat& scaledDirectionX = scaledDirection.m_x;
+		scaledDirectionX = m_aspectScale;
 		scaledDirection.m_x *= cameraDirection.m_x;
-		scaledDirection.m_y = m_aspectScale;
+		LegoFloat& scaledDirectionY = scaledDirection.m_y;
+		scaledDirectionY = m_aspectScale;
 		scaledDirection.m_y *= cameraDirection.m_y;
 		LegoFloat baseX0 = scaledDirection.m_y * deltaX0 + static_cast<LegoFloat>(mapCenterX);
 		LegoFloat offsetX0 = deltaY0 * scaledDirection.m_x;
@@ -736,7 +750,7 @@ void RaceHud::DrawRotatingMap()
 	Rect destRect;
 	Rect sourceRect;
 
-	LegoS32 racerIndex = static_cast<LegoS32>(m_raceState->GetRacerCount());
+	racerIndex = static_cast<LegoS32>(m_raceState->GetRacerCount());
 	while (racerIndex > 0) {
 		racerIndex--;
 
@@ -753,7 +767,7 @@ void RaceHud::DrawRotatingMap()
 			destRect.m_left =
 				mapCenterX +
 				static_cast<LegoS32>(
-					(position.m_x * cameraDirection.m_y - position.m_y * cameraDirection.m_x) * m_aspectScale
+					(GOL_MUL(position.m_x, cameraDirection.m_y) - position.m_y * cameraDirection.m_x) * m_aspectScale
 				);
 			destRect.m_bottom = destRect.m_top + markerHeight;
 			destRect.m_right = destRect.m_left + markerWidth;
@@ -786,9 +800,10 @@ void RaceHud::DrawRotatingMap()
 		destRect.m_top =
 			mapCenterY - static_cast<LegoS32>(position.m_y * cameraDirection.m_y + position.m_x * cameraDirection.m_x);
 		destRect.m_left =
-			mapCenterX + static_cast<LegoS32>(
-							 (position.m_x * cameraDirection.m_y - position.m_y * cameraDirection.m_x) * m_aspectScale
-						 );
+			mapCenterX +
+			static_cast<LegoS32>(
+				(GOL_MUL(position.m_x, cameraDirection.m_y) - position.m_y * cameraDirection.m_x) * m_aspectScale
+			);
 		destRect.m_bottom = destRect.m_top + markerHeight;
 		destRect.m_right = destRect.m_left + markerWidth;
 
@@ -799,8 +814,8 @@ void RaceHud::DrawRotatingMap()
 		else {
 			sourceRect.m_top = 0;
 		}
-		sourceRect.m_right = sourceRect.m_left + 0x10;
 		sourceRect.m_bottom = sourceRect.m_top + 0x10;
+		sourceRect.m_right = sourceRect.m_left + 0x10;
 
 		m_renderer->DrawImageClipped(markerResource, 0, &destRect, &sourceRect, &mapRect);
 	}
@@ -814,9 +829,10 @@ void RaceHud::DrawRotatingMap()
 		destRect.m_top =
 			mapCenterY - static_cast<LegoS32>(position.m_y * cameraDirection.m_y + position.m_x * cameraDirection.m_x);
 		destRect.m_left =
-			mapCenterX + static_cast<LegoS32>(
-							 (position.m_x * cameraDirection.m_y - position.m_y * cameraDirection.m_x) * m_aspectScale
-						 );
+			mapCenterX +
+			static_cast<LegoS32>(
+				(GOL_MUL(position.m_x, cameraDirection.m_y) - position.m_y * cameraDirection.m_x) * m_aspectScale
+			);
 		destRect.m_bottom = destRect.m_top + markerHeight;
 		destRect.m_right = destRect.m_left + markerWidth;
 
@@ -827,8 +843,8 @@ void RaceHud::DrawRotatingMap()
 		else {
 			sourceRect.m_top = 0;
 		}
-		sourceRect.m_right = sourceRect.m_left + 0x10;
 		sourceRect.m_bottom = sourceRect.m_top + 0x10;
+		sourceRect.m_right = sourceRect.m_left + 0x10;
 
 		m_renderer->DrawImageClipped(markerResource, 0, &destRect, &sourceRect, &mapRect);
 	}
@@ -841,14 +857,14 @@ void RaceHud::DrawRotatingMap()
 
 	vertices[0].m_x = static_cast<LegoFloat>(mapRect.m_left);
 	vertices[0].m_y = static_cast<LegoFloat>(mapRect.m_top);
-	LegoFloat value = static_cast<LegoFloat>(mapRect.m_right);
-	vertices[1].m_x = value;
+	double mapRight = static_cast<LegoFloat>(mapRect.m_right);
+	vertices[1].m_x = mapRight;
 	vertices[1].m_y = static_cast<LegoFloat>(mapRect.m_top);
-	vertices[2].m_x = value;
-	value = static_cast<LegoFloat>(mapRect.m_bottom);
-	vertices[2].m_y = value;
+	vertices[2].m_x = mapRight;
+	double mapBottom = static_cast<LegoFloat>(mapRect.m_bottom);
+	vertices[2].m_y = mapBottom;
 	vertices[3].m_x = static_cast<LegoFloat>(mapRect.m_left);
-	vertices[3].m_y = value;
+	vertices[3].m_y = mapBottom;
 	vertices[4].m_x = vertices[0].m_x + 1.0f;
 	vertices[4].m_y = vertices[0].m_y + 1.0f;
 	vertices[5].m_x = vertices[1].m_x - 1.0f;

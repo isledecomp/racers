@@ -1267,8 +1267,8 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 		static_cast<CollisionEventQueue::CollisionCallbackData*>(p_data->m_data);
 	LegoEventQueue::Descriptor::RigidBody* firstTarget = p_data->m_target0;
 	LegoEventQueue::Descriptor::RigidBody* secondTarget = collision->m_secondTarget;
-	Racer* firstRacer = static_cast<Racer*>(firstTarget->m_owner);
-	Racer* secondRacer = static_cast<Racer*>(secondTarget->m_owner);
+	Racer* firstRacer = firstTarget->m_racer;
+	Racer* secondRacer = secondTarget->m_racer;
 
 	if (firstRacer->m_flags & c_flagGhost) {
 		return;

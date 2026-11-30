@@ -1,6 +1,7 @@
 #include "decomp.h"
 #include "golmateriallibrary.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "render/gold3drenderdevice.h"
 #include "world/golworlddatabase.h"
 

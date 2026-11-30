@@ -374,10 +374,29 @@ void JoystickDevice::SetAxisValue(undefined4 p_arg1, LegoFloat p_arg2)
 	}
 }
 
+// The original keeps DirectInputDevice's two mode queries in this object.
+// FUNCTION: LEGORACERS 0x0044f220 FOLDED
+inline undefined4 DirectInputDevice::IsBackgroundMode()
+{
+	return m_cooperativeLevel & DISCL_BACKGROUND;
+}
+
+// FUNCTION: LEGORACERS 0x0044f230 FOLDED
+inline undefined4 DirectInputDevice::IsExclusiveMode()
+{
+	return m_cooperativeLevel & DISCL_EXCLUSIVE;
+}
+
 // FUNCTION: LEGORACERS 0x0044f240
 LegoS32 JoystickDevice::GetButtonCount()
 {
 	return m_buttonCount;
+}
+
+// FUNCTION: LEGORACERS 0x0044f250
+inline LegoS32 JoystickDevice::GetAxisCount()
+{
+	return 16;
 }
 
 // FUNCTION: LEGORACERS 0x0044f260

@@ -388,7 +388,7 @@ __declspec(naked) void DecodeMonoPcmToStereo(
 
 #ifdef COMPAT_MODE
 
-static void DecodeStereoChannel(LegoU8* p_source, LegoS16* p_destination, LegoS32 p_count, LegoS32* p_state)
+void DecodeStereoChannel(LegoU8* p_source, LegoS16* p_destination, LegoS32 p_count, LegoS32* p_state)
 {
 	LegoS32 sample = p_state[0];
 	LegoS32 index = p_state[1];
@@ -468,12 +468,7 @@ static void DecodeStereoChannel(LegoU8* p_source, LegoS16* p_destination, LegoS3
 #else
 
 // FUNCTION: LEGORACERS 0x00418310
-__declspec(naked) static void DecodeStereoChannel(
-	LegoU8* p_source,
-	LegoS16* p_destination,
-	LegoS32 p_count,
-	LegoS32* p_state
-)
+__declspec(naked) void DecodeStereoChannel(LegoU8* p_source, LegoS16* p_destination, LegoS32 p_count, LegoS32* p_state)
 {
 	__asm {
 		push ebp

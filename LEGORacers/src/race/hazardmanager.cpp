@@ -27,6 +27,7 @@
 #include "race/hazards/sweepcannonhazard.h"
 #include "race/hazards/triggeredanimationhazard.h"
 #include "race/hazards/warppadhazard.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 #include "render/gold3drenderdevice.h"
 #include "types.h"

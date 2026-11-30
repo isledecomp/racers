@@ -16,6 +16,15 @@
 
 DECOMP_SIZE_ASSERT(SphinxHazard, 0x24)
 
+// GLOBAL: LEGORACERS 0x004b4320
+const LegoChar g_blowupEntityName[] = "blowup";
+
+// GLOBAL: LEGORACERS 0x004b4328
+const LegoChar g_blowupAnimationName[] = "blowup";
+
+// GLOBAL: LEGORACERS 0x004b4330
+const LegoChar g_sphinxName[] = "sphinx";
+
 // GLOBAL: LEGORACERS 0x004b4338
 extern const LegoFloat g_sphinxInactiveModelDistance = -1.0f;
 
@@ -49,8 +58,8 @@ void SphinxHazard::Load(HazardContext* p_context, GolFileParser*)
 
 	GolNameTable* nameTable = p_context->GetColliderTable();
 	m_collider =
-		nameTable->GetNameEntries() == NULL ? NULL : static_cast<ColliderRecord*>(nameTable->GetName("sphinx"));
-	m_entity = m_sharedDatabase->FindAnimatedEntity("blowup");
+		nameTable->GetNameEntries() == NULL ? NULL : static_cast<ColliderRecord*>(nameTable->GetName(g_sphinxName));
+	m_entity = m_sharedDatabase->FindAnimatedEntity(g_blowupEntityName);
 	m_state = c_stateLoaded;
 }
 
@@ -84,7 +93,7 @@ void SphinxHazard::OnActivate(void*)
 		}
 
 		::strncpy(name, m_sharedDatabase->GetMaterialAnimationNames()[i], sizeof(name));
-		if (compare(name, "blowup", sizeof(name)) == 0) {
+		if (compare(name, g_blowupAnimationName, sizeof(name)) == 0) {
 			animation = m_sharedDatabase->GetMaterialAnimation(i);
 		}
 		i++;
@@ -170,7 +179,7 @@ void SphinxHazard::ResetState()
 
 		GolName name;
 		::strncpy(name, m_sharedDatabase->GetMaterialAnimationNames()[i], sizeof(name));
-		if (compare(name, "blowup", sizeof(name)) == 0) {
+		if (compare(name, g_blowupAnimationName, sizeof(name)) == 0) {
 			animation = m_sharedDatabase->GetMaterialAnimation(i);
 		}
 		i++;

@@ -1,8 +1,16 @@
 #include "menu/screens/awardcinematicscreen.h"
 #include "model/carbuildmodel.h"
 #include "racer/chassismodeltable.h"
+#include "silhouettemasks.h"
 
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c1f90
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c1f94
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(AwardCinematicScreen::SceneEntityGroup, 0x50)
 DECOMP_SIZE_ASSERT(AwardCinematicScreen::SceneEntityGroup::CreateParams, 0x18)

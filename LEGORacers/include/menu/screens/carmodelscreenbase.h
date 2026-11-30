@@ -198,6 +198,8 @@ protected:
 	void PopulateCategoryCarousel();
 	void SaveCarData();
 	LegoBool32 MovePieceByDrag(LegoS32 p_deltaX, LegoS32 p_deltaY, LegoU16 p_sound, LegoBool32 p_independentAxes);
+	void HandleViewDrag(LegoS32 p_deltaX, LegoS32 p_deltaY);
+	LegoBool32 UndoPiece();
 	void ApplyModeChange();
 
 	MenuImage m_photoImage;                   // 0x3b4

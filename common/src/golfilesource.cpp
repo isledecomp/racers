@@ -7,17 +7,19 @@
 
 DECOMP_SIZE_ASSERT(GolFileSource, 0x34)
 
+// GLOBAL: GOLDP 0x1005f240
 // GLOBAL: LEGORACERS 0x004c1a3c
 const LegoChar* g_jamReadError = "Error reading JAM file.";
 
-// GLOBAL: LEGORACERS 0x004c1a58
-LegoChar g_jamSignature[] = "LJAM";
-
+// Explicit zero initializers keep the buffers in declaration order in .bss, as in both originals.
+// GLOBAL: GOLDP 0x10065e88
 // GLOBAL: LEGORACERS 0x004c73a4
-LegoChar g_nameBuffer[GOL_NAME_LENGTH];
+LegoChar g_nameBuffer[GOL_NAME_LENGTH] = {0};
 
+// 0x40 bytes in both originals: it ends where golfsutil's g_hMutex starts.
+// GLOBAL: GOLDP 0x10065e94
 // GLOBAL: LEGORACERS 0x004c73b0
-LegoChar g_jamReadBuffer[20];
+LegoChar g_jamReadBuffer[0x40] = {0};
 
 // FUNCTION: LEGORACERS 0x0044d820
 GolFileSource::GolFileSource()
@@ -40,11 +42,11 @@ void GolFileSource::AttachStream(GolStream* p_stream)
 	m_state = 0;
 
 	LegoS32 bytesRead;
-	if (p_stream->BufferedRead(0, g_jamReadBuffer, sizeof(g_jamSignature) - 1, &bytesRead)) {
+	if (p_stream->BufferedRead(0, g_jamReadBuffer, 4, &bytesRead)) {
 		GOL_FATALERROR_MESSAGE(g_jamReadError);
 	}
 
-	if (memcmp(g_jamReadBuffer, g_jamSignature, sizeof(g_jamSignature) - 1)) {
+	if (memcmp(g_jamReadBuffer, "LJAM", 4)) {
 		GOL_FATALERROR_MESSAGE(g_jamReadError);
 	}
 }

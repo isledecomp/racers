@@ -16,6 +16,8 @@ wine reg ADD 'HKCU\Environment' /v INCLUDE /d 'C:\msvc\vc98\include;C:\msvc\vc98
 wine reg ADD 'HKCU\Environment' /v LIB /d 'C:\msvc\vc98\lib;C:\msvc\vc98\mfc\lib' /f
 wine reg ADD 'HKCU\Environment' /v TMP /d 'Z:\build' /f
 wine reg ADD 'HKCU\Environment' /v TEMP /d 'Z:\build' /f
+# LINK.EXE only: load the MSVC6 CRT (msvcrt.dll in VC98/Bin, see Dockerfile) so /OPT:ICF uses the VC6 qsort
+wine reg ADD 'HKCU\Software\Wine\AppDefaults\LINK.EXE\DllOverrides' /v msvcrt /d native,builtin /f
 
 # Configure build with CMake
 wine cmake -B build racers -G "NMake Makefiles" $CMAKE_FLAGS

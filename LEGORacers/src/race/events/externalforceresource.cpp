@@ -1,6 +1,7 @@
 #include "race/events/externalforceresource.h"
 
 #include "decomp.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 
 DECOMP_SIZE_ASSERT(ExternalForceResource::InitParams, 0x30)

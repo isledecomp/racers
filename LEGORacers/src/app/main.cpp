@@ -14,23 +14,17 @@
 #include <stdlib.h>
 #include <string.h>
 
-// GLOBAL: LEGORACERS 0x004c47e4
-HINSTANCE g_hInstance;
-
-// GLOBAL: LEGORACERS 0x004c47e8
-HINSTANCE g_hPrevInstance;
-
-// GLOBAL: LEGORACERS 0x004c4a38
-LegoRacers g_racers;
+extern HINSTANCE g_hInstance;
+extern HINSTANCE g_hPrevInstance;
 
 // GLOBAL: LEGORACERS 0x004c6ee8
 LegoChar g_commandLine[256];
 
 // GLOBAL: LEGORACERS 0x004c6fe8
-LegoS32 g_argc;
+LegoS32 g_argc = 0;
 
 // GLOBAL: LEGORACERS 0x004c6fec
-LegoChar* g_argv[32];
+LegoChar* g_argv[32] = {0};
 
 // FUNCTION: LEGORACERS 0x00449ce0
 void SplitCommand()

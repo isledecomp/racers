@@ -6,6 +6,7 @@
 #include "golmodelbase.h"
 #include "menu/runtime/cutsceneparticle.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "race/racesoundsource.h"
 #include "render/gold3drenderdevice.h"
 
@@ -21,11 +22,14 @@ const LegoFloat g_curseSoundMaxDistanceSquared = 300.0f;
 // GLOBAL: LEGORACERS 0x004b13f8
 const LegoFloat g_curseTriggerRadius = 10.0f;
 
-inline void CrossVectors(const GolVec3& p_left, const GolVec3& p_right, GolVec3* p_dest)
+inline GolVec3 CrossVectors(const GolVec3& p_left, const GolVec3& p_right)
 {
-	p_dest->m_x = p_left.m_y * p_right.m_z - p_left.m_z * p_right.m_y;
-	p_dest->m_y = p_left.m_z * p_right.m_x - ((((((((((((((((((p_right.m_z)))))))))))))))))) * p_left.m_x;
-	p_dest->m_z = p_right.m_y * p_left.m_x - p_left.m_y * p_right.m_x;
+	GolVec3 result;
+	result.m_x = p_left.m_y * p_right.m_z - p_left.m_z * p_right.m_y;
+	result.m_y = p_left.m_z * p_right.m_x - p_left.m_x * p_right.m_z;
+	result.m_z = p_left.m_x * p_right.m_y - p_left.m_y * p_right.m_x;
+
+	return result;
 }
 
 // FUNCTION: LEGORACERS 0x00452440

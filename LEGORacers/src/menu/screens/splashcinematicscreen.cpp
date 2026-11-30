@@ -7,6 +7,14 @@
 #include "menu/menugamecontext.h"
 #include "menu/menuscreencreateparams.h"
 #include "menu/menuscreenid.h"
+#include "silhouettemasks.h"
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c2208
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c220c
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(SplashCinematicScreen, 0x658)
 

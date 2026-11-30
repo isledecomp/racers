@@ -7,8 +7,16 @@
 #include "menu/menugamecontext.h"
 #include "menu/menuscreencreateparams.h"
 #include "menu/menuscreenid.h"
+#include "silhouettemasks.h"
 
 #include <stdio.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c1fa8
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c1fac
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(CircuitSelectScreen, 0x658)
 

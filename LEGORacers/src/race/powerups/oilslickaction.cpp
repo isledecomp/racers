@@ -6,6 +6,7 @@
 #include "decomp.h"
 #include "menu/runtime/cutsceneparticle.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "race/racesoundsource.h"
 #include "render/gold3drenderdevice.h"
 
@@ -24,8 +25,11 @@ const LegoFloat g_oilSlipSoundMinDistance = 200.0f;
 // GLOBAL: LEGORACERS 0x004b16cc
 const LegoFloat g_oilSlipSoundMaxDistance = 600.0f;
 
-// GLOBAL: LEGORACERS 0x004b1704
-const LegoFloat g_oilBubbleAngleScale = 0.01f;
+// GLOBAL: LEGORACERS 0x004b16d0
+const LegoChar g_oilbubName[] = "oilbub";
+
+// GLOBAL: LEGORACERS 0x004b16d8
+const LegoChar g_oilslckName[] = "oilslck";
 
 extern LegoU16 g_randomTable[1024];
 
@@ -79,7 +83,7 @@ void OilSlickAction::Initialize(
 	m_state = c_stateReady;
 
 	m_materialTable.Initialize(p_renderer, 1);
-	m_materialTable.AssignEntryByName(0, "oilslck");
+	m_materialTable.AssignEntryByName(0, g_oilslckName);
 	m_slickDecal.Initialize(p_export, p_renderer, 0x10);
 	m_slickDecal.GetEntity().EnableFlagBit1();
 }
@@ -130,7 +134,7 @@ void OilSlickAction::Update(LegoU32 p_elapsedMs)
 		LegoS32 distance = static_cast<LegoU32>(g_randomTable[g_randomTableIndex]) % c_randomBubbleOffsetRange;
 
 		LegoFloat angle = static_cast<LegoFloat>(phase);
-		angle *= g_oilBubbleAngleScale;
+		angle /= 100.0f;
 		LegoFloat offset = static_cast<LegoFloat>(distance);
 		GolVec3 position;
 		m_worldEntity.GetPosition(&position);
@@ -198,7 +202,7 @@ void OilSlickAction::AdvanceState()
 
 	CutsceneAnimation* animation = m_particleAnimation;
 	m_collisionEvent = event;
-	m_bubbleParticle = animation->SpawnParticle("oilbub", NULL, NULL, NULL);
+	m_bubbleParticle = animation->SpawnParticle(g_oilbubName, NULL, NULL, NULL);
 	if (m_bubbleParticle != NULL && m_bubbleParticle->m_particle != NULL) {
 		m_bubbleParticle->m_particle->SetPosition(&position);
 	}

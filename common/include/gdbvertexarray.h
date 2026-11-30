@@ -41,19 +41,6 @@ public:
 	virtual void ApplyColorTransform(const ColorTransform& p_details);         // vtable+0x34
 	virtual void ClearColorTransform();                                        // vtable+0x38
 
-	// LEGORACERS and GOLDP order these shared methods differently in the common .cpp,
-	// so keep the conflicting LEGORACERS annotations here as by-name references.
-	// Maybe some of these are FOLDED.
-
-	// FUNCTION: LEGORACERS 0x00415f60
-	// GdbVertexArray::GetPosition
-
-	// FUNCTION: LEGORACERS 0x00415fb0
-	// GdbVertexArray::GetNormal
-
-	// FUNCTION: LEGORACERS 0x00415ff0
-	// GdbVertexArray::SetPosition
-
 	// SYNTHETIC: GOLDP 0x1002be20
 	// SYNTHETIC: LEGORACERS 0x00415df0
 	// GdbVertexArray::`scalar deleting destructor'

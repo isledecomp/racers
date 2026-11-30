@@ -5,12 +5,22 @@
 #include "golmodelbase.h"
 #include "golmodelentity.h"
 
+#include <float.h>
 #include <string.h>
 
 DECOMP_SIZE_ASSERT(GolModelRenderState, 0x104)
 DECOMP_SIZE_ASSERT(GolD3DRenderState::CommandVertex, 0x20)
 DECOMP_SIZE_ASSERT(GolD3DRenderState::MaterialCommand, 0x1c)
 DECOMP_SIZE_ASSERT(GolD3DRenderState::DrawCommand, 0x1c)
+
+// Two constants nothing references, first in this object's .rdata in both originals.
+// GLOBAL: GOLDP 0x10057028
+// GLOBAL: LEGORACERS 0x004af660
+extern const LegoFloat g_unk0x004af660 = FLT_MAX;
+
+// GLOBAL: GOLDP 0x1005702c
+// GLOBAL: LEGORACERS 0x004af664
+extern const LegoFloat g_unk0x004af664 = 1.25f;
 
 // GLOBAL: GOLDP 0x1005ce10
 // GLOBAL: LEGORACERS 0x004be2d8

@@ -3,10 +3,18 @@
 #include "golbinparser.h"
 #include "golerror.h"
 #include "goltxtparser.h"
+#include "silhouettemasks.h"
 
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c23f0
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c23f4
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(LegoPieceLibrary, 0x3c)
 DECOMP_SIZE_ASSERT(LegoPieceLibrary::LebTxtParser, 0x1fc)

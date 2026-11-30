@@ -1,5 +1,6 @@
 #include "decomp.h"
 #include "golworldentity.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 #include "types.h"
 #include "util/collisioneventqueue.h"

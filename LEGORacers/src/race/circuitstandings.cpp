@@ -3,6 +3,7 @@
 #include "golfontbase.h"
 #include "golstring.h"
 #include "golstringtable.h"
+#include "race/raceconstants.h"
 #include "race/racestate.h"
 #include "render/gold3drenderdevice.h"
 #include "surface/golrendertarget.h"
@@ -16,10 +17,10 @@ DECOMP_SIZE_ASSERT(CircuitStandings, 0x48)
 const LegoU32 g_circuitPointsByPosition[6] = {30, 20, 10, 3, 2, 1};
 
 // GLOBAL: LEGORACERS 0x004bef74
-const LegoChar g_circuitStandingsPlusSign[] = "+";
+LegoChar g_circuitStandingsPlusSign[] = "+";
 
 // GLOBAL: LEGORACERS 0x004bef78
-const LegoChar g_circuitStandingsMinusSign[] = "-";
+LegoChar g_circuitStandingsMinusSign[] = "-";
 
 // FUNCTION: LEGORACERS 0x00440220
 CircuitStandings::CircuitStandings()

@@ -20,7 +20,7 @@ DECOMP_SIZE_ASSERT(DirectSoundGroup, 0x34)
 const LegoChar* g_soundBankExtension = ".SBK";
 
 // GLOBAL: LEGORACERS 0x004afc04
-LegoFloat g_defaultSoundInstanceVolume = 1.0f;
+extern const LegoFloat g_defaultSoundInstanceVolume = 1.0f;
 
 // FUNCTION: LEGORACERS 0x0041ae10
 DirectSoundGroup::DirectSoundGroup()

@@ -16,6 +16,12 @@ class SpatialSoundInstance;
 struct CutsceneParticleRef;
 struct SoundVector;
 
+// GLOBAL: LEGORACERS 0x004b43a4
+const LegoChar g_ghostlyName[] = "ghostly";
+
+// GLOBAL: LEGORACERS 0x004b43ac
+const LegoChar g_gtrailName[] = "gtrail";
+
 // VTABLE: LEGORACERS 0x004b43dc
 // SIZE 0x220
 class GhostHazard : public Hazard {

@@ -16,9 +16,6 @@ DECOMP_SIZE_ASSERT(OscillatorHazard, 0x20)
 
 extern LegoFloat g_cosineTable[1024];
 
-// GLOBAL: LEGORACERS 0x004b41f4
-static const LegoFloat g_oscillatorInvCycleMs = 0.0001f;
-
 // FUNCTION: LEGORACERS 0x0048b080
 OscillatorHazard::OscillatorHazard()
 {
@@ -83,7 +80,7 @@ void OscillatorHazard::Update(undefined4 p_elapsedMs)
 	}
 
 	LegoFloat scaledTime = m_phaseMs;
-	scaledTime *= g_oscillatorInvCycleMs;
+	scaledTime /= 10000.0f;
 	scaledTime *= 6.2831855f;
 	scaledTime *= -162.97466f;
 

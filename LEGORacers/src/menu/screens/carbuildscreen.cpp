@@ -3,31 +3,29 @@
 #include "audio/soundgroupbinding.h"
 #include "audio/soundnode.h"
 #include "golhashtable.h"
+#include "golname.h"
 #include "golstream.h"
 #include "input/inputdevice.h"
 #include "menu/menugamecontext.h"
+#include "silhouettemasks.h"
 
 #include <string.h>
 
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c1d0c
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c1d10
+// g_silhouetteFlattenMask
+
 DECOMP_SIZE_ASSERT(CarBuildScreen, 0x3c34)
 
-// GLOBAL: LEGORACERS 0x004c1d12
-const LegoU16 g_carBuildTextIds[] = {0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0};
+// GLOBAL: LEGORACERS 0x004c1d14
+LegoU16 g_carBuildTextIds[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 0};
 
-// GLOBAL: LEGORACERS 0x004c1d38
-const LegoChar g_carBuildHelpFontName[8] = {'f', 'o', 'n', 't', '_', 'h', 'l', 'p'};
-
-// GLOBAL: LEGORACERS 0x004c1d78
-const LegoS32 g_carBuildDragHorizontalOffsets[] = {-1, -1, 0,  1,  1,  1,  0,  -1, -1, -1, -1, 0,  1,  1,  1,  0,
-												   0,  -1, -1, -1, 0,  1,  1,  1,  1,  0,  -1, -1, -1, 0,  1,  1,
-												   1,  1,  0,  -1, -1, -1, 0,  1,  1,  1,  1,  0,  -1, -1, -1, 0,
-												   0,  1,  1,  1,  0,  -1, -1, -1, -1, 0,  1,  1,  1,  0,  -1, -1};
-
-// GLOBAL: LEGORACERS 0x004c1e78
-const LegoS32 g_carBuildDragVerticalOffsets[] = {0,  1,  1,  1,  0,  -1, -1, -1, -1, 0,  1,  1,  1,  0,  -1, -1,
-												 -1, -1, 0,  1,  1,  1,  0,  -1, -1, -1, -1, 0,  1,  1,  1,  0,
-												 0,  -1, -1, -1, 0,  1,  1,  1,  1,  0,  -1, -1, -1, 0,  1,  1,
-												 1,  1,  0,  -1, -1, -1, 0,  1,  1,  1,  1,  0,  -1, -1, -1, 0};
+// Defined in carmodelscreenbase.cpp, whose object holds them in the original (0x4c1d78)
+extern LegoS32 g_carBuildDragHorizontalOffsets[];
+extern LegoS32 g_carBuildDragVerticalOffsets[];
 
 // FUNCTION: LEGORACERS 0x004736b0
 CarBuildScreen::CarBuildScreen()
@@ -833,7 +831,7 @@ GolString* CarBuildScreen::GetHelpString(undefined4 p_index)
 		return NULL;
 	}
 
-	m_helpStrings.CopyStringByIndex(&m_tooltipText, g_carBuildTextIds[p_index]);
+	m_helpStrings.CopyStringByIndex(&m_tooltipText, g_carBuildTextIds[p_index - 1]);
 	return &m_tooltipText;
 }
 
@@ -844,47 +842,32 @@ GolFont* CarBuildScreen::GetHelpFont(undefined4 p_helpStringId)
 		return NULL;
 	}
 
-	LegoChar fontName[sizeof(g_carBuildHelpFontName)];
-	::memcpy(fontName, g_carBuildHelpFontName, sizeof(fontName));
+	GolName fontName;
+	::memcpy(fontName, "font_hlp", sizeof(fontName));
 	return m_renderer->FindFontByName(fontName);
 }
 
-// FUNCTION: LEGORACERS 0x004774e0
-void CarBuildScreen::HandleViewDrag(LegoS32 p_deltaX, LegoS32 p_deltaY)
+// The original keeps these three after GetHelpFont, in this object.
+// FUNCTION: LEGORACERS 0x00474be0
+inline void CarBuildScreen::GetTooltipLayout(LegoS32*, LegoS32*, LegoS32* p_wrapWidth, LegoS32*)
 {
-	if (m_mode == c_modeBusy) {
-		return;
-	}
-
-	if (p_deltaX) {
-		m_partPlacement.RotateViewAnalog(-(static_cast<LegoFloat>(p_deltaX) * 0.01f));
-	}
-
-	if (p_deltaY) {
-		m_partPlacement.PitchViewAnalog(static_cast<LegoFloat>(p_deltaY) * 0.01f);
-	}
+	*p_wrapWidth = 0;
 }
 
-// FUNCTION: LEGORACERS 0x00477540
-LegoBool32 CarBuildScreen::UndoPiece()
+// FUNCTION: LEGORACERS 0x00474bf0
+inline MenuStyleTable* MenuGameScreen::GetMenuStyles()
 {
-	if (m_mode != c_modeBusy) {
-		LegoS32 carSetPartId;
-		LegoS32 pieceType;
-		LegoS32 colorRecordIndex;
-		m_partPlacement.UndoLastPiece(&carSetPartId, &pieceType, &colorRecordIndex);
-
-		if (carSetPartId) {
-			CarPartCarousel* partCarousel = &m_partCarousel;
-			partCarousel->SelectPartByType(carSetPartId);
-			partCarousel->SelectChoice(pieceType, colorRecordIndex);
-
-			m_categoryCarousel.SelectChild(&m_categoryIcons[m_context->m_partSet.GetSelectedEntry()->GetIndex()]);
-			m_partPlacement.SelectPieceChoice(partCarousel->GetChoiceIndex(partCarousel->GetSelectedIndex()));
-			m_nextMode = c_modeResetView;
-			return TRUE;
-		}
-	}
-
-	return FALSE;
+	return &m_sharedStyles;
 }
+
+// FUNCTION: LEGORACERS 0x00474c00
+inline MenuInputBindingTable* MenuGameScreen::GetMenuInputBindings()
+{
+	return &m_buttonBindings;
+}
+
+// GLOBAL: LEGORACERS 0x004b2a34
+static const LegoFloat g_twoPiGame = 6.2831855f;
+
+// GLOBAL: LEGORACERS 0x004c7660
+LegoFloat g_viewStepAngle = g_twoPiGame * 0.125f;

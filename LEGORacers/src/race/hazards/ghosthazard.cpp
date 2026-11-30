@@ -14,6 +14,7 @@
 #include "menu/runtime/cutsceneanimation.h"
 #include "menu/runtime/cutsceneparticle.h"
 #include "race/hazards/hazardcontext.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 #include "race/racer/racersoundsource.h"
 #include "race/racestate.h"
@@ -26,6 +27,9 @@ DECOMP_SIZE_ASSERT(GhostHazard, 0x220)
 extern LegoFloat g_cosineTable[1024];
 extern LegoU16 g_randomTable[1024];
 extern LegoU32 g_randomTableIndex;
+
+// GLOBAL: LEGORACERS 0x004b43b8
+const LegoChar g_ghsttrlName[] = "ghsttrl";
 
 // GLOBAL: LEGORACERS 0x004b43c0
 extern const LegoFloat g_ghostLoopSoundMinDistance = 30.0f;
@@ -94,8 +98,8 @@ void GhostHazard::Load(HazardContext* p_context, GolFileParser*)
 	m_soundSource = context->GetSoundSource();
 	m_raceState = context->GetRaceState();
 
-	m_ghostEntity = context->GetTrackDatabase()->FindAnimatedEntity("ghostly");
-	m_trailModel = context->GetTrackDatabase()->FindModelEntity("gtrail");
+	m_ghostEntity = context->GetTrackDatabase()->FindAnimatedEntity(g_ghostlyName);
+	m_trailModel = context->GetTrackDatabase()->FindModelEntity(g_gtrailName);
 
 	{
 		GolModelEntity* modelEntity = m_trailModels;
@@ -211,7 +215,7 @@ void GhostHazard::Update(undefined4 p_elapsedMs)
 		m_trigger.SetBoundsCenter(worldPosition);
 
 		if (m_trailParticle == NULL) {
-			m_trailParticle = m_particleAnimation->SpawnParticle("ghsttrl", NULL, NULL, NULL);
+			m_trailParticle = m_particleAnimation->SpawnParticle(g_ghsttrlName, NULL, NULL, NULL);
 		}
 
 		if (m_trailParticle != NULL) {
@@ -280,7 +284,7 @@ void GhostHazard::Update(undefined4 p_elapsedMs)
 			}
 
 			LegoFloat phase = static_cast<LegoFloat>(static_cast<LegoS32>(m_soundJitterMs));
-			phase *= 0.002f;
+			phase /= 500.0f;
 			phase *= 3.1415927f;
 			phase *= -162.97466f;
 			LegoS32 index = 0xffffff00 - static_cast<LegoS32>(phase);

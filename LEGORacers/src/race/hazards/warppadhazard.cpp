@@ -6,28 +6,17 @@
 #include "race/hazards/hazardcontext.h"
 #include "race/powerups/actiontarget.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 #include "types.h"
 
 DECOMP_SIZE_ASSERT(WarpPadHazard, 0x18)
 
 // GLOBAL: LEGORACERS 0x004b4178
-static const LegoFloat g_warpPadActionPositionX = 132.673004f;
-
-// GLOBAL: LEGORACERS 0x004b417c
-static const LegoFloat g_warpPadActionPositionY = 86.304001f;
-
-// GLOBAL: LEGORACERS 0x004b4180
-static const LegoFloat g_warpPadActionPositionZ = 14.722000f;
+static const GolVec3 g_warpPadActionPosition = {132.673004f, 86.304001f, 14.722000f};
 
 // GLOBAL: LEGORACERS 0x004b4188
-static const LegoFloat g_warpPadActionDirectionX = 1.0f;
-
-// GLOBAL: LEGORACERS 0x004b418c
-static const LegoFloat g_warpPadActionDirectionY = -0.5f;
-
-// GLOBAL: LEGORACERS 0x004b4190
-static const LegoFloat g_warpPadActionDirectionZ = 0.0f;
+static const GolVec3 g_warpPadActionDirection = {1.0f, -0.5f, 0.0f};
 
 // FUNCTION: LEGORACERS 0x0048ae80
 WarpPadHazard::WarpPadHazard()
@@ -70,16 +59,16 @@ void WarpPadHazard::OnActivate(void* p_racer)
 	Racer* racer = static_cast<Racer*>(p_racer);
 	if (racer && m_state != c_stateActive && !(racer->GetFlags() & c_flagGhost)) {
 		ActionTarget target;
-		target.m_direction.m_x = g_warpPadActionDirectionX;
-		target.m_direction.m_y = g_warpPadActionDirectionY;
-		target.m_direction.m_z = g_warpPadActionDirectionZ;
-		target.m_position.m_x = g_warpPadActionPositionX;
-		target.m_position.m_y = g_warpPadActionPositionY;
-		target.m_position.m_z = g_warpPadActionPositionZ;
+		target.m_direction.m_x = g_warpPadActionDirection.m_x;
+		target.m_direction.m_y = g_warpPadActionDirection.m_y;
+		target.m_direction.m_z = g_warpPadActionDirection.m_z;
+		target.m_position.m_x = g_warpPadActionPosition.m_x;
+		target.m_position.m_y = g_warpPadActionPosition.m_y;
+		target.m_position.m_z = g_warpPadActionPosition.m_z;
 
 		if (m_mirror) {
-			target.m_direction.m_y = -g_warpPadActionDirectionY;
-			target.m_position.m_y = -g_warpPadActionPositionY;
+			target.m_direction.m_y = -g_warpPadActionDirection.m_y;
+			target.m_position.m_y = -g_warpPadActionPosition.m_y;
 		}
 
 		target.m_source = NULL;

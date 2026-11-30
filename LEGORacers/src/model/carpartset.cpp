@@ -5,8 +5,16 @@
 #include "goltxtparser.h"
 #include "model/legocolortable.h"
 #include "model/legopiecelibrary.h"
+#include "silhouettemasks.h"
 
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c23c4
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c23c8
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(CarPartSet, 0x14)
 DECOMP_SIZE_ASSERT(CarPartSet::PartChoice, 0x04)

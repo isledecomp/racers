@@ -10,6 +10,7 @@
 #include "race/hazards/hazardcontext.h"
 #include "race/powerups/actiontarget.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "types.h"
 #include "world/golworlddatabase.h"
 
@@ -19,9 +20,6 @@ DECOMP_SIZE_ASSERT(CannonballRainHazard, 0x44)
 
 extern LegoU16 g_randomTable[1024];
 extern LegoU32 g_randomTableIndex;
-
-// GLOBAL: LEGORACERS 0x004b43a0
-extern const LegoFloat g_cannonballRainTransformOffsetScale = 35.0f;
 
 // FUNCTION: LEGORACERS 0x0048c440
 CannonballRainHazard::CannonballRainHazard()
@@ -143,14 +141,14 @@ void CannonballRainHazard::Update(undefined4 p_elapsedMs)
 	m_emitterEntity->RotateToWorld(right, &transformedRight);
 
 	LegoFloat transformedOffset = transformedRight.m_x;
-	transformedOffset *= g_cannonballRainTransformOffsetScale;
+	transformedOffset *= 35.0f;
 	m_emitterPosition.m_x -= transformedOffset;
 	m_unk0x30 = 30.0f;
 	transformedOffset = transformedRight.m_y;
-	transformedOffset *= g_cannonballRainTransformOffsetScale;
+	transformedOffset *= 35.0f;
 	m_emitterPosition.m_y -= transformedOffset;
 	transformedOffset = transformedRight.m_z;
-	transformedOffset *= g_cannonballRainTransformOffsetScale;
+	transformedOffset *= 35.0f;
 	m_emitterPosition.m_z -= transformedOffset;
 
 	g_randomTableIndex++;

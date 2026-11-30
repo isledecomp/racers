@@ -4,6 +4,7 @@
 #include "camera/golcamera.h"
 #include "camera/goltransform.h"
 #include "decomp.h"
+#include "race/raceconstants.h"
 #include "render/gold3drenderdevice.h"
 
 #include <math.h>
@@ -37,30 +38,6 @@ const RaceCameraController::Profile g_cameraProfiles[8] = {
 
 // GLOBAL: LEGORACERS 0x004b03e8
 extern const LegoFloat g_lagTimeScale = 250.0f;
-
-// GLOBAL: LEGORACERS 0x004b03f8
-extern const LegoFloat g_transitionTurnRate = 0.0015707964f;
-
-// GLOBAL: LEGORACERS 0x004b03fc
-extern const LegoFloat g_cameraMinDistance = 12.0f;
-
-// GLOBAL: LEGORACERS 0x004b0408
-extern const LegoFloat g_unk0x004b0408 = -3.1415927f;
-
-// GLOBAL: LEGORACERS 0x004b040c
-extern const LegoFloat g_viewAngleDeadband = 0.014f;
-
-// GLOBAL: LEGORACERS 0x004b0410
-extern const LegoFloat g_unk0x004b0410 = -0.014f;
-
-// GLOBAL: LEGORACERS 0x004b0418
-extern const LegoFloat g_unk0x004b0418 = -0.30000001f;
-
-// GLOBAL: LEGORACERS 0x004b041c
-extern const LegoFloat g_turnLookAheadScale = 80.0f;
-
-// GLOBAL: LEGORACERS 0x004b0420
-extern const LegoFloat g_transitionProgressScale = 0.00050000002f;
 
 // FUNCTION: LEGORACERS 0x00427b70
 void RaceCameraController::SetPositionLag(LegoFloat p_amount)
@@ -545,7 +522,7 @@ void RaceCameraController::Update(LegoFloat p_elapsedMs)
 			amount = 1.0f;
 		}
 		else {
-			amount = m_transitionMs * g_transitionProgressScale;
+			amount = m_transitionMs * 0.00050000002f;
 		}
 
 		LerpVector3(
@@ -606,9 +583,9 @@ void RaceCameraController::Update(LegoFloat p_elapsedMs)
 				LegoFloat turnAmount;
 				second = racer->m_physics.GetTurnRadius();
 				if (0.0f != second) {
-					turnAmount = (first = m_racer->m_physics.GetForwardSpeed()) * g_turnLookAheadScale / second;
-					if (turnAmount < g_unk0x004b0418) {
-						turnAmount = g_unk0x004b0418;
+					turnAmount = (first = m_racer->m_physics.GetForwardSpeed()) * 80.0f / second;
+					if (turnAmount < -0.30000001f) {
+						turnAmount = -0.30000001f;
 					}
 					else if (turnAmount > 0.30000001f) {
 						turnAmount = 0.30000001f;
@@ -629,8 +606,8 @@ void RaceCameraController::Update(LegoFloat p_elapsedMs)
 				first = VectorToAngle(m_viewDirection.m_x, m_viewDirection.m_y);
 				second = VectorToAngle(desiredDirection.m_x, desiredDirection.m_y);
 				LegoFloat delta = first - second;
-				if (delta < g_unk0x004b0410 || g_viewAngleDeadband < delta) {
-					while (delta < g_unk0x004b0408) {
+				if (delta < -0.014f || 0.014f < delta) {
+					while (delta < -3.1415927f) {
 						delta += 6.2831855f;
 					}
 					while (delta > 3.1415927f) {
@@ -694,7 +671,7 @@ void RaceCameraController::Update(LegoFloat p_elapsedMs)
 					distance = m_followDistanceScale * m_followDistance;
 				}
 				cameraDistance = distance;
-				if (distance < g_cameraMinDistance) {
+				if (distance < 12.0f) {
 					cameraDistance = 12.0f;
 				}
 			}
@@ -721,7 +698,7 @@ void RaceCameraController::Update(LegoFloat p_elapsedMs)
 		if (m_mode == c_modeFinish) {
 			m_transitionMs += m_elapsed;
 			if (m_transitionMs < 2000.0f) {
-				LegoFloat profileAmount = 1.0f - m_transitionMs * g_transitionProgressScale;
+				LegoFloat profileAmount = 1.0f - m_transitionMs * 0.00050000002f;
 				cameraDistance = m_blendFollowDistance;
 				cameraDistance *= profileAmount;
 				cameraDistance += m_followDistance;
@@ -737,7 +714,7 @@ void RaceCameraController::Update(LegoFloat p_elapsedMs)
 
 				LegoFloat turnSin;
 				LegoFloat turnCos;
-				GolMath::SinCos(m_transitionMs * g_transitionTurnRate, &turnSin, &turnCos);
+				GolMath::SinCos(m_transitionMs * 0.0015707964f, &turnSin, &turnCos);
 				desiredDirection.m_x =
 					(GOL_MUL(m_viewDirection.m_x, turnCos) - GOL_MUL(m_viewDirection.m_y, turnSin)) * sideDistance;
 				desiredDirection.m_y =

@@ -6,6 +6,14 @@
 #include "menu/menuscreenid.h"
 #include "save/memorycardsavegame.h"
 #include "save/saverecordlist.h"
+#include "silhouettemasks.h"
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c2164
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c2168
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(NewRacerScreen, 0x770)
 

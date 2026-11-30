@@ -5,15 +5,20 @@
 #include "menu/menudialog.h"
 #include "menu/menugamecontext.h"
 #include "menu/menuscreencreateparams.h"
+#include "silhouettemasks.h"
 #include "surface/color.h"
 
 #include <ctype.h>
 #include <string.h>
 
-DECOMP_SIZE_ASSERT(DriverLicenseScreen, 0x23bc)
-
+// This object's copies of the silhouettemasks.h flags.
 // GLOBAL: LEGORACERS 0x004c1fec
-LegoU32 g_unk0x4c1fec[2] = {1, 2};
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c1ff0
+// g_silhouetteFlattenMask
+
+DECOMP_SIZE_ASSERT(DriverLicenseScreen, 0x23bc)
 
 // GLOBAL: LEGORACERS 0x004c1ff4
 const LegoChar* g_cheatNames[] = {

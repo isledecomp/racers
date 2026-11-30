@@ -17,6 +17,12 @@ DECOMP_SIZE_ASSERT(SmokeVentHazard, 0x20)
 extern LegoU16 g_randomTable[1024];
 extern LegoU32 g_randomTableIndex;
 
+// GLOBAL: LEGORACERS 0x004b45a0
+const LegoChar g_smokeName[] = "smoke";
+
+// GLOBAL: LEGORACERS 0x004b45a8
+const LegoChar g_dpDefName[] = "dp_def";
+
 // GLOBAL: LEGORACERS 0x004b45b0
 extern const GolVec3 g_smokeVentSmokeOffsets[4] = {
 	{-24.45f, 26.74f, -19.56f},
@@ -51,7 +57,7 @@ void SmokeVentHazard::Load(HazardContext* p_context, GolFileParser*)
 	m_eventTable = p_context->GetEventTable();
 	m_particleAnimation = p_context->GetParticleAnimation();
 	m_mirror = p_context->GetMirror();
-	m_entity = p_context->GetTrackDatabase()->FindAnimatedEntity("dp_def");
+	m_entity = p_context->GetTrackDatabase()->FindAnimatedEntity(g_dpDefName);
 	m_state = c_stateLoaded;
 }
 
@@ -108,7 +114,8 @@ void SmokeVentHazard::Update(undefined4 p_elapsedMs)
 	GolVec3 position;
 	m_entity->LocalToWorld(vector, &position);
 
-	if (m_smokeParticle || (m_smokeParticle = m_particleAnimation->SpawnParticle("smoke", NULL, NULL, NULL)) != NULL) {
+	if (m_smokeParticle ||
+		(m_smokeParticle = m_particleAnimation->SpawnParticle(g_smokeName, NULL, NULL, NULL)) != NULL) {
 		g_randomTableIndex = (g_randomTableIndex + 1) & c_randomTableMask;
 		LegoU32 offsetIndex = g_randomTable[g_randomTableIndex] & 3;
 		vector.m_x = g_smokeVentSmokeOffsets[offsetIndex].m_x;

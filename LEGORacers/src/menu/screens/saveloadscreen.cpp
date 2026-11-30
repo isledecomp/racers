@@ -5,6 +5,14 @@
 #include "menu/menuscreenid.h"
 #include "save/savedirectory.h"
 #include "save/savesystem.h"
+#include "silhouettemasks.h"
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c21f4
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c21f8
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(SaveLoadScreen, 0x1d7c)
 

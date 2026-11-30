@@ -13,7 +13,7 @@ DECOMP_SIZE_ASSERT(SoundGroup, 0x10)
 DECOMP_SIZE_ASSERT(NullSoundGroup, 0x28)
 
 // GLOBAL: LEGORACERS 0x004afd00
-LegoFloat g_defaultNullSoundVolume = 1.0f;
+extern const LegoFloat g_defaultNullSoundVolume = 1.0f;
 
 // FUNCTION: LEGORACERS 0x0041c200
 NullSoundGroup::NullSoundGroup()

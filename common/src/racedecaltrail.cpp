@@ -1,4 +1,5 @@
 #include "core/gol.h"
+#include "decalgeometry.h"
 #include "decomp.h"
 #include "gdbmodelindexarray.h"
 #include "gdbvertexarray.h"
@@ -6,9 +7,7 @@
 #include "golcollidableentity.h"
 #include "golmaterial.h"
 #include "golmodelbase.h"
-#include "race/racedecalmanager.h"
 #include "render/golrenderdevice.h"
-#include "util/decalgeometry.h"
 
 #include <float.h>
 
@@ -17,221 +16,111 @@ DECOMP_SIZE_ASSERT(DecalGeometry::FloatBits, 0x04)
 DECOMP_SIZE_ASSERT(DecalGeometry::ProjectedCoordinates, 0x08)
 DECOMP_SIZE_ASSERT(DecalGeometry::ProjectedVertex, 0x20)
 
-// GLOBAL: LEGORACERS 0x004c47a8
-GolVec3 g_decalQueryPoints[5];
+// Explicit zero initializers keep these in declaration order in .bss, as in both originals. The four
+// g_unk floats are unreferenced. GolDP links this object too (its code is dropped there, the data stays).
 
+// GLOBAL: GOLDP 0x10065158
 // GLOBAL: LEGORACERS 0x004c3de8
-LegoFloat g_decalUAxisX;
+LegoFloat g_decalUAxisX = 0.0f;
 
+// GLOBAL: GOLDP 0x1006515c
 // GLOBAL: LEGORACERS 0x004c3dec
-LegoFloat g_decalVAxisX;
+LegoFloat g_decalVAxisX = 0.0f;
 
+// GLOBAL: GOLDP 0x10065160
+// GLOBAL: LEGORACERS 0x004c3df0
+LegoFloat g_unk0x004c3df0 = 0.0f;
+
+// GLOBAL: GOLDP 0x10065164
 // GLOBAL: LEGORACERS 0x004c3df4
-LegoFloat g_decalWAxisX;
+LegoFloat g_decalWAxisX = 0.0f;
 
+// GLOBAL: GOLDP 0x10065168
 // GLOBAL: LEGORACERS 0x004c3df8
-LegoFloat g_decalUAxisY;
+LegoFloat g_decalUAxisY = 0.0f;
 
+// GLOBAL: GOLDP 0x1006516c
 // GLOBAL: LEGORACERS 0x004c3dfc
-LegoFloat g_decalVAxisY;
+LegoFloat g_decalVAxisY = 0.0f;
 
+// GLOBAL: GOLDP 0x10065170
+// GLOBAL: LEGORACERS 0x004c3e00
+LegoFloat g_unk0x004c3e00 = 0.0f;
+
+// GLOBAL: GOLDP 0x10065174
 // GLOBAL: LEGORACERS 0x004c3e04
-LegoFloat g_decalWAxisY;
+LegoFloat g_decalWAxisY = 0.0f;
 
+// GLOBAL: GOLDP 0x10065178
 // GLOBAL: LEGORACERS 0x004c3e08
-LegoFloat g_decalUAxisZ;
+LegoFloat g_decalUAxisZ = 0.0f;
 
+// GLOBAL: GOLDP 0x1006517c
 // GLOBAL: LEGORACERS 0x004c3e0c
-LegoFloat g_decalVAxisZ;
+LegoFloat g_decalVAxisZ = 0.0f;
 
+// GLOBAL: GOLDP 0x10065180
+// GLOBAL: LEGORACERS 0x004c3e10
+LegoFloat g_unk0x004c3e10 = 0.0f;
+
+// GLOBAL: GOLDP 0x10065184
 // GLOBAL: LEGORACERS 0x004c3e14
-LegoFloat g_decalWAxisZ;
+LegoFloat g_decalWAxisZ = 0.0f;
 
+// GLOBAL: GOLDP 0x10065188
 // GLOBAL: LEGORACERS 0x004c3e18
-LegoFloat g_decalUOffset;
+LegoFloat g_decalUOffset = 0.0f;
 
+// GLOBAL: GOLDP 0x1006518c
 // GLOBAL: LEGORACERS 0x004c3e1c
-LegoFloat g_decalVOffset;
+LegoFloat g_decalVOffset = 0.0f;
 
+// GLOBAL: GOLDP 0x10065190
+// GLOBAL: LEGORACERS 0x004c3e20
+LegoFloat g_unk0x004c3e20 = 0.0f;
+
+// GLOBAL: GOLDP 0x10065194
 // GLOBAL: LEGORACERS 0x004c3e24
-LegoFloat g_decalWOffset;
+LegoFloat g_decalWOffset = 0.0f;
 
+// GLOBAL: GOLDP 0x10065198
 // GLOBAL: LEGORACERS 0x004c3e28
-DecalGeometry::ProjectedVertex g_decalProjectedVertices[76];
+DecalGeometry::ProjectedVertex g_decalProjectedVertices[76] = {0};
 
+// GLOBAL: GOLDP 0x10065b18
+// GLOBAL: LEGORACERS 0x004c47a8
+GolVec3 g_decalQueryPoints[5] = {0};
+
+// The two 0.001f constants are unreferenced in both originals.
+
+// GLOBAL: GOLDP 0x10057650
 // GLOBAL: LEGORACERS 0x004af90c
-const LegoFloat g_decalGeometryMaxFloat = FLT_MAX;
+extern const LegoFloat g_decalGeometryMaxFloat = FLT_MAX;
 
+// GLOBAL: GOLDP 0x10057654
 // GLOBAL: LEGORACERS 0x004af910
-const LegoFloat g_decalGeometryDefaultDepth = 20.0f;
+extern const LegoFloat g_decalGeometryDefaultDepth = 20.0f;
 
+// GLOBAL: GOLDP 0x10057658
 // GLOBAL: LEGORACERS 0x004af914
-const LegoFloat g_decalGeometryDefaultLift = 0.4f;
+extern const LegoFloat g_decalGeometryDefaultLift = 0.4f;
 
+// GLOBAL: GOLDP 0x1005765c
+// GLOBAL: LEGORACERS 0x004af918
+extern const LegoFloat g_unk0x004af918 = 0.001f;
+
+// GLOBAL: GOLDP 0x10057660
+// GLOBAL: LEGORACERS 0x004af91c
+extern const LegoFloat g_unk0x004af91c = 0.001f;
+
+// GLOBAL: GOLDP 0x10057664
 // GLOBAL: LEGORACERS 0x004af920
-const LegoFloat g_decalMaxTextureCoordinate = 0.99000001f;
+extern const LegoFloat g_decalMaxTextureCoordinate = 0.99000001f;
 
 extern LegoFloat g_decalWAxisX;
 extern LegoFloat g_decalWAxisY;
 extern LegoFloat g_decalWAxisZ;
 extern LegoFloat g_decalWOffset;
-
-// FUNCTION: LEGORACERS 0x00403cc0
-void GolBoundingShape::CollectLeavesAtPoints(GolVec3* p_points, LegoU32 p_pointCount)
-{
-	LegoFloat planeOffset;
-	m_visitStamp++;
-	TreeNode* node = m_root;
-
-	while (node->m_type == TreeNode::e_plane) {
-		LegoFloat dot = node->m_data.m_plane.m_normalZ;
-		dot *= p_points->m_z;
-		dot += node->m_data.m_plane.m_normalY * p_points->m_y;
-		LegoFloat dotX = p_points->m_x;
-		dotX *= node->m_data.m_plane.m_normalX;
-		dot += dotX;
-		dot += node->m_data.m_plane.m_distance;
-
-		if (dot < 0.0f && node->m_data.m_plane.m_backChild != TreeNode::c_invalidIndex) {
-			node->m_data.m_plane.m_backStamp = m_visitStamp;
-			node = &m_nodes[node->m_data.m_plane.m_backChild];
-		}
-		else if (node->m_data.m_plane.m_frontChild == TreeNode::c_invalidIndex) {
-			node->m_data.m_plane.m_backStamp = m_visitStamp;
-			node = &m_nodes[node->m_data.m_plane.m_backChild];
-		}
-		else {
-			node->m_data.m_plane.m_frontStamp = m_visitStamp;
-			node = &m_nodes[node->m_data.m_plane.m_frontChild];
-		}
-	}
-
-	node->m_data.m_node.m_previous = NULL;
-	node->m_data.m_node.m_next = NULL;
-	if (node->m_nextLeafIndex == TreeNode::c_invalidIndex) {
-
-		m_lastVisibleLeaf = (&node->m_data.m_node);
-		m_firstVisibleLeaf = (&node->m_data.m_node);
-		return;
-	}
-
-	LegoU32 count = p_pointCount;
-	TreeNode* firstNode = node;
-	TreeNode* previousNode = node;
-	node = &m_nodes[node->m_nextLeafIndex];
-	LegoU32 stamp;
-
-	for (;;) {
-		stamp = m_visitStamp;
-
-		if (node->m_data.m_plane.m_frontStamp != stamp) {
-			if (node->m_data.m_plane.m_backStamp != stamp) {
-				LegoFloat dot = node->m_data.m_plane.m_normalZ;
-				dot *= p_points->m_z;
-				dot += node->m_data.m_plane.m_normalY * p_points->m_y;
-				dot += node->m_data.m_plane.m_normalX * p_points->m_x;
-
-				if (dot < -node->m_data.m_plane.m_distance) {
-					node->m_data.m_plane.m_backStamp = stamp;
-					if (node->m_data.m_plane.m_backChild == TreeNode::c_invalidIndex) {
-						continue;
-					}
-
-					node = &m_nodes[node->m_data.m_plane.m_backChild];
-				}
-				else {
-					node->m_data.m_plane.m_frontStamp = stamp;
-					if (node->m_data.m_plane.m_frontChild == TreeNode::c_invalidIndex) {
-						continue;
-					}
-
-					node = &m_nodes[node->m_data.m_plane.m_frontChild];
-				}
-			}
-			else {
-				node->m_data.m_plane.m_frontStamp = stamp;
-				if (node->m_data.m_plane.m_frontChild == TreeNode::c_invalidIndex) {
-					continue;
-				}
-				LegoU32 i = 1;
-				if (i >= count) {
-					continue;
-				}
-
-				planeOffset = -node->m_data.m_plane.m_distance;
-				LegoFloat* vertexY = &p_points[i].m_y;
-				while (i < count) {
-					LegoFloat dot = vertexY[1] * node->m_data.m_plane.m_normalZ;
-					dot += node->m_data.m_plane.m_normalY * vertexY[0];
-					dot += vertexY[-1] * node->m_data.m_plane.m_normalX;
-					if (dot > planeOffset) {
-						break;
-					}
-
-					i++;
-					vertexY += 3;
-				}
-
-				if (i >= count) {
-					continue;
-				}
-
-				node = &m_nodes[node->m_data.m_plane.m_frontChild];
-			}
-		}
-		else {
-			if (node->m_data.m_plane.m_backStamp != stamp) {
-				node->m_data.m_plane.m_backStamp = stamp;
-				if (node->m_data.m_plane.m_backChild == TreeNode::c_invalidIndex) {
-					continue;
-				}
-				LegoU32 i = 1;
-				if (count <= i) {
-					continue;
-				}
-
-				planeOffset = -node->m_data.m_plane.m_distance;
-				LegoFloat* vertexY = &p_points[i].m_y;
-				while (i < count) {
-					LegoFloat dot = vertexY[1] * node->m_data.m_plane.m_normalZ;
-					dot += node->m_data.m_plane.m_normalY * vertexY[0];
-					dot += vertexY[-1] * node->m_data.m_plane.m_normalX;
-					if (dot < planeOffset) {
-						break;
-					}
-
-					i++;
-					vertexY += 3;
-				}
-
-				if (i >= count) {
-					continue;
-				}
-
-				node = &m_nodes[node->m_data.m_plane.m_backChild];
-			}
-			else {
-				if (node->m_nextLeafIndex == TreeNode::c_invalidIndex) {
-					break;
-				}
-
-				node = &m_nodes[node->m_nextLeafIndex];
-				continue;
-			}
-		}
-
-		if (node->m_type != TreeNode::e_plane) {
-			previousNode->m_data.m_node.m_next = &node->m_data.m_node;
-			node->m_data.m_node.m_previous = &previousNode->m_data.m_node;
-			node->m_data.m_node.m_next = NULL;
-			previousNode = node;
-			node = &m_nodes[node->m_nextLeafIndex];
-		}
-	}
-
-	m_firstVisibleLeaf = &firstNode->m_data.m_node;
-	m_lastVisibleLeaf = &previousNode->m_data.m_node;
-}
 
 // FUNCTION: LEGORACERS 0x00414850
 DecalGeometry::DecalGeometry()
@@ -545,7 +434,7 @@ void DecalGeometry::TransformVertices(LegoU32 p_destIndex, LegoU32 p_firstVertex
 	LegoU32 vertexIndex = p_firstVertex;
 	ProjectedVertex* projected = &g_decalProjectedVertices[p_destIndex];
 	LegoU32 end = p_firstVertex + p_vertexCount;
-	for (; vertexIndex < end; vertexIndex++, projected++) {
+	while (vertexIndex < end) {
 		m_sourceVertices->GetPosition(vertexIndex, &projected->m_position);
 
 		projected->m_projected.m_x.m_float = g_decalUAxisX * projected->m_position.m_x;
@@ -573,6 +462,9 @@ void DecalGeometry::TransformVertices(LegoU32 p_destIndex, LegoU32 p_firstVertex
 							 (((c_floatOneBits - projectedXBits) >> 2) & c_clipXMaxMask)) >>
 							28;
 		projected->m_clipFlags = result | (~(2 * result) & highFlags);
+
+		vertexIndex++;
+		projected++;
 	}
 }
 

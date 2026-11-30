@@ -12,10 +12,10 @@ DECOMP_SIZE_ASSERT(DirectMusicStream, 0x44)
 static GolList<DirectMusicStream, DirectMusicStreamListTraits> g_directMusicStreams;
 
 // GLOBAL: LEGORACERS 0x004c47fc
-static UINT g_directMusicTimerId;
+static UINT g_directMusicTimerId = 0;
 
 // GLOBAL: LEGORACERS 0x004c4800
-static HANDLE g_directMusicMutex;
+static HANDLE g_directMusicMutex = NULL;
 
 // Modern Windows SDKs use DWORD_PTR for multimedia timer callback payloads.
 #ifdef COMPAT_MODE
@@ -25,7 +25,7 @@ typedef DWORD DirectMusicTimerCallbackData;
 #endif
 
 // FUNCTION: LEGORACERS 0x0041a110
-static void CALLBACK DirectMusicTimerCallback(
+void CALLBACK DirectMusicTimerCallback(
 	UINT,
 	UINT,
 	DirectMusicTimerCallbackData,

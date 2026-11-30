@@ -12,7 +12,7 @@ const char* g_ioErrorOccurredFormatStr = "I/O error occurred\nfile %s\n";
 
 // GLOBAL: GOLDP 0x1005f260
 // GLOBAL: LEGORACERS 0x004c1a64
-const LegoChar* const g_parserErrorStrings[] = {
+const LegoChar* g_parserErrorStrings[] = {
 	"Syntax error",
 	"Numeric too long",
 	"Expected string",

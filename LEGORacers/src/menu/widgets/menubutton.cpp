@@ -93,3 +93,16 @@ MenuWidget* MenuButton::DrawSelf(Rect*, Rect*)
 
 	return NULL;
 }
+
+// FUNCTION: LEGORACERS 0x004664f0
+LegoBool32 MenuIcon::IsEnabled()
+{
+	if (m_flags & 2) {
+		LegoBool32 result = TRUE;
+		if (result & m_stateFlags) {
+			return result;
+		}
+	}
+
+	return FALSE;
+}

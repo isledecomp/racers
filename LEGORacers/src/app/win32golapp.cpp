@@ -13,10 +13,16 @@
 #include <stdio.h>
 #include <string.h>
 
-extern HINSTANCE g_hInstance;
-extern HINSTANCE g_hPrevInstance;
+// GLOBAL: LEGORACERS 0x004c47e4
+HINSTANCE g_hInstance;
+
+// GLOBAL: LEGORACERS 0x004c47e8
+HINSTANCE g_hPrevInstance;
 
 DECOMP_SIZE_ASSERT(Win32GolApp, 0x944)
+
+// GLOBAL: LEGORACERS 0x004af9e4
+const LegoChar g_aolAppWinClassName[] = "AolAppWinClass";
 
 // FUNCTION: LEGORACERS 0x004164d0
 Win32GolApp::Win32GolApp()
@@ -65,7 +71,7 @@ void Win32GolApp::Initialize(const LegoChar* p_windowName, const LegoChar* p_fil
 		wndClass.hCursor = LoadCursor(NULL, IDC_ARROW);
 		wndClass.hbrBackground = (HBRUSH) GetStockObject(BLACK_BRUSH);
 		wndClass.lpszMenuName = NULL;
-		wndClass.lpszClassName = "AolAppWinClass";
+		wndClass.lpszClassName = g_aolAppWinClassName;
 
 		if (!RegisterClass(&wndClass)) {
 			::sprintf(buffer, "Unable to register app window class\nError = 0x%x", GetLastError());
@@ -85,7 +91,7 @@ void Win32GolApp::Initialize(const LegoChar* p_windowName, const LegoChar* p_fil
 	m_windowedStyle = WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN;
 	m_hWnd = CreateWindowEx(
 		0,
-		"AolAppWinClass",
+		g_aolAppWinClassName,
 		p_windowName,
 		WS_POPUP | WS_CLIPCHILDREN,
 		0,

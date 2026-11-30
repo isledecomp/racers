@@ -48,7 +48,7 @@ void CmbModelPartData::Parse(GolFileParser& p_parser)
 			m_loopFrameCount = p_parser.GetLastInt();
 			break;
 		case CmbModelPartData::e_frameDuration:
-			m_msPerFrame = static_cast<LegoFloat>(p_parser.ReadInteger()) / 1000.0f;
+			m_msPerFrame = static_cast<LegoFloat>(p_parser.ReadInteger()) * 0.001f;
 			break;
 		case CmbModelPartData::e_velocity:
 			m_velocity.m_x = p_parser.ReadFloat();

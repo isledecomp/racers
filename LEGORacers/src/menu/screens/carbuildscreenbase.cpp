@@ -3,8 +3,16 @@
 #include "decomp.h"
 #include "font/golfont.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 
 #include <math.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c1d44
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c1d48
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(CarBuildScreenBase, 0x3b4)
 DECOMP_SIZE_ASSERT(CarBuildScreenBase::EventItem, 0x40)

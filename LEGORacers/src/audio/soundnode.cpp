@@ -4,7 +4,7 @@ DECOMP_SIZE_ASSERT(SoundVector, 0x0c)
 DECOMP_SIZE_ASSERT(SoundNode, 0x50)
 
 // GLOBAL: LEGORACERS 0x004afa38
-LegoFloat g_speedOfSound = 343.0f;
+extern const LegoFloat g_speedOfSound = 343.0f;
 
 // FUNCTION: LEGORACERS 0x004179a0
 SoundNode::SoundNode()

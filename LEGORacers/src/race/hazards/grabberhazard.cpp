@@ -8,6 +8,7 @@
 #include "goltransformbase.h"
 #include "race/hazardmanager.h"
 #include "race/hazards/hazardcontext.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 #include "types.h"
 #include "world/golworlddatabase.h"

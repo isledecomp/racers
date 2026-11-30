@@ -65,16 +65,12 @@ public:
 	void OnIconDeselected(MenuIcon*) override;                                                       // vtable+0x40
 	void Reset() override;                                                                           // vtable+0x54
 
-	// FUNCTION: LEGORACERS 0x00474bf0 FOLDED
-	MenuStyleTable* GetMenuStyles() override { return &m_sharedStyles; } // vtable+0x5c
-
-	// FUNCTION: LEGORACERS 0x00474c00
-	MenuInputBindingTable* GetMenuInputBindings() override { return &m_buttonBindings; } // vtable+0x64
+	MenuStyleTable* GetMenuStyles() override;               // vtable+0x5c
+	MenuInputBindingTable* GetMenuInputBindings() override; // vtable+0x64
 
 	~MenuGameScreen() override; // vtable+0x68
 
-	// FUNCTION: LEGORACERS 0x004803c0
-	LegoFloat GetAspectScale() override { return 1.0f; } // vtable+0x6c
+	LegoFloat GetAspectScale() override; // vtable+0x6c
 
 	LegoBool32 Destroy() override;          // vtable+0x74
 	LegoBool32 Update(undefined4) override; // vtable+0x78

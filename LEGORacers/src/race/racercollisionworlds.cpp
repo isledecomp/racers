@@ -2,6 +2,7 @@
 
 #include "golboundedentity.h"
 #include "golerror.h"
+#include "race/raceconstants.h"
 #include "race/racestate.h"
 #include "world/golworlddatabase.h"
 

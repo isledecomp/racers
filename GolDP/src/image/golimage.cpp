@@ -17,18 +17,15 @@ DECOMP_SIZE_ASSERT(ColorBGR, 0x3)
 DECOMP_SIZE_ASSERT(FColorRGB, 0xc)
 
 extern const ColorRGBA g_transparentBlack;
+extern GolTgaFile g_tgaFile;
+extern GolBmpFile g_bmpFile;
 
 // GLOBAL: GOLDP 0x10062b18
 static GolImgFile g_tileImgFile;
 
+// The explicit initializer places the quad after g_tileImgFile in .bss, as in the original.
 // GLOBAL: GOLDP 0x100630c8
-static D3DTLVERTEX g_imageQuad[4];
-
-// GLOBAL: GOLDP 0x10063ca0
-GolTgaFile g_textureTgaFile;
-
-// GLOBAL: GOLDP 0x10064280
-GolBmpFile g_textureBmpFile;
+static D3DTLVERTEX g_imageQuad[4] = {0};
 
 // FUNCTION: GOLDP 0x10004fd0
 GolImage::GolImage()
@@ -55,9 +52,9 @@ void GolImage::Load()
 	imageName.m_name[1] = m_name[1];
 	imageName.m_chars[8] = 0;
 
-	GolImgFile* imageFile = &g_textureTgaFile;
+	GolImgFile* imageFile = &g_tgaFile;
 	if (!(m_flags & GolTexture::c_textureFlagTgaSource)) {
-		imageFile = &g_textureBmpFile;
+		imageFile = &g_bmpFile;
 	}
 
 	m_stateFlags = (m_stateFlags & ~(c_stateFlatShaded | c_stateFlagBit2)) | c_stateHasContent;

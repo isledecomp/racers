@@ -22,9 +22,9 @@ static GolImgFile g_fontImgFile;
 
 extern GolTexture* g_fontSourceImage;
 
-extern GolTgaFile g_textureTgaFile;
+extern GolTgaFile g_tgaFile;
 
-extern GolBmpFile g_textureBmpFile;
+extern GolBmpFile g_bmpFile;
 
 extern const ColorRGBA g_transparentBlack;
 
@@ -55,9 +55,9 @@ void GolFont::Load(const LegoChar* p_name, GolD3DRenderDevice* p_renderer)
 {
 	GolSurfaceFormat sourceFormat;
 
-	GolImgFile* imageFile = &g_textureTgaFile;
+	GolImgFile* imageFile = &g_tgaFile;
 	if (!(m_flags & c_flagTgaSource)) {
-		imageFile = &g_textureBmpFile;
+		imageFile = &g_bmpFile;
 	}
 
 	imageFile->Open(p_name);

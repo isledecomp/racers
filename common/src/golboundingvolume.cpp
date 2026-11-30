@@ -13,26 +13,57 @@ DECOMP_SIZE_ASSERT(GolBoundingVolume::TraversalEntry, 0x0c)
 DECOMP_SIZE_ASSERT(GolBoundingVolume, 0x64)
 DECOMP_SIZE_ASSERT(GolBoundingVolume::BvbTxtParser, 0x1fc)
 
+// The BSP plane normals are stored as 2.30 fixed point. Both originals keep this scale first in the
+// object's .rdata, before the vtables, so it is named (a literal would come after them).
+// GLOBAL: GOLDP 0x10056c38
+const LegoFloat g_planeNormalScale = 1.0f / 1073741824.0f;
+
+// The explicit zero initializers keep these in declaration order in .bss, as in both originals
+// (the compiler orders uninitialized globals by name). The first four are unreferenced.
+
+// GLOBAL: GOLDP 0x10063b70
+// GLOBAL: LEGORACERS 0x004c26d8
+GolVec3 g_unk0x004c26d8 = {0.0f, 0.0f, 0.0f};
+
+// GLOBAL: GOLDP 0x10063b7c
+// GLOBAL: LEGORACERS 0x004c26e4
+undefined4 g_unk0x004c26e4 = 0;
+
+// GLOBAL: GOLDP 0x10063b80
+// GLOBAL: LEGORACERS 0x004c26e8
+GolVec3 g_unk0x004c26e8 = {0.0f, 0.0f, 0.0f};
+
+// GLOBAL: GOLDP 0x10063b8c
+// GLOBAL: LEGORACERS 0x004c26f4
+undefined4 g_unk0x004c26f4 = 0;
+
+// GLOBAL: GOLDP 0x10063b90
 // GLOBAL: LEGORACERS 0x004c26f8
-GolVec3 g_edge0;
+GolVec3 g_edge0 = {0.0f, 0.0f, 0.0f};
 
+// GLOBAL: GOLDP 0x10063b9c
 // GLOBAL: LEGORACERS 0x004c2704
-undefined4 g_unk0x004c2704;
+undefined4 g_unk0x004c2704 = 0;
 
+// GLOBAL: GOLDP 0x10063ba0
 // GLOBAL: LEGORACERS 0x004c2708
-GolVec3 g_edge1;
+GolVec3 g_edge1 = {0.0f, 0.0f, 0.0f};
 
+// GLOBAL: GOLDP 0x10063bac
 // GLOBAL: LEGORACERS 0x004c2714
-undefined4 g_unk0x004c2714;
+undefined4 g_unk0x004c2714 = 0;
 
+// GLOBAL: GOLDP 0x10063bb0
 // GLOBAL: LEGORACERS 0x004c2718
-GolVec3 g_hitNormal;
+GolVec3 g_hitNormal = {0.0f, 0.0f, 0.0f};
 
+// GLOBAL: GOLDP 0x10063bbc
 // GLOBAL: LEGORACERS 0x004c2724
-undefined4 g_unk0x004c2724;
+undefined4 g_unk0x004c2724 = 0;
 
+// GLOBAL: GOLDP 0x10063bc0
 // GLOBAL: LEGORACERS 0x004c2728
-GolVec3 g_segmentDelta;
+GolVec3 g_segmentDelta = {0.0f, 0.0f, 0.0f};
 
 // FUNCTION: GOLDP 0x1001b770
 GolBoundingVolume::GolBoundingVolume() : m_activeMaterialTable(&m_materialTable)
@@ -253,9 +284,9 @@ void GolBoundingVolume::ParseNodesFixedPoint(GolFileParser& p_parser)
 		i3[1] = p_parser.ReadInteger();
 		i3[2] = p_parser.ReadInteger();
 		GolVec3* ptrVec = &m_nodes[i].m_planeNormal;
-		ptrVec->m_x = static_cast<float>(i3[0]) / static_cast<float>(0x40000000);
-		ptrVec->m_y = static_cast<float>(i3[1]) / static_cast<float>(0x40000000);
-		ptrVec->m_z = static_cast<float>(i3[2]) / static_cast<float>(0x40000000);
+		ptrVec->m_x = static_cast<float>(i3[0]) * g_planeNormalScale;
+		ptrVec->m_y = static_cast<float>(i3[1]) * g_planeNormalScale;
+		ptrVec->m_z = static_cast<float>(i3[2]) * g_planeNormalScale;
 		m_nodes[i].m_firstTriangle = p_parser.ReadInteger();
 		m_nodes[i].m_triangleCount = p_parser.ReadInteger();
 	}

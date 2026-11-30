@@ -7,7 +7,7 @@
 DECOMP_SIZE_ASSERT(SoundManager, 0x18)
 
 // GLOBAL: LEGORACERS 0x004afa3c
-LegoFloat g_defaultSoundManagerVolumeScale = 1.0f;
+extern const LegoFloat g_defaultSoundManagerVolumeScale = 1.0f;
 
 // FUNCTION: LEGORACERS 0x00417a30
 SoundManager::SoundManager()

@@ -10,19 +10,24 @@
 #include "menu/widgets/menutextbutton.h"
 #include "racer/carpartcarousel.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c2108
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c210c
+// g_silhouetteFlattenMask
+
+// GLOBAL: LEGORACERS 0x004b3514
+static const LegoFloat g_menuGameAspectScale = 1.0f;
 
 DECOMP_SIZE_ASSERT(MenuGameScreen, 0x368)
 DECOMP_SIZE_ASSERT(MenuGameScreen::ButtonBindingTable::ButtonBinding, 0xe0)
 DECOMP_SIZE_ASSERT(CarPartCarousel, 0x154)
 DECOMP_SIZE_ASSERT(CarPartCarousel::CreateParams, 0x84)
-
-// GLOBAL: LEGORACERS 0x004b2a34
-static const LegoFloat g_twoPiGame = 6.2831855f;
-
-// GLOBAL: LEGORACERS 0x004c7660
-LegoFloat g_viewStepAngle = g_twoPiGame * 0.125f;
 
 // FUNCTION: LEGORACERS 0x004164c0 FOLDED
 void MenuGameScreen::SetupLighting()
@@ -336,6 +341,12 @@ void MenuGameScreen::ClearCosmeticTable()
 	cosmeticTable->Clear();
 }
 
+// FUNCTION: LEGORACERS 0x004803c0
+inline LegoFloat MenuGameScreen::GetAspectScale()
+{
+	return g_menuGameAspectScale;
+}
+
 // FUNCTION: LEGORACERS 0x004803d0
 void MenuGameScreen::ReinitializeInputBindings()
 {
@@ -353,18 +364,6 @@ LegoBool32 MenuGameScreen::CanNavigate()
 	}
 
 	return TRUE;
-}
-
-// FUNCTION: LEGORACERS 0x004804f0 FOLDED
-LegoBool32 MenuGameScreen::HandleKeyDown(MenuWidget*, InputEventQueue::Event*, undefined4, undefined4)
-{
-	return m_navPending;
-}
-
-// FUNCTION: LEGORACERS 0x004804f0 FOLDED
-LegoBool32 MenuGameScreen::HandleKeyUp(MenuWidget*, InputEventQueue::Event*, undefined4, undefined4)
-{
-	return m_navPending;
 }
 
 // FUNCTION: LEGORACERS 0x00480440
@@ -396,6 +395,18 @@ void MenuGameScreen::StopMenuMusic(MenuGameContext* p_context)
 		p_context->m_modelBuilder.GetMusicGroup()->DestroyMusicInstance(p_context->m_modelBuilder.GetMusicInstance());
 		p_context->m_modelBuilder.SetMusicInstance(NULL);
 	}
+}
+
+// FUNCTION: LEGORACERS 0x004804f0 FOLDED
+LegoBool32 MenuGameScreen::HandleKeyDown(MenuWidget*, InputEventQueue::Event*, undefined4, undefined4)
+{
+	return m_navPending;
+}
+
+// FUNCTION: LEGORACERS 0x004804f0 FOLDED
+LegoBool32 MenuGameScreen::HandleKeyUp(MenuWidget*, InputEventQueue::Event*, undefined4, undefined4)
+{
+	return m_navPending;
 }
 
 // FUNCTION: LEGORACERS 0x00480500 FOLDED

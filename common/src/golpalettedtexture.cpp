@@ -4,17 +4,6 @@
 
 DECOMP_SIZE_ASSERT(GolPalettedTexture, 0x4c)
 
-// GLOBAL: GOLDP 0x10063c50
-// GLOBAL: LEGORACERS 0x004c28e0
-GolPalettedTexture g_palettedTexture;
-
-// FUNCTION: GOLDP 0x10004f80
-// FUNCTION: LEGORACERS 0x00408b90
-void GolPalettedTexture::LoadFromImgFile(GolRenderDevice& p_renderer, GolImgFile* p_source)
-{
-	GolTexture::LoadFromImgFile(p_renderer, p_source);
-}
-
 // FUNCTION: GOLDP 0x1002a360
 // FUNCTION: LEGORACERS 0x00413660
 GolPalettedTexture::~GolPalettedTexture()

@@ -16,6 +16,15 @@ DECOMP_SIZE_ASSERT(CodePuzzleHazard, 0x3c)
 extern LegoU16 g_randomTable[1024];
 extern LegoU32 g_randomTableIndex;
 
+// GLOBAL: LEGORACERS 0x004b4464
+const LegoChar g_mmcode1Name[] = "mmcode1";
+
+// GLOBAL: LEGORACERS 0x004b446c
+const LegoChar g_mmcode2Name[] = "mmcode2";
+
+// GLOBAL: LEGORACERS 0x004b4474
+const LegoChar g_mmcode3Name[] = "mmcode3";
+
 // FUNCTION: LEGORACERS 0x0048d240
 CodePuzzleHazard::CodePuzzleHazard()
 {
@@ -44,7 +53,7 @@ void CodePuzzleHazard::Load(HazardContext* p_context, GolFileParser*)
 		modelEntity = NULL;
 	}
 	else {
-		modelEntity = worldDatabase->GetModelEntityByName("mmcode1");
+		modelEntity = worldDatabase->GetModelEntityByName(g_mmcode1Name);
 	}
 	m_codeModel1 = modelEntity;
 
@@ -53,7 +62,7 @@ void CodePuzzleHazard::Load(HazardContext* p_context, GolFileParser*)
 		modelEntity = NULL;
 	}
 	else {
-		modelEntity = worldDatabase->GetModelEntityByName("mmcode2");
+		modelEntity = worldDatabase->GetModelEntityByName(g_mmcode2Name);
 	}
 	m_codeModel2 = modelEntity;
 
@@ -62,7 +71,7 @@ void CodePuzzleHazard::Load(HazardContext* p_context, GolFileParser*)
 		modelEntity = NULL;
 	}
 	else {
-		modelEntity = worldDatabase->GetModelEntityByName("mmcode3");
+		modelEntity = worldDatabase->GetModelEntityByName(g_mmcode3Name);
 	}
 	m_codeModel3 = modelEntity;
 

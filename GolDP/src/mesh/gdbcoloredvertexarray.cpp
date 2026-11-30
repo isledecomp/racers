@@ -97,6 +97,14 @@ void GdbColoredVertexArray::GetTextureCoordinate(LegoU32 p_index, GolVec2* p_des
 	p_dest->m_y = m_textureCoordinates[p_index].m_y;
 }
 
+// FUNCTION: GOLDP 0x10006230 FOLDED
+void GdbColoredVertexArray::GetNormal(LegoU32 p_index, GolVec3* p_dest) const
+{
+	p_dest->m_x = 0.0f;
+	p_dest->m_y = 0.0f;
+	p_dest->m_z = 0.0f;
+}
+
 // FUNCTION: GOLDP 0x10016ea0 FOLDED
 void GdbColoredVertexArray::GetColor(LegoU32 p_index, ColorRGBA* p_dest) const
 {

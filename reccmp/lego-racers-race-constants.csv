@@ -1,0 +1,8 @@
+address,type,size,name
+0x4b0224,global,4,g_targetHeightOffset
+0x4b076c,global,4,g_targetHeightOffset
+0x4b1370,global,4,g_targetHeightOffset
+0x4b1424,global,4,g_targetHeightOffset
+0x4b1480,global,4,g_targetHeightOffset
+0x4b14cc,global,4,g_targetHeightOffset
+0x4b1654,global,4,g_targetHeightOffset

@@ -6,15 +6,23 @@
 #include "golscenenode.h"
 #include "racer/drivermodelbuilder.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 
 #include <float.h>
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c20e8
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c20ec
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(MainMenuModelSlot, 0x15c)
 DECOMP_SIZE_ASSERT(MainMenuModelSlot::CreateParams, 0x1c)
 
 // GLOBAL: LEGORACERS 0x004b33c4
-LegoFloat g_unlimitedModelDistance = FLT_MAX;
+extern const LegoFloat g_unlimitedModelDistance = FLT_MAX;
 
 // FUNCTION: LEGORACERS 0x0047de70
 MainMenuModelSlot::MainMenuModelSlot()

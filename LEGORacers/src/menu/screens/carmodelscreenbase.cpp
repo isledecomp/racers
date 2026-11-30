@@ -5,16 +5,33 @@
 #include "golstream.h"
 #include "menu/menudialog.h"
 #include "menu/menugamecontext.h"
+#include "silhouettemasks.h"
 
 #include <string.h>
 
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c1d70
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c1d74
+// g_silhouetteFlattenMask
+
 DECOMP_SIZE_ASSERT(CarModelScreenBase, 0x2b20)
+
+// GLOBAL: LEGORACERS 0x004c1d78
+LegoS32 g_carBuildDragHorizontalOffsets[] = {-1, -1, 0,  1,  1,  1,  0,  -1, -1, -1, -1, 0,  1,  1,  1,  0,
+											 0,  -1, -1, -1, 0,  1,  1,  1,  1,  0,  -1, -1, -1, 0,  1,  1,
+											 1,  1,  0,  -1, -1, -1, 0,  1,  1,  1,  1,  0,  -1, -1, -1, 0,
+											 0,  1,  1,  1,  0,  -1, -1, -1, -1, 0,  1,  1,  1,  0,  -1, -1};
+
+// GLOBAL: LEGORACERS 0x004c1e78
+LegoS32 g_carBuildDragVerticalOffsets[] = {0,  1,  1,  1,  0,  -1, -1, -1, -1, 0,  1,  1,  1,  0,  -1, -1,
+										   -1, -1, 0,  1,  1,  1,  0,  -1, -1, -1, -1, 0,  1,  1,  1,  0,
+										   0,  -1, -1, -1, 0,  1,  1,  1,  1,  0,  -1, -1, -1, 0,  1,  1,
+										   1,  1,  0,  -1, -1, -1, 0,  1,  1,  1,  1,  0,  -1, -1, -1, 0};
 
 // GLOBAL: LEGORACERS 0x004b2cf4
 static const LegoFloat g_twoPiCar = 6.2831855f;
-
-// GLOBAL: LEGORACERS 0x004c7664
-LegoFloat g_carViewStepAngle = g_twoPiCar * 0.125f;
 
 // FUNCTION: LEGORACERS 0x00476d50
 CarModelScreenBase::CarModelScreenBase()
@@ -223,6 +240,46 @@ LegoBool32 CarModelScreenBase::MovePieceByDrag(
 	return result;
 }
 
+// FUNCTION: LEGORACERS 0x004774e0
+void CarModelScreenBase::HandleViewDrag(LegoS32 p_deltaX, LegoS32 p_deltaY)
+{
+	if (m_mode == c_modeBusy) {
+		return;
+	}
+
+	if (p_deltaX) {
+		m_partPlacement.RotateViewAnalog(-(static_cast<LegoFloat>(p_deltaX) * 0.01f));
+	}
+
+	if (p_deltaY) {
+		m_partPlacement.PitchViewAnalog(static_cast<LegoFloat>(p_deltaY) * 0.01f);
+	}
+}
+
+// FUNCTION: LEGORACERS 0x00477540
+LegoBool32 CarModelScreenBase::UndoPiece()
+{
+	if (m_mode != c_modeBusy) {
+		LegoS32 carSetPartId;
+		LegoS32 pieceType;
+		LegoS32 colorRecordIndex;
+		m_partPlacement.UndoLastPiece(&carSetPartId, &pieceType, &colorRecordIndex);
+
+		if (carSetPartId) {
+			CarPartCarousel* partCarousel = &m_partCarousel;
+			partCarousel->SelectPartByType(carSetPartId);
+			partCarousel->SelectChoice(pieceType, colorRecordIndex);
+
+			m_categoryCarousel.SelectChild(&m_categoryIcons[m_context->m_partSet.GetSelectedEntry()->GetIndex()]);
+			m_partPlacement.SelectPieceChoice(partCarousel->GetChoiceIndex(partCarousel->GetSelectedIndex()));
+			m_nextMode = c_modeResetView;
+			return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+
 // FUNCTION: LEGORACERS 0x00477600
 void CarModelScreenBase::ShowPlacementError()
 {
@@ -338,3 +395,6 @@ LegoBool32 CarModelScreenBase::Update(undefined4 p_source)
 
 	return CarBuildScreenBase::Update(p_source);
 }
+
+// GLOBAL: LEGORACERS 0x004c7664
+LegoFloat g_carViewStepAngle = g_twoPiCar * 0.125f;

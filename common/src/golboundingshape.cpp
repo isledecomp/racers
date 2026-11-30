@@ -287,6 +287,163 @@ void GolBoundingShape::Destroy()
 	m_lastVisibleLeaf = 0;
 }
 
+// FUNCTION: LEGORACERS 0x00403cc0
+void GolBoundingShape::CollectLeavesAtPoints(GolVec3* p_points, LegoU32 p_pointCount)
+{
+	LegoFloat planeOffset;
+	m_visitStamp++;
+	TreeNode* node = m_root;
+
+	while (node->m_type == TreeNode::e_plane) {
+		LegoFloat dot = node->m_data.m_plane.m_normalZ;
+		dot *= p_points->m_z;
+		dot += node->m_data.m_plane.m_normalY * p_points->m_y;
+		LegoFloat dotX = p_points->m_x;
+		dotX *= node->m_data.m_plane.m_normalX;
+		dot += dotX;
+		dot += node->m_data.m_plane.m_distance;
+
+		if (dot < 0.0f && node->m_data.m_plane.m_backChild != TreeNode::c_invalidIndex) {
+			node->m_data.m_plane.m_backStamp = m_visitStamp;
+			node = &m_nodes[node->m_data.m_plane.m_backChild];
+		}
+		else if (node->m_data.m_plane.m_frontChild == TreeNode::c_invalidIndex) {
+			node->m_data.m_plane.m_backStamp = m_visitStamp;
+			node = &m_nodes[node->m_data.m_plane.m_backChild];
+		}
+		else {
+			node->m_data.m_plane.m_frontStamp = m_visitStamp;
+			node = &m_nodes[node->m_data.m_plane.m_frontChild];
+		}
+	}
+
+	node->m_data.m_node.m_previous = NULL;
+	node->m_data.m_node.m_next = NULL;
+	if (node->m_nextLeafIndex == TreeNode::c_invalidIndex) {
+
+		m_lastVisibleLeaf = (&node->m_data.m_node);
+		m_firstVisibleLeaf = (&node->m_data.m_node);
+		return;
+	}
+
+	LegoU32 count = p_pointCount;
+	TreeNode* firstNode = node;
+	TreeNode* previousNode = node;
+	node = &m_nodes[node->m_nextLeafIndex];
+	LegoU32 stamp;
+
+	for (;;) {
+		stamp = m_visitStamp;
+
+		if (node->m_data.m_plane.m_frontStamp != stamp) {
+			if (node->m_data.m_plane.m_backStamp != stamp) {
+				LegoFloat dot = node->m_data.m_plane.m_normalZ;
+				dot *= p_points->m_z;
+				dot += node->m_data.m_plane.m_normalY * p_points->m_y;
+				dot += node->m_data.m_plane.m_normalX * p_points->m_x;
+
+				if (dot < -node->m_data.m_plane.m_distance) {
+					node->m_data.m_plane.m_backStamp = stamp;
+					if (node->m_data.m_plane.m_backChild == TreeNode::c_invalidIndex) {
+						continue;
+					}
+
+					node = &m_nodes[node->m_data.m_plane.m_backChild];
+				}
+				else {
+					node->m_data.m_plane.m_frontStamp = stamp;
+					if (node->m_data.m_plane.m_frontChild == TreeNode::c_invalidIndex) {
+						continue;
+					}
+
+					node = &m_nodes[node->m_data.m_plane.m_frontChild];
+				}
+			}
+			else {
+				node->m_data.m_plane.m_frontStamp = stamp;
+				if (node->m_data.m_plane.m_frontChild == TreeNode::c_invalidIndex) {
+					continue;
+				}
+				LegoU32 i = 1;
+				if (i >= count) {
+					continue;
+				}
+
+				planeOffset = -node->m_data.m_plane.m_distance;
+				LegoFloat* vertexY = &p_points[i].m_y;
+				while (i < count) {
+					LegoFloat dot = vertexY[1] * node->m_data.m_plane.m_normalZ;
+					dot += node->m_data.m_plane.m_normalY * vertexY[0];
+					dot += vertexY[-1] * node->m_data.m_plane.m_normalX;
+					if (dot > planeOffset) {
+						break;
+					}
+
+					i++;
+					vertexY += 3;
+				}
+
+				if (i >= count) {
+					continue;
+				}
+
+				node = &m_nodes[node->m_data.m_plane.m_frontChild];
+			}
+		}
+		else {
+			if (node->m_data.m_plane.m_backStamp != stamp) {
+				node->m_data.m_plane.m_backStamp = stamp;
+				if (node->m_data.m_plane.m_backChild == TreeNode::c_invalidIndex) {
+					continue;
+				}
+				LegoU32 i = 1;
+				if (count <= i) {
+					continue;
+				}
+
+				planeOffset = -node->m_data.m_plane.m_distance;
+				LegoFloat* vertexY = &p_points[i].m_y;
+				while (i < count) {
+					LegoFloat dot = vertexY[1] * node->m_data.m_plane.m_normalZ;
+					dot += node->m_data.m_plane.m_normalY * vertexY[0];
+					dot += vertexY[-1] * node->m_data.m_plane.m_normalX;
+					if (dot < planeOffset) {
+						break;
+					}
+
+					i++;
+					vertexY += 3;
+				}
+
+				if (i >= count) {
+					continue;
+				}
+
+				node = &m_nodes[node->m_data.m_plane.m_backChild];
+			}
+			else {
+				if (node->m_nextLeafIndex == TreeNode::c_invalidIndex) {
+					break;
+				}
+
+				node = &m_nodes[node->m_nextLeafIndex];
+				continue;
+			}
+		}
+
+		if (node->m_type != TreeNode::e_plane) {
+			previousNode->m_data.m_node.m_next = &node->m_data.m_node;
+			node->m_data.m_node.m_previous = &previousNode->m_data.m_node;
+			node->m_data.m_node.m_next = NULL;
+			previousNode = node;
+			node = &m_nodes[node->m_nextLeafIndex];
+		}
+	}
+
+	m_firstVisibleLeaf = &firstNode->m_data.m_node;
+	m_lastVisibleLeaf = &previousNode->m_data.m_node;
+}
+
 // FUNCTION: LEGORACERS 0x00403f20
 void GolBoundingShape::MirrorY()
 {

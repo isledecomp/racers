@@ -22,14 +22,19 @@
 #include "menu/screens/racemodesetupscreen.h"
 #include "menu/screens/saveloadscreen.h"
 #include "menu/screens/splashcinematicscreen.h"
+#include "silhouettemasks.h"
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c2100
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c2104
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(MenuScreenFactory, 0x4)
 
 // GLOBAL: LEGORACERS 0x004b3510
 static const LegoFloat g_twoPiFactory = 6.2831855f;
-
-// GLOBAL: LEGORACERS 0x004c7670
-LegoFloat g_menuViewAngleStep = g_twoPiFactory * 0.125f;
 
 // FUNCTION: LEGORACERS 0x0047f4c0
 MenuScreenFactory::~MenuScreenFactory()
@@ -169,6 +174,9 @@ MenuGameScreen* MenuScreenFactory::CreateScreen(LegoU16 p_menuId)
 
 	return screen;
 }
+
+// GLOBAL: LEGORACERS 0x004c7670
+LegoFloat g_menuViewAngleStep = g_twoPiFactory * 0.125f;
 
 // FUNCTION: LEGORACERS 0x0049eb10 FOLDED
 MenuScreenFactory::MenuScreenFactory()

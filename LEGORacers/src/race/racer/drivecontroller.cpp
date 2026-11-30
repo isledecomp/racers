@@ -70,6 +70,9 @@ extern const LegoFloat g_returnPathThrust = 18.0f;
 // GLOBAL: LEGORACERS 0x004c4810
 LegoFloat g_turboThrust = g_fullThrottleThrust * 8.0f;
 
+// GLOBAL: LEGORACERS 0x004be01c
+// $S12
+
 // FUNCTION: LEGORACERS 0x0041fb50
 DriveController::DriveController()
 {
@@ -417,7 +420,7 @@ void DriveController::StartReturnToPath(RaceRouteRecord* p_record)
 {
 	LegoU32 flags = m_flags;
 	m_returnPreviewMs = 1000;
-	flags |= c_flagReturnToPath;
+	flags |= 0x40;
 	m_returnRecord = p_record;
 	m_flags = flags;
 	ReleaseSlide();

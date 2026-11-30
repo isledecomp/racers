@@ -5,9 +5,17 @@
 #include "input/keyboarddevice.h"
 #include "input/mousedevice.h"
 #include "menu/menugamecontext.h"
+#include "silhouettemasks.h"
 #include "world/golworlddatabase.h"
 
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c215c
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c2160
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(MultiplayerPickScreen, 0x2cc4)
 

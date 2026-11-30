@@ -10,6 +10,7 @@
 #include "goltransformbase.h"
 #include "menu/runtime/cutsceneanimation.h"
 #include "race/hazards/hazardcontext.h"
+#include "race/raceconstants.h"
 #include "race/raceeventtable.h"
 #include "race/racer/racer.h"
 #include "race/racer/racersoundsource.h"
@@ -18,11 +19,17 @@
 
 DECOMP_SIZE_ASSERT(LavaGeyserHazard, 0x5c)
 
+// GLOBAL: LEGORACERS 0x004b44b0
+const LegoChar g_lavasmkName[] = "lavasmk";
+
 // GLOBAL: LEGORACERS 0x004b44b8
 extern const LegoFloat g_lavaGeyserSoundMaxDistance = 300.0f;
 
 // GLOBAL: LEGORACERS 0x004b44bc
 extern const LegoFloat g_lavaGeyserSoundMinDistance = 200.0f;
+
+// GLOBAL: LEGORACERS 0x004b44c0
+const LegoChar g_mmlavblName[] = "mmlavbl";
 
 // GLOBAL: LEGORACERS 0x004b44c8
 extern const LegoFloat g_lavaGeyserLavaStartFrames[3] = {0.0f, 61.0f, 119.0f};
@@ -81,7 +88,7 @@ void LavaGeyserHazard::Load(HazardContext* p_context, GolFileParser*)
 	m_particleAnimation = p_context->GetParticleAnimation();
 	m_soundSource = p_context->GetSoundSource();
 	m_unk0x58 = p_context->GetMirror();
-	m_entity = p_context->GetTrackDatabase()->FindAnimatedEntity("mmlavbl");
+	m_entity = p_context->GetTrackDatabase()->FindAnimatedEntity(g_mmlavblName);
 	m_trigger.SetBoundsRadius(m_entity->GetModel(0)->GetRadius());
 	m_state = c_stateLoaded;
 }
@@ -168,7 +175,7 @@ void LavaGeyserHazard::Update(undefined4 p_elapsedMs)
 					effectPosition.m_y = -effectPosition.m_y;
 				}
 
-				m_particleAnimation->SpawnParticle("lavasmk", &effectPosition, NULL, NULL);
+				m_particleAnimation->SpawnParticle(g_lavasmkName, &effectPosition, NULL, NULL);
 				m_smokeMs = c_smokeCooldownMs;
 			}
 		}

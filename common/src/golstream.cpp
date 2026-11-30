@@ -42,9 +42,10 @@ LegoU32 g_searchPathCount = 0;
 // GLOBAL: LEGORACERS 0x004c73a0
 GolHashTable* g_hashTable = NULL;
 
+// 26 slots in both originals (the last 8 are NULL).
 // GLOBAL: GOLDP 0x1005f04c
 // GLOBAL: LEGORACERS 0x004c1848
-static const LegoChar* const g_errorCodeStrings[] = {
+static const LegoChar* g_errorCodeStrings[26] = {
 	"Not a error",
 	"General I/O error",
 	"Invalid parameter",
@@ -613,7 +614,11 @@ void GolStream::BuildPathname(const LegoChar* p_prefix, const LegoChar* p_path)
 
 	if (slash) {
 		LegoU32 directoryEnd;
+#ifdef BUILDING_GOL
 		if (path[0] != '\\' && currentEntryPath) {
+#else
+		if (path[0] != '\\' && currentEntryPath) {
+#endif
 			LegoU32 currentEntryLength = strlen(currentEntryPath);
 			if (pathLength + currentEntryLength + prefixLength + 1 >= sizeOfArray(g_pathBuffer)) {
 				GOL_FATALERROR_MESSAGE("Unable to build pathname, too many chars");
@@ -631,12 +636,22 @@ void GolStream::BuildPathname(const LegoChar* p_prefix, const LegoChar* p_path)
 				directoryEnd++;
 			}
 		}
-		else {
+		else
+#ifdef BUILDING_GOL
+		{
 			directoryEnd = prefixLength;
 			if (path[0] == '\\') {
 				path++;
 			}
 		}
+#else
+		{
+			directoryEnd = prefixLength;
+			if (path[0] == '\\') {
+				path++;
+			}
+		}
+#endif
 
 		strcat(g_pathBuffer, path);
 		TransformToUpper(g_pathBuffer);

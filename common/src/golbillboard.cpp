@@ -9,7 +9,7 @@
 DECOMP_SIZE_ASSERT(GolBillboard, 0x4c)
 
 // GLOBAL: GOLDP 0x100574fc
-float g_pontoonMaxFloat = FLT_MAX;
+extern const float g_pontoonMaxFloat = FLT_MAX;
 
 // FUNCTION: GOLDP 0x10029df0
 GolBillboard::GolBillboard()

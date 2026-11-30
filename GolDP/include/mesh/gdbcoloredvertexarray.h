@@ -16,6 +16,7 @@ public:
 	void Allocate(LegoU16 p_count) override;                                    // vtable+0x04
 	void Parse(GolFileParser& p_parser) override;                               // vtable+0x08
 	void GetTextureCoordinate(LegoU32 p_index, GolVec2* p_dest) const override; // vtable+0x18
+	void GetNormal(LegoU32 p_index, GolVec3* p_dest) const override;            // vtable+0x1c
 	void GetColor(LegoU32 p_index, ColorRGBA* p_dest) const override;           // vtable+0x20
 	void SetTextureCoordinate(LegoU32 p_index, const GolVec2& p_arg2) override; // vtable+0x28
 	void SetColor(LegoU32 p_index, const ColorRGBA&) override;                  // vtable+0x30

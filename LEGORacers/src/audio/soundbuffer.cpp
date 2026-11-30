@@ -11,13 +11,13 @@
 DECOMP_SIZE_ASSERT(SoundBuffer, 0x48)
 
 // GLOBAL: LEGORACERS 0x004afc58
-LegoFloat g_defaultSoundVolume = 1.0f;
+extern const LegoFloat g_defaultSoundVolume = 1.0f;
 
 // GLOBAL: LEGORACERS 0x004afc5c
 const LegoFloat g_defaultSoundPan = 0.0f;
 
 // GLOBAL: LEGORACERS 0x004afc60
-LegoFloat g_defaultSoundFrequencyScale = 1.0f;
+extern const LegoFloat g_defaultSoundFrequencyScale = 1.0f;
 
 // FUNCTION: LEGORACERS 0x0041b5d0
 LegoChar LowercaseString(LegoChar* p_string)

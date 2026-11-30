@@ -38,6 +38,19 @@ if (RACERS_USE_DX6)
   endforeach()
 endif()
 
+# Optional folder with original SDK files that are not in git (not redistributable): dx61/DXGUID.LIB from the
+# DirectX 6.1 SDK, whose .rdata both original binaries contain byte for byte, and vs6sp3-crtsrc/ with the
+# Visual Studio 6.0 SP3 CRT sources (see 3rdparty/libcmt). Without it the build works as before.
+set(RACERS_ORIGINAL_LIBS_DIR "" CACHE PATH "Folder with original SDK libraries kept outside git")
+set(RACERS_HAVE_DX61_DXGUID FALSE)
+if (RACERS_USE_DX6 AND EXISTS "${RACERS_ORIGINAL_LIBS_DIR}/dx61/DXGUID.LIB")
+  set(RACERS_HAVE_DX61_DXGUID TRUE)
+  set_property(TARGET dxguid PROPERTY IMPORTED_LOCATION "${RACERS_ORIGINAL_LIBS_DIR}/dx61/DXGUID.LIB")
+  message(STATUS "DirectX 6.1 DXGUID.LIB: ${RACERS_ORIGINAL_LIBS_DIR}/dx61/DXGUID.LIB")
+else()
+  message(STATUS "DirectX 6.1 DXGUID.LIB not found in RACERS_ORIGINAL_LIBS_DIR; GUIDs will not match")
+endif()
+
 set(MSVC_FOR_DECOMP FALSE)
 if (MSVC)
   # Visual C++ 6.0 -> cl version 12.x
@@ -88,7 +101,9 @@ endif()
 # see below).
 set(GOLDP_COMMON_INLINE_EXPANSION_SOURCES
   common/src/golstream.cpp
+  common/src/carshadowrenderstate.cpp
   common/src/golpalettedtexture.cpp
+  common/src/goltextureimgfiles.cpp
   common/src/gdbvertexarray.cpp
   common/src/golerror.cpp
   common/src/cmbmodelpartdata.cpp
@@ -138,7 +153,6 @@ set(GOLDP_COMMON_INLINE_EXPANSION_SOURCES
   common/src/golcpu.cpp
   common/src/golimgfilewriter.cpp
   common/src/goldirentry.cpp
-  common/src/golconstants.cpp
   common/src/managedmaterialtable.cpp
   common/src/golworldentitygroup.cpp
   common/src/golstringtable.cpp
@@ -220,6 +234,8 @@ add_library(goldp SHARED
   common/src/gdbmodelindexarraybase.cpp
   GolDP/src/font/golfontlibrary.cpp
   common/src/golfontbase.cpp
+  common/src/carshadowrenderstate.cpp
+  common/src/goltextureimgfiles.cpp
   GolDP/src/image/goltiledtexture.cpp
   common/src/golimgfile.cpp
   GolDP/src/material/golimagelist.cpp
@@ -246,10 +262,11 @@ add_library(goldp SHARED
   common/src/goltgafile.cpp
   common/src/gdbmodelindexarray.cpp
   GolDP/src/material/goltexturelist.cpp
+  common/src/racedecaltrail.cpp
   common/src/goltexture.cpp
   common/src/golviewfrustum.cpp
   common/src/gdbvertexarray.cpp
-  GolDP/src/world/golworlddatabase.cpp
+  common/src/golworlddatabase.cpp
   GolDP/src/surface/golattachedsurface.cpp
   common/src/golmath.cpp
   common/src/golstring.cpp
@@ -257,6 +274,7 @@ add_library(goldp SHARED
   common/src/golbinparser.cpp
   common/src/golhashtable.cpp
   common/src/golstream.cpp
+  common/src/golfilesource.cpp
   common/src/golfileparser.cpp
   common/src/goldecompress.cpp
   common/src/golfile.cpp
@@ -268,12 +286,10 @@ add_library(goldp SHARED
   # No address-mapped functions; position unconstrained.
   common/src/golimgfilewriter.cpp
   common/src/goldirentry.cpp
-  common/src/golconstants.cpp
   common/src/managedmaterialtable.cpp
   common/src/golworldentitygroup.cpp
   common/src/golstringtable.cpp
   common/src/golbmpwriterfile.cpp
-  common/src/golfilesource.cpp
   common/src/materialtable.cpp
   util/decomp.cpp
 )
@@ -292,6 +308,9 @@ target_include_directories(goldp PRIVATE
   "${PROJECT_SOURCE_DIR}/util"
 )
 target_link_libraries(goldp PRIVATE
+  # The original links the Visual C++ 6.0 default libraries first and the project libraries
+  # after them: the import directory lists the DLLs in this order.
+  kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32
   ddraw
   dxguid
 )
@@ -314,6 +333,7 @@ add_executable(legoracers WIN32
   common/src/golboundedentity.cpp
   common/src/golboundingvolume.cpp
   common/src/golcamerabase.cpp
+  LEGORacers/src/menu/runtime/cutscenemodelevent.cpp
   LEGORacers/src/menu/runtime/cutscenedefinition.cpp
   common/src/golsurfaceformat.cpp
   LEGORacers/src/model/gdbpartdefinition.cpp
@@ -322,11 +342,16 @@ add_executable(legoracers WIN32
   LEGORacers/src/model/gdbpartvertexpool.cpp
   common/src/golrenderdevicelight.cpp
   common/src/golsurface.cpp
-  common/src/golpalettedtexture.cpp
+  # No code in the original LR (all dead), but its ".fdb" string wins the pooled copy (0x4be1e0, between
+  # gdbpartfacegroup's and golfontbase's .data), as in GolDP's link order.
+  GolDP/src/font/golfontlibrary.cpp
   common/src/golfontbase.cpp
-  LEGORacers/src/util/carshadowrenderstate.cpp
-  LEGORacers/src/model/goltexturelist.cpp
+  common/src/carshadowrenderstate.cpp
+  common/src/goltextureimgfiles.cpp
   common/src/golimgfile.cpp
+  # No code in the original LR (all dead), but its ".idb" string wins the pooled copy (0x4be2cc, right after
+  # golimgfile's ".img"), as in GolDP's link order.
+  GolDP/src/material/golimagelist.cpp
   common/src/golimgfilewriter.cpp
   common/src/golanimatedentity.cpp
   common/src/cmbmodelparttrackdata.cpp
@@ -351,13 +376,15 @@ add_executable(legoracers WIN32
   common/src/golscenenode.cpp
   common/src/golbillboard.cpp
   common/src/goltexturepalette.cpp
+  common/src/golpalettedtexture.cpp
   common/src/goltgafile.cpp
   LEGORacers/src/util/particle.cpp
-  LEGORacers/src/race/racedecaltrail.cpp
+  LEGORacers/src/model/goltexturelist.cpp
+  common/src/racedecaltrail.cpp
   common/src/goltexture.cpp
   common/src/golviewfrustum.cpp
   common/src/gdbvertexarray.cpp
-  LEGORacers/src/model/golworlddatabase.cpp
+  common/src/golworlddatabase.cpp
   LEGORacers/src/app/golapp.cpp
   LEGORacers/src/app/win32golapp.cpp
   LEGORacers/src/audio/soundnode.cpp
@@ -398,6 +425,7 @@ add_executable(legoracers WIN32
   LEGORacers/src/race/raceforcefeedback.cpp
   LEGORacers/src/race/timeracemanager.cpp
   LEGORacers/src/race/powerups/homingprojectile.cpp
+  LEGORacers/src/race/racehudmap.cpp
   LEGORacers/src/race/racehud.cpp
   LEGORacers/src/race/racedialog.cpp
   LEGORacers/src/race/raceinputrouter.cpp
@@ -421,7 +449,6 @@ add_executable(legoracers WIN32
   LEGORacers/src/race/racereset.cpp
   LEGORacers/src/util/legoeventqueuecollision.cpp
   LEGORacers/src/race/racestate.cpp
-  LEGORacers/src/app/main.cpp
   LEGORacers/src/race/raceroster.cpp
   LEGORacers/src/race/racer/carvisuals.cpp
   LEGORacers/src/race/circuitstandings.cpp
@@ -433,13 +460,14 @@ add_executable(legoracers WIN32
   LEGORacers/src/save/savesystem.cpp
   LEGORacers/src/save/memorycardsavegame.cpp
   LEGORacers/src/audio/staticnullsoundinstance.cpp
+  LEGORacers/src/audio/nullstreamingsoundinstanceglobal.cpp
   LEGORacers/src/race/racesoundsource.cpp
   LEGORacers/src/race/racer/racersoundsource.cpp
-  LEGORacers/src/race/raceresourcemanager.cpp
   LEGORacers/src/race/surfacetable.cpp
   LEGORacers/src/race/powerups/tetherprojectile.cpp
   LEGORacers/src/race/racer/racercarbody.cpp
   common/src/golmath.cpp
+  LEGORacers/src/app/main.cpp
   common/src/golstring.cpp
   common/src/goltxtparser.cpp
   common/src/golbinparser.cpp
@@ -497,6 +525,7 @@ add_executable(legoracers WIN32
   LEGORacers/src/race/events/partanimationresource.cpp
   LEGORacers/src/race/events/modeldistanceresource.cpp
   LEGORacers/src/race/events/nodetransformresource.cpp
+  LEGORacers/src/race/racertriggerlistentry.cpp
   LEGORacers/src/race/racertriggerlist.cpp
   LEGORacers/src/race/events/soundresource.cpp
   LEGORacers/src/race/events/lapzoneresource.cpp
@@ -519,6 +548,9 @@ add_executable(legoracers WIN32
   LEGORacers/src/menu/widgets/menusceneelement.cpp
   LEGORacers/src/menu/screens/menuscreen.cpp
   LEGORacers/src/menu/widgets/menucarousel.cpp
+  LEGORacers/src/menu/widgets/menumodelcarousel.cpp
+  LEGORacers/src/menu/widgets/menuscrollcarousel.cpp
+  LEGORacers/src/menu/widgets/menucarouselnavigator.cpp
   LEGORacers/src/menu/widgets/optionsrow.cpp
   LEGORacers/src/audio/soundgroupbinding.cpp
   LEGORacers/src/menu/widgets/menustaticwidget.cpp
@@ -526,6 +558,7 @@ add_executable(legoracers WIN32
   LEGORacers/src/menu/widgets/menuimage.cpp
   LEGORacers/src/menu/widgets/menuclippedimage.cpp
   LEGORacers/src/menu/widgets/menutextlabel.cpp
+  LEGORacers/src/menu/menudialogtextline.cpp
   LEGORacers/src/menu/style/menustyletable.cpp
   LEGORacers/src/menu/widgets/menutextfield.cpp
   LEGORacers/src/menu/widgets/menutextentry.cpp
@@ -573,6 +606,7 @@ add_executable(legoracers WIN32
   LEGORacers/src/menu/screens/racerpickscreenbase.cpp
   LEGORacers/src/menu/runtime/cutsceneparticle.cpp
   LEGORacers/src/menu/runtime/cutsceneanimation.cpp
+  LEGORacers/src/menu/runtime/cutsceneanimationemitter.cpp
   LEGORacers/src/race/hazards/hazard.cpp
   LEGORacers/src/race/hazardmanager.cpp
   LEGORacers/src/race/hazards/warppadhazard.cpp
@@ -596,7 +630,9 @@ add_executable(legoracers WIN32
   LEGORacers/src/race/hazards/launcherhazard.cpp
   LEGORacers/src/race/hazards/movingobstaclehazard.cpp
   LEGORacers/src/menu/menuanimationlistentry.cpp
+  LEGORacers/src/race/raceskymodelbuilder.cpp
   LEGORacers/src/race/racedecalmanager.cpp
+  LEGORacers/src/race/racetrailmanagertrail.cpp
   LEGORacers/src/race/racetrailmanager.cpp
   LEGORacers/src/race/powerups/beammesh.cpp
   LEGORacers/src/menu/menuanimationlist.cpp
@@ -606,11 +642,14 @@ add_executable(legoracers WIN32
   LEGORacers/src/racer/driverpartcatalog.cpp
   LEGORacers/src/racer/driverheadbuilder.cpp
   LEGORacers/src/model/carbuildmodel.cpp
+  LEGORacers/src/model/carbuildmodelexport.cpp
   LEGORacers/src/model/carpartset.cpp
   LEGORacers/src/racer/drivermodelbuilder.cpp
   LEGORacers/src/model/carbuildpiecegrid.cpp
   LEGORacers/src/model/legopiecelibrary.cpp
   LEGORacers/src/model/carbuildpiecelist.cpp
+  LEGORacers/src/menu/runtime/cutsceneevent.cpp
+  LEGORacers/src/menu/runtime/cutsceneeventlink.cpp
   LEGORacers/src/menu/runtime/cutsceneplayer.cpp
   LEGORacers/src/menu/runtime/cutscenevisual.cpp
   LEGORacers/src/menu/runtime/cutsceneimagevisual.cpp
@@ -622,23 +661,26 @@ add_executable(legoracers WIN32
   LEGORacers/src/menu/runtime/cutscenecolorevent.cpp
   LEGORacers/src/race/racer/racerouterecord.cpp
   LEGORacers/src/race/racer/routecursor.cpp
+  # No code in the original LR (all dead); its .bss sits between legopiecelibrary's and videoplayer's (0x4cebb0).
+  common/src/golcpu.cpp
   LEGORacers/src/video/videoplayer.cpp
   # No address-mapped functions; position unconstrained.
   common/src/gdbmodelindexarraybase.cpp
   common/src/goltransformbase.cpp
   common/src/gdbmodelindexarray.cpp
-  common/src/golconstants.cpp
-  common/src/golcpu.cpp
   LEGORacers/src/save/memorycardfile.cpp
   LEGORacers/src/app/guids.cpp
   util/decomp.cpp
-  LEGORacers/src/race/powerups/racepowerupmanagerglobals.cpp
   LEGORacers/racers.rc
 )
 if(MSVC)
   target_link_options(legoracers PRIVATE "-MAP:$<TARGET_FILE_DIR:legoracers>/$<TARGET_FILE_BASE_NAME:legoracers>.map")
 endif()
 target_compile_definitions(legoracers PRIVATE BUILDING_LEGORACERS)
+if (RACERS_HAVE_DX61_DXGUID)
+  # The original takes its GUIDs from dxguid.lib and strmiids.lib, not from an INITGUID object.
+  set_source_files_properties(LEGORacers/src/app/guids.cpp PROPERTIES HEADER_FILE_ONLY TRUE)
+endif()
 target_compile_definitions(legoracers PRIVATE DIRECTINPUT_VERSION=0x500)
 reccmp_add_target(legoracers ID LEGORACERS)
 
@@ -651,10 +693,14 @@ target_include_directories(legoracers PRIVATE
 )
 
 target_link_libraries(legoracers PRIVATE
-  dinput
+  # The original links the Visual C++ 6.0 default libraries first and the project libraries
+  # after them: the import directory lists the DLLs in this order.
+  kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32
   dsound
-  ole32
+  dinput
   winmm
+  $<$<BOOL:${RACERS_HAVE_DX61_DXGUID}>:dxguid>
+  $<$<BOOL:${RACERS_HAVE_DX61_DXGUID}>:strmiids>
 )
 
 set_property(TARGET legoracers PROPERTY OUTPUT_NAME "LEGORacers")
@@ -705,6 +751,10 @@ if (MSVC_FOR_DECOMP)
   # These flags have been taken from the defaults for a Visual C++ 6.0 project (the compiler the
   # game was originally built with) and tweaked slightly to produce more debugging info for reccmp.
   # They ensure a recompilation that can be byte/instruction accurate to the original binaries.
+  # /debug is given per target (not in CMAKE_*_LINKER_FLAGS_RELWITHDEBINFO) so the byte-comparison
+  # links below (nodebug/LEGORacers.exe, nodebug/GolDP.dll) can leave it out.
+  target_link_options(legoracers PRIVATE "$<$<CONFIG:Debug,RelWithDebInfo>:/debug>")
+  target_link_options(goldp PRIVATE "$<$<CONFIG:Debug,RelWithDebInfo>:/debug>")
   if (TARGET legoracers)
     target_link_options(legoracers PRIVATE "/OPT:REF,ICF")
   endif()
@@ -734,7 +784,7 @@ if (MSVC_FOR_DECOMP)
   set(CMAKE_EXE_LINKER_FLAGS "/machine:I386")
   set(CMAKE_EXE_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
   set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/incremental:no")
-  set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug")
+  set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no")
   set(CMAKE_EXE_LINKER_FLAGS_MINSIZEREL "/incremental:no")
 
   set(CMAKE_STATIC_LINKER_FLAGS "/machine:I386")
@@ -742,7 +792,7 @@ if (MSVC_FOR_DECOMP)
   set(CMAKE_SHARED_LINKER_FLAGS "/machine:I386")
   set(CMAKE_SHARED_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
   set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "/incremental:no")
-  set(CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug")
+  set(CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no")
   set(CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL "/incremental:no")
 endif()
 
@@ -827,4 +877,37 @@ endforeach()
 if(MSVC_FOR_DECOMP)
   add_subdirectory(3rdparty/libcmt)
   target_link_libraries(goldp PRIVATE patched-libcmt)
+endif()
+
+if(MSVC_FOR_DECOMP)
+  # Byte-comparison links: the same objects, libraries and order as LEGORacers.exe / GolDP.dll, but
+  # without /debug and written to build/nodebug/, like the original binaries (no debug directory,
+  # no CodeView data). reccmp keeps using the /debug links and their PDBs; compare these two against the originals byte for byte.
+  add_executable(legoracers_nodebug WIN32 $<TARGET_OBJECTS:legoracers>)
+  target_link_options(legoracers_nodebug PRIVATE "/OPT:REF,ICF")
+  target_link_libraries(legoracers_nodebug PRIVATE
+    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32
+    dsound
+    dinput
+    winmm
+    $<$<BOOL:${RACERS_HAVE_DX61_DXGUID}>:dxguid>
+    $<$<BOOL:${RACERS_HAVE_DX61_DXGUID}>:strmiids>
+  )
+  set_target_properties(legoracers_nodebug PROPERTIES OUTPUT_NAME "LEGORacers"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/nodebug")
+
+  add_library(goldp_nodebug SHARED $<TARGET_OBJECTS:goldp> GolDP/GolDP.def)
+  set_target_properties(goldp_nodebug PROPERTIES LINKER_LANGUAGE CXX)
+  target_link_options(goldp_nodebug PRIVATE "/OPT:REF,ICF")
+  target_link_libraries(goldp_nodebug PRIVATE
+    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32
+    ddraw
+    dxguid
+    patched-libcmt
+  )
+  # Same file name as the original: the export directory records it.
+  set_target_properties(goldp_nodebug PROPERTIES OUTPUT_NAME "GolDP"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/nodebug" ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/nodebug")
+  set_property(TARGET goldp_nodebug PROPERTY PREFIX "")
+  set_property(TARGET goldp_nodebug PROPERTY SUFFIX ".dll")
 endif()

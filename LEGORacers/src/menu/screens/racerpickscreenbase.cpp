@@ -1,6 +1,15 @@
 #include "menu/screens/racerpickscreenbase.h"
 
+#include "silhouettemasks.h"
+
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c22bc
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c22c0
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(RacerPickScreenBase, 0x3ff4)
 

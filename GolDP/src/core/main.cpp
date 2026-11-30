@@ -28,13 +28,4 @@ void GolExit()
 	g_golDPExport = NULL;
 }
 
-// This function only seems to match with /O1 (minimize size)
-
-// FUNCTION: GOLDP 0x100502e3
-#pragma optimize("s", on)
-BOOL WINAPI DllMain(HINSTANCE p_hinstDLL, DWORD p_fdwReason, LPVOID p_lpvReserved)
-{
-	return TRUE;
-}
-
-#pragma optimize("", on)
+// DllMain is not defined here: the original links LIBCMT's default DllMain (see crtsymbols.h).

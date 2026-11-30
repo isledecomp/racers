@@ -19,7 +19,7 @@ DECOMP_SIZE_ASSERT(DriverCosmeticTable::LoadParams, 0x14)
 DECOMP_SIZE_ASSERT(DriverCosmeticTable::Entry, 0x30)
 
 // GLOBAL: LEGORACERS 0x004b00a0
-LegoFloat g_unk0x004b00a0 = 250000.0f;
+extern const LegoFloat g_unk0x004b00a0 = 250000.0f;
 
 // FUNCTION: LEGORACERS 0x00420680
 DriverCosmeticTable::DriverCosmeticTable()

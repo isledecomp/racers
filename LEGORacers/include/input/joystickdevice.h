@@ -23,8 +23,7 @@ public:
 	undefined4 Poll(LegoS32 p_elapsedMs) override;                                         // vtable+0x14
 	LegoS32 GetButtonCount() override;                                                     // vtable+0x1c
 
-	// FUNCTION: LEGORACERS 0x0044f250
-	LegoS32 GetAxisCount() override { return 16; } // vtable+0x20
+	LegoS32 GetAxisCount() override; // vtable+0x20
 
 	void SetDeadZonePercent(LegoU32 p_deadZonePercent) override;                 // vtable+0x28
 	LegoFloat GetAxisValueByIndex(undefined4) override;                          // vtable+0x2c

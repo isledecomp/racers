@@ -3,6 +3,7 @@
 #include "golhashtable.h"
 #include "golstream.h"
 #include "menu/menuscreenid.h"
+#include "race/raceconstants.h"
 #include "race/racesession.h"
 
 #include <stdio.h>

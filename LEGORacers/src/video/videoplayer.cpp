@@ -18,22 +18,22 @@ typedef long LONG_PTR;
 DECOMP_SIZE_ASSERT(VideoPlayer::Graph, 0x18)
 
 // GLOBAL: LEGORACERS 0x004cebd0
-DEVMODE g_devModeApply;
+DEVMODE g_devModeApply = {0};
 
 // GLOBAL: LEGORACERS 0x004cec68
-DEVMODE g_devModeCurrent;
+DEVMODE g_devModeCurrent = {0};
 
 // GLOBAL: LEGORACERS 0x004cecfc
-LegoU32 g_savedWindowMode;
+LegoU32 g_savedWindowMode = 0;
 
 // GLOBAL: LEGORACERS 0x004ced00
-LegoBool g_displayChanged;
+LegoBool g_displayChanged = FALSE;
 
 // GLOBAL: LEGORACERS 0x004ced04
-LegoChar g_buffer[256];
+LegoChar g_buffer[256] = {0};
 
 // GLOBAL: LEGORACERS 0x004cee04
-WCHAR g_wideCharStr[256];
+WCHAR g_wideCharStr[256] = {0};
 
 // FUNCTION: LEGORACERS 0x004a5fe0
 LegoS32 VideoPlayer::Play(

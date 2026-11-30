@@ -2,11 +2,30 @@
 
 #include "golbinparser.h"
 #include "golerror.h"
+#include "golname.h"
 
 #include <string.h>
 
 DECOMP_SIZE_ASSERT(DriverPartCatalog, 0x764)
 DECOMP_SIZE_ASSERT(DriverPartCatalog::PcbTxtParser, 0x1fc)
+
+// GLOBAL: LEGORACERS 0x004b4888
+const GolName g_dfltName = "dflt";
+
+// GLOBAL: LEGORACERS 0x004b4890
+const GolName g_angryName = "angry";
+
+// GLOBAL: LEGORACERS 0x004b4898
+const GolName g_blinkName = "blink";
+
+// GLOBAL: LEGORACERS 0x004b48a0
+const GolName g_happyName = "happy";
+
+// GLOBAL: LEGORACERS 0x004b48a8
+const GolName g_sadName = "sad";
+
+// GLOBAL: LEGORACERS 0x004b48b0
+const GolName g_suprzName = "suprz";
 
 // FUNCTION: LEGORACERS 0x00498700
 DriverPartCatalog::DriverPartCatalog()
@@ -147,12 +166,12 @@ void DriverPartCatalog::ReadFaces(GolFileParser& p_parser)
 	}
 
 	p_parser.ReadRightCurly();
-	::strcpy(m_faceExpressions[0], "dflt");
-	::strcpy(m_faceExpressions[1], "angry");
-	::strcpy(m_faceExpressions[2], "blink");
-	::strcpy(m_faceExpressions[3], "happy");
-	::strcpy(m_faceExpressions[4], "sad");
-	::strcpy(m_faceExpressions[5], "suprz");
+	::strcpy(m_faceExpressions[0], g_dfltName);
+	::strcpy(m_faceExpressions[1], g_angryName);
+	::strcpy(m_faceExpressions[2], g_blinkName);
+	::strcpy(m_faceExpressions[3], g_happyName);
+	::strcpy(m_faceExpressions[4], g_sadName);
+	::strcpy(m_faceExpressions[5], g_suprzName);
 }
 
 // FUNCTION: LEGORACERS 0x00498bc0

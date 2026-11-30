@@ -3,6 +3,7 @@
 #include "decomp.h"
 #include "input/directinputdevice.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 
 #include <string.h>
@@ -10,12 +11,11 @@
 DECOMP_SIZE_ASSERT(PlayerControls, 0x74)
 DECOMP_SIZE_ASSERT(PlayerControls::InputState, 0x70)
 
-extern const LegoChar* g_sideWinderForceFeedName;
+// GLOBAL: LEGORACERS 0x004bee30
+const LegoChar* g_sideWinderForceFeedName = "Microsoft SideWinder Force Feed";
+
 // GLOBAL: LEGORACERS 0x004b0740
 extern const LegoFloat g_idleTurnRate = 2.5f;
-
-// GLOBAL: LEGORACERS 0x004b0758
-extern const LegoFloat g_unk0x004b0758 = 0.5f;
 
 // GLOBAL: LEGORACERS 0x004b0744
 extern const LegoFloat g_inputTurnRate = 1.25f;
@@ -31,6 +31,9 @@ extern const LegoFloat g_slideTurnRate = 16.0f;
 
 // GLOBAL: LEGORACERS 0x004b0754
 extern const LegoFloat g_steeringLimit = 1.0f;
+
+// GLOBAL: LEGORACERS 0x004b0758
+extern const LegoFloat g_unk0x004b0758 = 0.5f;
 
 // FUNCTION: LEGORACERS 0x00430020
 PlayerControls::PlayerControls()

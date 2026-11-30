@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-extern LegoFloat g_minAudibleSoundVolume;
+extern const LegoFloat g_minAudibleSoundVolume;
 
 LegoS32 ConvertVolumeToDirectSound(LegoFloat p_volume);
 LegoS32 ConvertPanToDirectSound(LegoFloat p_pan);

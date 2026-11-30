@@ -11,9 +11,17 @@
 #include "racer/drivercosmetics.h"
 #include "save/memorycardsavegame.h"
 #include "save/saverecordlist.h"
+#include "silhouettemasks.h"
 #include "surface/color.h"
 
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c20b0
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c20b4
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(EditDriverScreen, 0x4774)
 DECOMP_SIZE_ASSERT(MenuRacerCarousel, 0x170)
@@ -27,6 +35,10 @@ LegoU16 g_idleAnimTextIds[8] = {0x74, 0x75, 0x76, 0xd3, 0x81, 0x82, 0x78, 0x79};
 
 // GLOBAL: LEGORACERS 0x004c20c8
 LegoU16 g_exitAnimTextIds[2] = {0x7c, 0x80};
+
+// Two more text IDs nothing references.
+// GLOBAL: LEGORACERS 0x004c20cc
+LegoU16 g_unk0x004c20cc[2] = {0x7e, 0x7f};
 
 // FUNCTION: LEGORACERS 0x0047ce30
 EditDriverScreen::EditDriverScreen()

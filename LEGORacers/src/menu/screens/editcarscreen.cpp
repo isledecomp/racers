@@ -14,10 +14,18 @@
 #include "menu/menuscreenid.h"
 #include "racer/drivercosmetics.h"
 #include "racer/drivermodelbuilder.h"
+#include "silhouettemasks.h"
 #include "surface/color.h"
 
 #include <float.h>
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c20a0
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c20a4
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(EditCarScreen, 0x36c4)
 

@@ -3,6 +3,7 @@
 #include "camera/golcamera.h"
 #include "decomp.h"
 #include "menu/runtime/cutsceneparticle.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 #include "race/triggerworld.h"
 
@@ -29,15 +30,6 @@ const LegoFloat g_unk0x004b146c = 5.17852306f;
 const LegoFloat g_unk0x004b1444 = 0.012f;
 
 const LegoFloat g_unk0x004b1420 = 13.0f;
-
-// GLOBAL: LEGORACERS 0x004b1428
-const LegoFloat g_unk0x004b1428 = 3.0f;
-
-// GLOBAL: LEGORACERS 0x004b1484
-const LegoFloat g_unk0x004b1484 = 3.0f;
-
-// GLOBAL: LEGORACERS 0x004b14a8
-extern const LegoFloat g_brickScalePercentBase = 100.0f;
 
 // GLOBAL: LEGORACERS 0x004b1628
 const LegoFloat g_dropGroundOffset = 1.0f;

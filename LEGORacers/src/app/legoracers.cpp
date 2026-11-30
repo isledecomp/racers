@@ -2,11 +2,20 @@
 
 #include "menu/menumanager.h"
 #include "menu/menuscreenid.h"
+#include "race/raceconstants.h"
 #include "race/racemoderunner.h"
+#include "silhouettemasks.h"
 #include "video/videoplayer.h"
 
 #include <golerror.h>
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004be8d0
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004be8d4
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(LegoRacers, 0x1d6c)
 DECOMP_SIZE_ASSERT(LegoRacers::Context, 0x12b0)
@@ -29,13 +38,13 @@ LegoS32 g_horizontalResolution = 640;
 LegoS32 g_verticalResolution = 480;
 
 // GLOBAL: LEGORACERS 0x004b055c
-LegoFloat g_defaultCameraFov = 65.0f;
+extern const LegoFloat g_defaultCameraFov = 65.0f;
 
 // GLOBAL: LEGORACERS 0x004b0560
-LegoFloat g_defaultCameraNearClip = 5.0f;
+extern const LegoFloat g_defaultCameraNearClip = 5.0f;
 
 // GLOBAL: LEGORACERS 0x004b0564
-LegoFloat g_defaultCameraFarClip = 800.0f;
+extern const LegoFloat g_defaultCameraFarClip = 800.0f;
 
 // FUNCTION: LEGORACERS 0x0042b9d0
 LegoRacers::LegoRacers()

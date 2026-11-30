@@ -24,6 +24,21 @@ class RacerPhysics;
 
 struct CutsceneParticleRef;
 
+// GLOBAL: LEGORACERS 0x004b0ac0
+const LegoFloat g_hiddenModelDistance = -1.0f;
+
+// GLOBAL: LEGORACERS 0x004b0ac4
+const LegoChar g_tiresmkName[] = "tiresmk";
+
+// GLOBAL: LEGORACERS 0x004b0acc
+const LegoChar g_dustName[] = "dust";
+
+// GLOBAL: LEGORACERS 0x004b0ad4
+const LegoChar g_carsmkeName[] = "carsmke";
+
+// GLOBAL: LEGORACERS 0x004b0adc
+const LegoChar g_carlandName[] = "carland";
+
 // SIZE 0x3d0
 class CarVisuals {
 public:

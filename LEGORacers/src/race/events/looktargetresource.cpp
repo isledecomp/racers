@@ -1,6 +1,7 @@
 #include "race/events/looktargetresource.h"
 
 #include "decomp.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 
 DECOMP_SIZE_ASSERT(LookTargetResource::InitParams, 0x20)

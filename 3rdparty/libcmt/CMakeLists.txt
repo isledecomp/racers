@@ -1,6 +1,12 @@
 add_library(patched-libcmt INTERFACE)
 
 set(MSVC_CRT_SRC_PATH "" CACHE PATH "Path of MSVC6 CRT/SRC")
+# Default: the SP3 CRT sources kept outside git (RTM VC98/CRT/SRC with the 16 files of the SP3 CD's
+# vc98/crt/src copied over it), see RACERS_ORIGINAL_LIBS_DIR in the top-level CMakeLists.txt.
+set(crt_src_path "${MSVC_CRT_SRC_PATH}")
+if(NOT crt_src_path)
+  set(crt_src_path "${RACERS_ORIGINAL_LIBS_DIR}/vs6sp3-crtsrc")
+endif()
 # Locate the LIBCMT.LIB picked up from the LIB env var
 set(libs "$ENV{LIB}")
 if(NOT CMAKE_HOST_SYSTEM_NAME STREQUAL "Windows")
@@ -9,7 +15,7 @@ endif()
 find_library(LIBCMT_MSVC6_RTM_LIB NAMES LIBCMT.LIB libcmt.lib HINTS ${libs})
 
 set(patch_libcmd TRUE)
-if(NOT EXISTS "${MSVC_CRT_SRC_PATH}/calloc.c")
+if(NOT EXISTS "${crt_src_path}/calloc.c")
   message(STATUS "Missing path of MSVC6 SP3 CRT sources (MSVC_CRT_SRC_PATH)")
   set(patch_libcmd FALSE)
 endif()
@@ -34,20 +40,20 @@ if(patch_libcmd)
   # Compile our SP3 heap overlay as an OBJECT library so we can patch the
   # resulting .obj files into a copy of RTM's LIBCMT.LIB.
   add_library(goldp_libcmt_objs OBJECT
-    "${MSVC_CRT_SRC_PATH}/free.c"
-    "${MSVC_CRT_SRC_PATH}/calloc.c"
-    "${MSVC_CRT_SRC_PATH}/malloc.c"
-    "${MSVC_CRT_SRC_PATH}/realloc.c"
-    "${MSVC_CRT_SRC_PATH}/expand.c"
-    "${MSVC_CRT_SRC_PATH}/msize.c"
-    "${MSVC_CRT_SRC_PATH}/sbheap.c"
-    "${MSVC_CRT_SRC_PATH}/heapinit.c"
-    "${MSVC_CRT_SRC_PATH}/heapchk.c"
-    "${MSVC_CRT_SRC_PATH}/heapmin.c"
-    "${MSVC_CRT_SRC_PATH}/new.cpp"
-    "${MSVC_CRT_SRC_PATH}/delete.cpp"
+    "${crt_src_path}/free.c"
+    "${crt_src_path}/calloc.c"
+    "${crt_src_path}/malloc.c"
+    "${crt_src_path}/realloc.c"
+    "${crt_src_path}/expand.c"
+    "${crt_src_path}/msize.c"
+    "${crt_src_path}/sbheap.c"
+    "${crt_src_path}/heapinit.c"
+    "${crt_src_path}/heapchk.c"
+    "${crt_src_path}/heapmin.c"
+    "${crt_src_path}/new.cpp"
+    "${crt_src_path}/delete.cpp"
   )
-  target_include_directories(goldp_libcmt_objs PRIVATE "${MSVC_CRT_SRC_PATH}")
+  target_include_directories(goldp_libcmt_objs PRIVATE "${crt_src_path}")
   target_compile_definitions(goldp_libcmt_objs PRIVATE WIN32_LEAN_AND_MEAN NOSERVICE)
   target_compile_definitions(goldp_libcmt_objs PRIVATE _MBCS _MB_MAP_DIRECT)
   target_compile_definitions(goldp_libcmt_objs PRIVATE _CRTBLD)

@@ -104,6 +104,10 @@ public:
 	undefined4 StartPowerslide(undefined4 p_factorBits);
 	undefined4 EndPowerslide();
 
+	// Scratch cursor and transform UpdateRouteSlideBank uses to look ahead of the car.
+	static RouteCursorInstance g_routeProbeCursor;
+	static GolMatrix34 g_routeProbeOrientation;
+
 	RouteCursorInstance m_routeCursor;      // 0x74c
 	RouteMotion m_routeMotion;              // 0x7c4
 	LegoFloat m_routeSpinRate;              // 0x7d4

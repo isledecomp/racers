@@ -17,7 +17,10 @@
 extern const LegoFloat g_lightningRange;
 
 // GLOBAL: LEGORACERS 0x004c7600
-LegoFloat g_lightningReach = g_lightningRange * 4.0f;
+LegoFloat g_lightningBoltReach = g_lightningRange * 4.0f;
+
+// GLOBAL: LEGORACERS 0x004be05c
+// $S12
 
 // GLOBAL: LEGORACERS 0x004b1544
 const LegoFloat g_lightningSourceHeightOffset = 3.0f;
@@ -31,11 +34,17 @@ const LegoFloat g_lightningSoundMaxDistanceSquared = 300.0f;
 // GLOBAL: LEGORACERS 0x004b1550
 const LegoFloat g_lightningFlashDrawDistance = FLT_MAX;
 
+// GLOBAL: LEGORACERS 0x004b1554
+const LegoFloat g_lightningJitterAmplitude = 5.0f;
+
 // GLOBAL: LEGORACERS 0x004b1558
 const LegoFloat g_lightningBeamThickness = 0.85f;
 
 // GLOBAL: LEGORACERS 0x004b155c
 const LegoFloat g_lightningBoltAmplitude = 9.0f;
+
+// GLOBAL: LEGORACERS 0x004b1560
+const LegoChar g_lightngName[] = "lightng";
 
 // GLOBAL: LEGORACERS 0x004b1568
 const ColorRGBA g_lightningBaseColor = {0x19, 0x41, 0xf5, 0xff};
@@ -67,20 +76,23 @@ const LegoFloat g_lightningImpulseScale = 80.0f;
 // GLOBAL: LEGORACERS 0x004b158c
 const LegoFloat g_lightningLaunchImpulse = 200.0f;
 
+// GLOBAL: LEGORACERS 0x004b1590
+const LegoChar g_lghthitName[] = "lghthit";
+
+// GLOBAL: LEGORACERS 0x004b1598
+const LegoChar g_ltflashName[] = "ltflash";
+
 // GLOBAL: LEGORACERS 0x004b15a0
 const LegoFloat g_lightningFlashWidth = 8.0f;
 
 // GLOBAL: LEGORACERS 0x004b15a4
 const LegoFloat g_lightningFlashHeight = 8.0f;
 
-// GLOBAL: LEGORACERS 0x004b15d4
-const LegoFloat g_lightningRandomScale = 0.00097751711f;
-
 // GLOBAL: LEGORACERS 0x004c7604
-LegoFloat g_lightningReachSquared = g_lightningReach * g_lightningReach;
+LegoFloat g_lightningBoltReachSquared = g_lightningBoltReach * g_lightningBoltReach;
 
 // GLOBAL: LEGORACERS 0x004c7608
-GolVec3 g_beamSegmentOffsets[5];
+GolVec3 g_beamSegmentOffsets[5] = {0};
 
 extern LegoU16 g_randomTable[1024];
 
@@ -123,7 +135,7 @@ void LightningAction::Initialize(GolExport* p_export, RacePowerupManager* p_mana
 	GolD3DRenderDevice* renderer = p_export->GetDrawState()->m_currentRenderer;
 
 	BeamMesh::SetupParams params;
-	params.m_material = renderer->FindMaterialByName("lightng");
+	params.m_material = renderer->FindMaterialByName(g_lightngName);
 	LegoFloat halfThickness = g_lightningBeamThickness * 0.5f;
 	params.m_ringVertices[1].m_z = halfThickness;
 	params.m_ringVertices[2].m_y = -g_lightningBeamThickness;
@@ -149,7 +161,7 @@ void LightningAction::Initialize(GolExport* p_export, RacePowerupManager* p_mana
 	m_beam.SetColors(&g_lightningBaseColor, &g_lightningSecondaryColor, &g_lightningTertiaryColor);
 
 	m_flashBillboard = static_cast<GolBillboard*>(p_export->CreateBillboard());
-	GolMaterial* material = renderer->FindMaterialByName("ltflash");
+	GolMaterial* material = renderer->FindMaterialByName(g_ltflashName);
 	m_flashBillboard->Configure(material, g_lightningFlashWidth, g_lightningFlashHeight, g_lightningFlashDrawDistance);
 
 	m_state = c_stateReady;
@@ -195,7 +207,7 @@ void LightningAction::AdvanceJitter()
 {
 	g_randomTableIndex = (g_randomTableIndex + 1) & 0x3ff;
 	m_jitterTable[m_jitterCursor] =
-		((LegoS32) g_randomTable[g_randomTableIndex] * g_lightningRandomScale - 0.5f) * 5.0f;
+		((LegoS32) g_randomTable[g_randomTableIndex] * 0.00097751711f - 0.5f) * g_lightningJitterAmplitude;
 
 	m_jitterCursor++;
 	if (m_jitterCursor >= 20) {
@@ -340,7 +352,7 @@ void LightningAction::UpdateSound(LegoU32 p_elapsedMs)
 		case c_stateRampIn:
 			m_sound->SetFrequencyScale(
 				1.0f -
-				static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs)) * 0.002f * g_lightningFrequencyRampScale
+				static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs)) / 500.0f * g_lightningFrequencyRampScale
 			);
 			break;
 		case c_stateSustain:
@@ -348,7 +360,7 @@ void LightningAction::UpdateSound(LegoU32 p_elapsedMs)
 			break;
 		case c_stateFade:
 			m_sound->SetFrequencyScale(
-				1.0f - static_cast<LegoFloat>(static_cast<LegoS32>(c_fadeDurationMs - m_stateTimerMs)) * 0.002f *
+				1.0f - static_cast<LegoFloat>(static_cast<LegoS32>(c_fadeDurationMs - m_stateTimerMs)) / 500.0f *
 						   g_lightningFrequencyRampScale
 			);
 			break;
@@ -449,10 +461,10 @@ void LightningAction::UpdateBoltPath()
 	GolVec3 direction = m_source->m_forward;
 	if (m_state == c_stateRampIn) {
 		m_boltLength =
-			(1.0f - static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs)) * 0.002f) * g_lightningRange;
+			(1.0f - static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs)) / 500.0f) * g_lightningRange;
 	}
 	else if (m_state == c_stateFade) {
-		LegoFloat amount = static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs)) * 0.002f;
+		LegoFloat amount = static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs)) / 500.0f;
 		m_boltLength = amount * g_lightningRange;
 	}
 	else {
@@ -526,7 +538,7 @@ void LightningAction::FindVictim()
 		&position,
 		&m_source->m_forward,
 		g_lightningChainMinDistanceSquared,
-		g_lightningReachSquared,
+		g_lightningBoltReachSquared,
 		g_lightningChainConeCosine
 	);
 
@@ -553,7 +565,7 @@ void LightningAction::FindVictim()
 			&position,
 			&m_source->m_forward,
 			g_lightningChainMinDistanceSquared,
-			g_lightningReachSquared,
+			g_lightningBoltReachSquared,
 			g_lightningChainConeCosine
 		);
 	}
@@ -636,7 +648,7 @@ void LightningAction::OnHitRacer(Racer* p_racer)
 				cutsceneAnimation->FinishRef(m_hitParticle);
 			}
 
-			m_hitParticle = cutsceneAnimation->SpawnParticle("lghthit", NULL, NULL, NULL);
+			m_hitParticle = cutsceneAnimation->SpawnParticle(g_lghthitName, NULL, NULL, NULL);
 
 			SoundVector position;
 			racerCarVisuals->m_carEntity->GetPosition(&position);

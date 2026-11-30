@@ -1,6 +1,7 @@
 #include "audio/soundnode.h"
 #include "audio/spatialsoundinstance.h"
 #include "camera/golcamera.h"
+#include "carshadowrenderstate.h"
 #include "cmbmodelpart.h"
 #include "golbinparser.h"
 #include "golerror.h"
@@ -10,50 +11,113 @@
 #include "menu/runtime/cutsceneparticle.h"
 #include "menu/runtime/cutsceneplayer.h"
 #include "race/racecameracontroller.h"
+#include "race/raceconstants.h"
 #include "race/raceeventtable.h"
 #include "race/raceforcefeedback.h"
 #include "race/racehud.h"
 #include "race/racesession.h"
 #include "race/timeracemanager.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 #include "surface/gold3dtexture.h"
-#include "util/carshadowrenderstate.h"
 
 #include <float.h>
 #include <math.h>
 #include <string.h>
 
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004bef68
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004bef6c
+// g_silhouetteFlattenMask
+
 extern LegoFloat g_cosineTable[1024];
-extern const LegoFloat g_carShadowScale;
-extern LegoU16 g_randomTable[1024];
-extern LegoU32 g_randomTableIndex;
-extern const LegoFloat g_landingSoundMaxDistance;
-extern const LegoFloat g_landingSoundMinDistance;
-extern const LegoFloat g_curseChaseMinSpeed;
-extern const LegoFloat g_curseOrbitRadius;
-extern const LegoFloat g_curseHoverHeight;
-extern const LegoFloat g_unk0x004b0b18;
-extern const LegoFloat g_curseShrinkRate;
-extern const LegoFloat g_curseMinScale;
-extern const LegoFloat g_hiddenModelDistance;
-extern const LegoFloat g_unk0x004b0af0;
-extern const LegoFloat g_shadowProbeHeight;
-extern const LegoFloat g_lookTargetRangeSquared;
-extern const LegoFloat g_pitchLeanRate;
-extern const LegoFloat g_rollLeanRate;
-extern const LegoFloat g_pitchLeanDamping;
-extern const LegoFloat g_rollLeanDamping;
-extern const LegoFloat g_shadowFadeNearSquared;
-extern const LegoFloat g_shadowFadeFarSquared;
-extern const LegoFloat g_lookAtDotBehind;
-extern const LegoFloat g_lookAtDotBeside;
-extern LegoU32 g_silhouetteClearFlag;
-extern LegoU32 g_silhouetteFlattenFlag;
-extern LegoU32 g_raceLapCount;
-extern LegoFloat g_cursePhaseScale;
+// GLOBAL: LEGORACERS 0x004b0ae8
+extern const LegoFloat g_landingSoundMinDistance = 30.0f;
+
+// GLOBAL: LEGORACERS 0x004b0aec
+extern const LegoFloat g_landingSoundMaxDistance = 300.0f;
+
+// GLOBAL: LEGORACERS 0x004b0af0
+extern const LegoFloat g_unk0x004b0af0 = 15.0f;
+
+// GLOBAL: LEGORACERS 0x004b0af4
+extern const LegoFloat g_shadowProbeHeight = 6.0f;
+
+// GLOBAL: LEGORACERS 0x004b0af8
+const LegoChar g_skidName[] = "skid";
+
+// GLOBAL: LEGORACERS 0x004b0b00
+const LegoChar g_trbskidName[] = "trbskid";
 
 // GLOBAL: LEGORACERS 0x004b0b08
 extern const LegoFloat g_wheelParticleVelocityScale = 0.60000002f;
+
+// GLOBAL: LEGORACERS 0x004b0b0c
+extern const LegoFloat g_curseChaseMinSpeed = 0.1f;
+
+// GLOBAL: LEGORACERS 0x004b0b10
+extern const LegoFloat g_curseOrbitRadius = 6.0f;
+
+// GLOBAL: LEGORACERS 0x004b0b14
+extern const LegoFloat g_curseHoverHeight = 9.0f;
+
+// GLOBAL: LEGORACERS 0x004b0b18
+extern const LegoFloat g_unk0x004b0b18 = 0.0099999998f;
+
+// GLOBAL: LEGORACERS 0x004b0b1c
+extern const LegoFloat g_curseShrinkRate = 0.065999999f;
+
+// GLOBAL: LEGORACERS 0x004b0b20
+extern const LegoFloat g_curseMinScale = 0.66600001f;
+
+// GLOBAL: LEGORACERS 0x004b0b24
+extern const LegoFloat g_lookTargetRangeSquared = 40000.0f;
+
+// GLOBAL: LEGORACERS 0x004b0b28
+extern const LegoFloat g_pitchLeanRate = 30.0f;
+
+// GLOBAL: LEGORACERS 0x004b0b2c
+extern const LegoFloat g_rollLeanRate = 100.0f;
+
+// GLOBAL: LEGORACERS 0x004b0b30
+extern const LegoFloat g_pitchLeanDamping = 0.0099999998f;
+
+// GLOBAL: LEGORACERS 0x004b0b34
+extern const LegoFloat g_rollLeanDamping = 0.029999999f;
+
+// GLOBAL: LEGORACERS 0x004b0b38
+extern const LegoFloat g_shadowFadeNearSquared = 2500.0f;
+
+// GLOBAL: LEGORACERS 0x004b0b3c
+extern const LegoFloat g_shadowFadeFarSquared = 10000.0f;
+
+// GLOBAL: LEGORACERS 0x004b0b40
+extern const LegoFloat g_lookAtDotBehind = -0.60000002f;
+
+// GLOBAL: LEGORACERS 0x004b0b44
+extern const LegoFloat g_lookAtDotBeside = -0.2f;
+
+extern LegoU16 g_randomTable[1024];
+extern LegoU32 g_randomTableIndex;
+
+// Original object: these statics open the carvisuals object (initializers at LEGORACERS 0x43d540-0x43d590).
+
+// GLOBAL: LEGORACERS 0x004c67f8
+CarShadowRenderState g_carShadowRenderState;
+
+// GLOBAL: LEGORACERS 0x004bef70
+LegoU32 g_raceLapCount = 3;
+
+// Angular rate in radians per millisecond for a frequency in cycles per second.
+inline LegoFloat RadiansPerMillisecond(LegoFloat p_frequency)
+{
+	return p_frequency * 6.2831855f / 1000.0f;
+}
+
+// GLOBAL: LEGORACERS 0x004c6b34
+LegoFloat g_cursePhaseRate = RadiansPerMillisecond(1.0f);
 
 // FUNCTION: LEGORACERS 0x0043d5a0
 CarVisuals::CarVisuals()
@@ -153,7 +217,7 @@ void CarVisuals::Initialize(InitParams* p_params, RacerContext* p_context)
 	m_shadowMaterialTable.Initialize(p_context->m_renderer, 1);
 	m_shadowMaterialTable.AssignEntryByName(0, m_shadowTextureName);
 	m_skidMaterialTable.Initialize(p_context->m_renderer, 1);
-	m_skidMaterialTable.AssignEntryByName(0, "skid");
+	m_skidMaterialTable.AssignEntryByName(0, g_skidName);
 
 	g_randomTableIndex = (g_randomTableIndex + 1) & c_randomTableMask;
 	m_lookCooldownMs = g_randomTable[g_randomTableIndex] % 2000;
@@ -208,13 +272,13 @@ void CarVisuals::RefreshCarMaterial()
 // FUNCTION: LEGORACERS 0x0043da10
 void CarVisuals::UseTurboSkidMaterial()
 {
-	m_skidMaterialTable.AssignEntryByName(0, "trbskid");
+	m_skidMaterialTable.AssignEntryByName(0, g_trbskidName);
 }
 
 // FUNCTION: LEGORACERS 0x0043da30
 void CarVisuals::UseNormalSkidMaterial()
 {
-	m_skidMaterialTable.AssignEntryByName(0, "skid");
+	m_skidMaterialTable.AssignEntryByName(0, g_skidName);
 }
 
 // FUNCTION: LEGORACERS 0x0043da50
@@ -308,7 +372,7 @@ void CarVisuals::StartSkidEffects()
 		}
 
 		if (!m_tireSmokeParticle) {
-			m_tireSmokeParticle = m_particleAnimation->SpawnParticle("tiresmk", NULL, NULL, NULL);
+			m_tireSmokeParticle = m_particleAnimation->SpawnParticle(g_tiresmkName, NULL, NULL, NULL);
 
 			if (m_tireSmokeParticle) {
 				GolVec3 position = m_racerPhysics->m_wheelProbes[3].m_wheelPosition;
@@ -427,7 +491,7 @@ void CarVisuals::StartDust()
 		return;
 	}
 
-	ref = m_particleAnimation->SpawnParticle("dust", NULL, NULL, NULL);
+	ref = m_particleAnimation->SpawnParticle(g_dustName, NULL, NULL, NULL);
 	m_dustParticle = ref;
 	if (!ref) {
 		return;
@@ -455,7 +519,7 @@ void CarVisuals::StartCarSmoke()
 		return;
 	}
 
-	ref = m_particleAnimation->SpawnParticle("carsmke", NULL, NULL, NULL);
+	ref = m_particleAnimation->SpawnParticle(g_carsmkeName, NULL, NULL, NULL);
 	m_carSmokeParticle = ref;
 	if (!ref) {
 		return;
@@ -603,7 +667,7 @@ void CarVisuals::Update(LegoU32 p_elapsedMs)
 					break;
 				}
 
-				m_particleAnimation->SpawnParticle("carland", &position, NULL, NULL);
+				m_particleAnimation->SpawnParticle(g_carlandName, &position, NULL, NULL);
 			}
 		}
 		m_lastGroundedWheelCount = m_racer->m_physics.m_contactCount;
@@ -1210,7 +1274,7 @@ void CarVisuals::UpdateCurseEntity(LegoU32 p_elapsedMs)
 		m_curseBlendMs -= p_elapsedMs;
 	}
 
-	LegoFloat phase = static_cast<LegoFloat>(m_cursePhaseMs) * g_cursePhaseScale;
+	LegoFloat phase = static_cast<LegoFloat>(m_cursePhaseMs) * g_cursePhaseRate;
 	LegoFloat indexPhase = phase;
 	indexPhase *= -162.97466f;
 	LegoS32 tableIndex = (0xffffff00 - static_cast<LegoS32>(indexPhase)) & c_randomTableMask;
@@ -1567,10 +1631,10 @@ void CarVisuals::RenderShadowSilhouette(GolD3DRenderDevice* p_renderer)
 	g_carShadowRenderState.SetSilhouetteColor(&color);
 
 	LegoFloat width = m_shadowWidth;
-	width *= g_carShadowScale;
+	width *= 1.15f;
 	LegoFloat length = m_shadowLength;
-	length *= g_carShadowScale;
-	g_carShadowRenderState.BeginCapture(origin, length, width, g_silhouetteClearFlag | g_silhouetteFlattenFlag);
+	length *= 1.15f;
+	g_carShadowRenderState.BeginCapture(origin, length, width, g_silhouetteClearMask | g_silhouetteFlattenMask);
 	g_carShadowRenderState.RenderEntity(m_carEntity, 0);
 	g_carShadowRenderState.RenderEntity(m_bodyModelEntity, 0);
 

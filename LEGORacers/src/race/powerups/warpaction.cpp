@@ -7,6 +7,7 @@
 #include "menu/runtime/cutsceneparticle.h"
 #include "race/powerups/racepowerupmanager.h"
 #include "race/racecameracontroller.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 #include "race/racesoundsource.h"
 #include "render/gold3drenderdevice.h"
@@ -15,11 +16,7 @@
 #include <float.h>
 #include <math.h>
 
-extern const LegoFloat g_warpFovBoost;
-
 extern LegoFloat g_cosineTable[1024];
-
-extern const LegoFloat g_homingProjectileCollisionProbeDepth;
 
 // GLOBAL: LEGORACERS 0x004b1a60
 const LegoFloat g_warpSoundMinDistance = 200.0f;
@@ -30,14 +27,20 @@ const LegoFloat g_warpSoundMaxDistance = 600.0f;
 // GLOBAL: LEGORACERS 0x004b1a68
 const LegoFloat g_warpFovRange = 45.0f;
 
+// GLOBAL: LEGORACERS 0x004b1a6c
+extern const LegoFloat g_warpFovBoost = 30.0f;
+
 // GLOBAL: LEGORACERS 0x004b1a70
 const LegoFloat g_warpPathSpeed = 0.6f;
 
 // GLOBAL: LEGORACERS 0x004b1a74
 const LegoFloat g_warpLaunchSpeed = 700.0f;
 
-// GLOBAL: LEGORACERS 0x004b1aa8
-const LegoFloat g_warpLerpScale = 0.00066666666f;
+// GLOBAL: LEGORACERS 0x004b1a78
+const LegoChar g_dbricksName[] = "dbricks";
+
+// GLOBAL: LEGORACERS 0x004b1a80
+const LegoChar g_dtubeName[] = "dtube";
 
 // FUNCTION: LEGORACERS 0x0044f580 FOLDED
 LegoS32 WarpAction::GetBrickColor()
@@ -172,7 +175,7 @@ void WarpAction::Update(LegoU32 p_elapsedMs)
 	if (m_state == c_stateActive) {
 		GolVec3 position;
 		if (m_hasTarget) {
-			LegoFloat amount = static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs)) * g_warpLerpScale;
+			LegoFloat amount = static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs)) * 0.00066666666f;
 			position.m_x = m_targetPosition.m_x - ((m_targetPosition.m_x - m_startPosition.m_x) * amount);
 			position.m_y = m_targetPosition.m_y - ((m_targetPosition.m_y - m_startPosition.m_y) * amount);
 			position.m_z = m_targetPosition.m_x - ((m_targetPosition.m_z - m_startPosition.m_z) * amount);
@@ -250,7 +253,7 @@ void WarpAction::Draw(GolD3DRenderDevice* p_renderer)
 
 	LegoFloat phase = static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs));
 	phase *= 3.1415927f;
-	phase *= g_warpLerpScale;
+	phase *= 0.00066666666f;
 	phase *= -162.97466f;
 	LegoS32 tableIndex = (0xffffff00 - static_cast<LegoS32>(phase)) & 0x3ff;
 	LegoFloat tableValue = g_cosineTable[tableIndex];
@@ -261,13 +264,13 @@ void WarpAction::Draw(GolD3DRenderDevice* p_renderer)
 	p_renderer->ApplyCamera();
 	racerField->ShowModels();
 
-	GolAnimatedEntity* dbricks = m_manager->m_turbo3Database->FindAnimatedEntity("dbricks");
+	GolAnimatedEntity* dbricks = m_manager->m_turbo3Database->FindAnimatedEntity(g_dbricksName);
 	dbricks->ResetPartIndices();
 	dbricks->SetActiveValue(0.0f);
 	dbricks->SetTextureScrollU(0.0f);
 	dbricks->SetTextureScrollV(0.0f);
 
-	GolAnimatedEntity* dtube = m_manager->m_turbo3Database->FindAnimatedEntity("dtube");
+	GolAnimatedEntity* dtube = m_manager->m_turbo3Database->FindAnimatedEntity(g_dtubeName);
 	dtube->ResetPartIndices();
 	dtube->SetActiveValue(0.0f);
 	dtube->SetTextureScrollU(0.0f);
@@ -301,7 +304,7 @@ void WarpAction::DrawTransparent(GolD3DRenderDevice* p_renderer)
 
 	GolVec3 position;
 	LegoFloat phase = static_cast<LegoFloat>(static_cast<LegoS32>(m_stateTimerMs));
-	phase *= 0.002f;
+	phase /= 500.0f;
 	phase *= 3.1415927f;
 	phase *= -162.97466f;
 	LegoS32 tableIndex = (0xffffff00 - static_cast<LegoS32>(phase)) & 0x3ff;
@@ -469,7 +472,7 @@ void WarpAction::TeleportEntity(GolWorldEntity* p_entity)
 	GolVec3 start = position;
 	GolVec3 end = position;
 	start.m_z += 5.0f;
-	end.m_z -= g_homingProjectileCollisionProbeDepth;
+	end.m_z -= 50.0f;
 
 	GolBoundingVolume::HitTriangle record;
 	m_manager->m_collisionWorld->IntersectSegment(&start, &end, &record, &position, NULL);

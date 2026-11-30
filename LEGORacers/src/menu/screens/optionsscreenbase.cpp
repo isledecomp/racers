@@ -6,6 +6,14 @@
 #include "menu/menudialog.h"
 #include "menu/menugamecontext.h"
 #include "menu/menuscreencreateparams.h"
+#include "silhouettemasks.h"
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c216c
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c2170
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(OptionsScreenBase, 0x51ac)
 
@@ -90,9 +98,9 @@ void OptionsScreenBase::CreateAudioOptionWidgets()
 	CreateSelector(&m_stereoSelector, &m_stereoCarousel, 0xfc, 0x4c);
 
 	LegoFloat musicVolume = m_gameState->GetMusicVolume() * 0.003921569f;
-	m_musicVolumeSlider.SetValue(static_cast<LegoS32>(musicVolume * 20.0f + 0.5f));
+	m_musicVolumeSlider.SetValue(static_cast<LegoS32>(musicVolume / 0.05f + 0.5f));
 	LegoFloat soundVolume = m_gameState->GetSoundVolume() * 0.003921569f;
-	m_soundVolumeSlider.SetValue(static_cast<LegoS32>(soundVolume * 20.0f + 0.5f));
+	m_soundVolumeSlider.SetValue(static_cast<LegoS32>(soundVolume / 0.05f + 0.5f));
 	OnWidgetValueChanged(&m_musicVolumeSlider);
 	OnWidgetValueChanged(&m_soundVolumeSlider);
 
@@ -200,7 +208,7 @@ void OptionsScreenBase::OnIconUnfocused(MenuWidget* p_widget)
 void OptionsScreenBase::OnWidgetValueChanged(MenuWidget* p_widget)
 {
 	if (p_widget == &m_musicVolumeSlider) {
-		LegoFloat volume = m_musicVolumeSlider.GetValue() * 0.05f;
+		LegoFloat volume = m_musicVolumeSlider.GetValue() / 20.0f;
 		m_gameState->SetMusicVolume(static_cast<LegoU8>(volume * 255.0f));
 
 		if (m_context->m_context->m_soundManager) {
@@ -215,7 +223,7 @@ void OptionsScreenBase::OnWidgetValueChanged(MenuWidget* p_widget)
 		}
 	}
 	else if (p_widget == &m_soundVolumeSlider) {
-		LegoFloat volume = m_soundVolumeSlider.GetValue() * 0.05f;
+		LegoFloat volume = m_soundVolumeSlider.GetValue() / 20.0f;
 		m_gameState->SetSoundVolume(static_cast<LegoU8>(volume * 255.0f));
 
 		SoundManager* soundManager = m_context->m_context->m_soundManager;

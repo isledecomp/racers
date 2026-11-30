@@ -11,6 +11,7 @@ targets:
       - reccmp/lego-racers-floats.csv
       - reccmp/lego-racers-directshow.csv
       - reccmp/lego-racers-dxguid.csv
+      - reccmp/lego-racers-race-constants.csv
       - reccmp/lego-racers-function-size.csv
     report:
       icon: assets/legoracers.png

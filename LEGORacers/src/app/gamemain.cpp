@@ -1,5 +1,8 @@
 #include "app/main.h"
 
+// GLOBAL: LEGORACERS 0x004c4a38
+LegoRacers g_racers;
+
 // FUNCTION: LEGORACERS 0x0042f870
 LegoS32 GameMain(LegoS32 p_argc, LegoChar** p_argv)
 {

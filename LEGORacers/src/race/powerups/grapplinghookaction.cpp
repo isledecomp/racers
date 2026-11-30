@@ -6,6 +6,7 @@
 #include "decomp.h"
 #include "menu/runtime/cutsceneparticle.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "race/racesoundsource.h"
 #include "render/golcommondrawstate.h"
 #include "render/gold3drenderdevice.h"
@@ -14,14 +15,11 @@
 #include <float.h>
 #include <math.h>
 
-// GLOBAL: LEGORACERS 0x004b14cc
-const LegoFloat g_unk0x004b14cc = 5.0f;
+// GLOBAL: LEGORACERS 0x004b14d4
+const LegoChar g_hookSmokeParticleName[] = "cannsmk";
 
 // GLOBAL: LEGORACERS 0x004b14dc
 extern const LegoFloat g_hookBillboardDrawDistance = FLT_MAX;
-
-// GLOBAL: LEGORACERS 0x004b1508
-extern const LegoFloat g_hookBillboardSize = 15.0f;
 
 // GLOBAL: LEGORACERS 0x004b14e0
 const LegoFloat g_hookSoundMinDistance = 30.0f;
@@ -41,8 +39,14 @@ const LegoFloat g_hookGravity = -90.1760025f;
 // GLOBAL: LEGORACERS 0x004b14f4
 const LegoFloat g_hookSpeed = 320.0f;
 
+// GLOBAL: LEGORACERS 0x004b14fc
+const LegoChar g_hookRopeMaterialName[] = "tether";
+
 // GLOBAL: LEGORACERS 0x004b1504
 const LegoFloat g_hookSmokeHeightOffset = 4.0f;
+
+// GLOBAL: LEGORACERS 0x004b1508
+extern const LegoFloat g_hookBillboardSize = 15.0f;
 
 // GLOBAL: LEGORACERS 0x004b150c
 const LegoFloat g_hookLaunchHeight = 5.0f;
@@ -109,7 +113,7 @@ void GrapplingHookAction::Initialize(
 	params.m_baseColor = g_hookRopeBaseColor;
 	params.m_secondaryColor = g_hookRopeSecondaryColor;
 	params.m_tertiaryColor = g_hookRopeTertiaryColor;
-	params.m_material = m_owner->GetRenderer()->FindMaterialByName("tether");
+	params.m_material = m_owner->GetRenderer()->FindMaterialByName(g_hookRopeMaterialName);
 	m_projectile.Initialize(&params);
 
 	m_state = c_stateReady;
@@ -415,7 +419,7 @@ void GrapplingHookAction::AdvanceState()
 			scaledDirection.m_y = direction.m_y * 500.0f;
 			scaledDirection.m_z = direction.m_z * 500.0f;
 			GolCameraBase::Add(&position, &scaledDirection, &targetPosition);
-			targetPosition.m_z = g_unk0x004b14cc + targetPosition.m_z;
+			targetPosition.m_z = g_targetHeightOffset + targetPosition.m_z;
 		}
 
 		targetVelocity.m_x = 0.0f;
@@ -430,7 +434,7 @@ void GrapplingHookAction::AdvanceState()
 		m_projectile.ResetRope();
 	}
 
-	m_smokeParticleRef = m_owner->m_cutsceneAnimation->SpawnParticle("cannsmk", NULL, NULL, NULL);
+	m_smokeParticleRef = m_owner->m_cutsceneAnimation->SpawnParticle(g_hookSmokeParticleName, NULL, NULL, NULL);
 	if (m_smokeParticleRef != NULL) {
 		m_ownerRacer->m_physics.m_carEntity->GetPosition(&position);
 		position.m_z += g_hookSmokeHeightOffset;

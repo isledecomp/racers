@@ -312,6 +312,12 @@ LegoBool32 MenuSelectorBase::HandleNavigationKeyUp(InputEventQueue::Event*, unde
 	return TRUE;
 }
 
+// FUNCTION: LEGORACERS 0x004676c0
+inline MenuWidget* MenuIcon::DrawSelf(Rect*, Rect*)
+{
+	return NULL;
+}
+
 // FUNCTION: LEGORACERS 0x004676d0
 MenuSelector::MenuSelector()
 {

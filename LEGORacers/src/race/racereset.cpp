@@ -2,6 +2,7 @@
 
 #include "race/hazardmanager.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "race/raceeventtable.h"
 #include "race/racercollisionworlds.h"
 #include "race/racertriggerlist.h"

@@ -79,6 +79,28 @@ void RaceEventResource::ForceEventStart(Racer* p_racer)
 	}
 }
 
+// FUNCTION: LEGORACERS 0x0045eee0 FOLDED
+void RaceEventResource::ForceEventEnd(Racer* p_racer)
+{
+	LegoU8 flags = m_flags;
+	if (flags & c_flagTriggerOnEnd) {
+		LegoU32 state = m_state;
+		if (state == c_stateIdle || state == c_stateEnded) {
+			OnStartForRacer(p_racer);
+			if (m_flags & c_flagNoEnd) {
+				return;
+			}
+
+			OnEndForRacer(p_racer);
+			return;
+		}
+	}
+
+	if (m_state != c_stateIdle && !(flags & c_flagNoEnd)) {
+		OnEndForRacer(p_racer);
+	}
+}
+
 // FUNCTION: LEGORACERS 0x0045ef40
 RaceEventTable::RaceEventTable()
 {

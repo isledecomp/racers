@@ -17,8 +17,8 @@
 // GLOBAL: LEGORACERS 0x004b0b70
 static const LegoFloat g_linearVelocityThreshold = 9.9999997e-05f;
 
-// GLOBAL: LEGORACERS 0x004b0b90
-extern const LegoFloat g_boxInertiaFactor = 0.083333336f;
+// GLOBAL: LEGORACERS 0x004b0b74
+static const LegoFloat g_angularStepThresholdSq = 0.00060000003f;
 
 // FUNCTION: LEGORACERS 0x00440950
 RacerRigidBody::RacerRigidBody()
@@ -360,7 +360,7 @@ void RacerRigidBody::Update(LegoS32 p_elapsedMs)
 	if (m_torque.m_x == 0.0f && m_torque.m_y == 0.0f && m_torque.m_z == 0.0f) {
 		LegoFloat angularStepLengthSq =
 			angularStepX * angularStepX + angularStepY * angularStepY + angularStepZ * angularStepZ;
-		if (angularStepLengthSq < 0.00060000003f) {
+		if (angularStepLengthSq < g_angularStepThresholdSq) {
 			m_angularVelocity.m_x = 0.0f;
 			m_angularVelocity.m_y = 0.0f;
 			m_angularVelocity.m_z = 0.0f;
@@ -440,17 +440,17 @@ void RacerBoxBody::ComputeInertiaTensor()
 	m_inverseInertiaTensor.m_m[2][0] = 0.0f;
 	m_inverseInertiaTensor.m_m[2][1] = 0.0f;
 
-	LegoFloat xInertia = scaledMass * (zSquared + ySquared) * g_boxInertiaFactor;
+	LegoFloat xInertia = scaledMass * (zSquared + ySquared) * 0.083333336f;
 	m_inertiaTensor.m_m[0][0] = xInertia;
 	LegoFloat yInertia = m_mass;
 	yInertia /= m_sizeY;
 	yInertia *= zSquared + xSquared;
-	yInertia *= g_boxInertiaFactor;
+	yInertia *= 0.083333336f;
 	m_inertiaTensor.m_m[1][1] = yInertia;
 	LegoFloat zInertia = m_mass;
 	zInertia /= m_sizeZ;
 	zInertia *= ySquared + xSquared;
-	zInertia *= g_boxInertiaFactor;
+	zInertia *= 0.083333336f;
 	m_inertiaTensor.m_m[2][2] = zInertia;
 	m_inverseInertiaTensor.m_m[0][0] = 1.0f / xInertia;
 	m_inverseInertiaTensor.m_m[1][1] = 1.0f / yInertia;

@@ -1,6 +1,7 @@
 #include "race/powerups/weaponactionbase.h"
 
 #include "race/powerups/powerupprojectile.h"
+#include "race/raceconstants.h"
 
 // FUNCTION: LEGORACERS 0x0045bbe0
 WeaponActionBase::WeaponActionBase()

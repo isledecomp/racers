@@ -11,23 +11,26 @@ DECOMP_SIZE_ASSERT(GolBinParser, 0x650)
 
 // GLOBAL: GOLDP 0x10065b54
 // GLOBAL: LEGORACERS 0x004c706c
-extern const FloatConstant g_floatConst4096(4096.0f);
+extern const FloatConstant g_k4096(4096.0f);
 
 // GLOBAL: GOLDP 0x10065b58
 // GLOBAL: LEGORACERS 0x004c7070
-const LegoFloat g_dequantize4096 = 1.0f / g_floatConst4096.m_value;
+const LegoFloat g_dequant4096 = 1.0f / g_k4096.m_value;
 
 // GLOBAL: GOLDP 0x10065b5c
 // GLOBAL: LEGORACERS 0x004c7074
-extern const FloatConstant g_floatConst32(32.0f);
+extern const FloatConstant g_k32(32.0f);
 
 // GLOBAL: GOLDP 0x10065b60
 // GLOBAL: LEGORACERS 0x004c7078
-const LegoFloat g_dequantize32 = 1.0f / g_floatConst32.m_value;
+const LegoFloat g_dequant32 = 1.0f / g_k32.m_value;
+
+// GLOBAL: LEGORACERS 0x004be04c
+// $S12
 
 // GLOBAL: GOLDP 0x10065b64
 // GLOBAL: LEGORACERS 0x004c707c
-const LegoFloat g_dequantize127 = 1.0f / g_floatConst127;
+const LegoFloat g_dequant127 = 1.0f / g_floatConst127;
 
 // GLOBAL: GOLDP 0x1005f030
 // GLOBAL: LEGORACERS 0x004c182c
@@ -37,6 +40,12 @@ const LegoChar* g_fileFormatStr = "file %s\n";
 // GLOBAL: LEGORACERS 0x004b0df8
 const GolFileParser::ParserTokenType g_binParserBracketSequence[] =
 	{GolFileParser::e_leftBracket, GolFileParser::e_int, GolFileParser::e_rightBracket, GolFileParser::e_rightBracket};
+
+// Both originals keep 127.0f in this object, right after the bracket sequence. It is defined
+// after g_dequant127 so that 1.0f / 127.0f stays a dynamic initializer (.bss), as in both.
+// GLOBAL: GOLDP 0x10057808
+// GLOBAL: LEGORACERS 0x004b0e08
+const LegoFloat g_floatConst127 = 127.0f;
 
 // FUNCTION: GOLDP 0x1002fff0
 // FUNCTION: LEGORACERS 0x0044a7e0
@@ -356,7 +365,7 @@ GolFileParser::ParserTokenType GolBinParser::GetNextToken()
 				return e_syntaxerror;
 			}
 
-			m_lastFloat = g_dequantize4096 * (LegoS16) (m_readBuffer[0] + ((m_readBuffer[1] << 8)));
+			m_lastFloat = g_dequant4096 * (LegoS16) (m_readBuffer[0] + ((m_readBuffer[1] << 8)));
 			m_currentToken = e_float;
 			return (GolFileParser::ParserTokenType) m_currentToken;
 
@@ -365,7 +374,7 @@ GolFileParser::ParserTokenType GolBinParser::GetNextToken()
 				return e_syntaxerror;
 			}
 
-			m_lastFloat = g_dequantize32 * (LegoS16) (m_readBuffer[0] + ((m_readBuffer[1] << 8)));
+			m_lastFloat = g_dequant32 * (LegoS16) (m_readBuffer[0] + ((m_readBuffer[1] << 8)));
 			m_currentToken = e_float;
 			return (GolFileParser::ParserTokenType) m_currentToken;
 
@@ -383,7 +392,7 @@ GolFileParser::ParserTokenType GolBinParser::GetNextToken()
 				return e_syntaxerror;
 			}
 
-			m_lastFloat = g_dequantize127 * (LegoU8) (m_readBuffer[0]);
+			m_lastFloat = g_dequant127 * (LegoU8) (m_readBuffer[0]);
 			m_currentToken = e_float;
 			return (GolFileParser::ParserTokenType) m_currentToken;
 

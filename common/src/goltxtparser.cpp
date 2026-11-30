@@ -8,6 +8,10 @@ DECOMP_SIZE_ASSERT(GolTxtParser, 0x1fc)
 
 #include <stdio.h>
 
+// GLOBAL: GOLDP 0x1005efec
+// GLOBAL: LEGORACERS 0x004c17ec
+const LegoChar* g_fileLineFormatStr = "file %s\non line %d\n";
+
 // FUNCTION: GOLDP 0x1002fa20
 // FUNCTION: LEGORACERS 0x0044a1d0
 const LegoChar* GolTxtParser::GetSuffix()

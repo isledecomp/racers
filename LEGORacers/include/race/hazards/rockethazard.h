@@ -16,6 +16,18 @@ class SpatialSoundInstance;
 struct CutsceneParticleRef;
 struct SoundVector;
 
+// GLOBAL: LEGORACERS 0x004b4548
+const LegoFloat g_rocketInactiveModelDistance = -1.0f;
+
+// GLOBAL: LEGORACERS 0x004b454c
+const LegoChar g_mmrocofName[] = "mmrocof";
+
+// GLOBAL: LEGORACERS 0x004b4554
+const LegoChar g_mmroconName[] = "mmrocon";
+
+// GLOBAL: LEGORACERS 0x004b455c
+const LegoChar g_mmroccName[] = "mmrocc";
+
 // VTABLE: LEGORACERS 0x004b456c
 // SIZE 0x5c
 class RocketHazard : public Hazard {

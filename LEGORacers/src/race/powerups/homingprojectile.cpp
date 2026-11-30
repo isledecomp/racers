@@ -2,15 +2,13 @@
 
 #include "decomp.h"
 #include "golmath.h"
+#include "race/raceconstants.h"
 #include "race/triggerworld.h"
 
 #include <float.h>
 #include <math.h>
 
 DECOMP_SIZE_ASSERT(HomingProjectile, 0xf8)
-
-// GLOBAL: LEGORACERS 0x004b0224
-extern const LegoFloat g_homingProjectileTargetHeightOffset = 5.0f;
 
 // GLOBAL: LEGORACERS 0x004b022c
 extern const LegoFloat g_homingProjectileTargetSnapDistanceSquared = 3600.0f;
@@ -32,9 +30,6 @@ const LegoFloat g_homingProjectileOscillationGrowth = 6.0f;
 
 // GLOBAL: LEGORACERS 0x004b0244
 const LegoFloat g_homingProjectilePathDistanceLimitSquared = 90000.0f;
-
-// GLOBAL: LEGORACERS 0x004b0268
-extern const LegoFloat g_homingProjectileCollisionProbeDepth = 50.0f;
 
 inline void SubtractVectors(const GolVec3& p_left, const GolVec3& p_right, GolVec3* p_dest)
 {
@@ -177,7 +172,7 @@ void HomingProjectile::UpdateTargeting(
 			start = point;
 			end = point;
 			start.m_z += 5.0f;
-			end.m_z -= g_homingProjectileCollisionProbeDepth;
+			end.m_z -= 50.0f;
 
 			GolBoundingVolume::HitTriangle record;
 			if (m_collisionWorld->IntersectSegmentAndFireEvents(&start, &end, &record, &point)) {
@@ -251,7 +246,7 @@ LegoS32 HomingProjectile::Update(LegoU32 p_elapsedMs)
 	Racer* target = m_targetRacer;
 	if (target != NULL) {
 		target->m_visuals.m_carEntity->GetPosition(&m_targetPosition);
-		m_targetPosition.m_z += g_homingProjectileTargetHeightOffset;
+		m_targetPosition.m_z += g_targetHeightOffset;
 		SubtractVectors(m_targetPosition, m_position, &m_direction);
 		targetDistanceSquared = DotVectors(m_direction, m_direction);
 	}

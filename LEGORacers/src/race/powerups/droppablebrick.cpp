@@ -2,11 +2,9 @@
 
 #include "golboundingvolume.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 
 DECOMP_SIZE_ASSERT(DroppableBrick, 0x68)
-
-// GLOBAL: LEGORACERS 0x004b1480
-extern const LegoFloat g_brickGroundOffset = 5.0f;
 
 // GLOBAL: LEGORACERS 0x004b1488
 extern const LegoFloat g_brickProbeRange = 25.0f;
@@ -70,6 +68,6 @@ LegoS32 DroppableBrick::SnapToGround(GolVec3* p_position)
 	end.m_z = p_position->m_z - g_brickProbeRange;
 
 	LegoS32 result = m_manager->m_collisionWorld->IntersectSegment(&start, &end, &record, p_position, NULL);
-	p_position->m_z = p_position->m_z + g_brickGroundOffset;
+	p_position->m_z = p_position->m_z + g_targetHeightOffset;
 	return result;
 }

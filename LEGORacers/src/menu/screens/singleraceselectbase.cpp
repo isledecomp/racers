@@ -6,9 +6,20 @@
 #include "menu/menugamecontext.h"
 #include "menu/menuscreencreateparams.h"
 #include "menu/widgets/visualstatecolor.h"
+#include "silhouettemasks.h"
 #include "world/golworlddatabase.h"
 
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c2270
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c2274
+// g_silhouetteFlattenMask
+
 DECOMP_SIZE_ASSERT(SingleRaceSelectBase, 0x1908)
+
+// GLOBAL: LEGORACERS 0x004b3ef8
+const LegoChar g_guy1Name[] = "guy1";
 
 // GLOBAL: LEGORACERS 0x004c2278
 static VisualStateColor g_singleRaceVisualStates[] = {
@@ -140,7 +151,7 @@ void SingleRaceSelectBase::SetPreviewDriver(const LegoChar* p_name)
 
 		GolWorldDatabase* worldDatabase = m_sceneWidget.m_definition.GetWorldDatabase(i);
 		if (!modelEntity && worldDatabase->GetAnimatedEntityEntries()) {
-			modelEntity = worldDatabase->GetAnimatedEntityByName("guy1");
+			modelEntity = worldDatabase->GetAnimatedEntityByName(g_guy1Name);
 		}
 
 		i++;

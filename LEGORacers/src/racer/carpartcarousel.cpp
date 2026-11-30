@@ -9,9 +9,17 @@
 #include "model/carpartset.h"
 #include "model/legopiecelibrary.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 
 #include <float.h>
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c21ac
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c21b0
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(CarPartCarousel, 0x154)
 DECOMP_SIZE_ASSERT(CarPartCarousel::CreateParams, 0x84)

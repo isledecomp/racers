@@ -9,9 +9,17 @@
 #include "model/gdbpartlibrary.h"
 #include "racer/driverpartcatalog.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 #include "world/golworlddatabase.h"
 
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c23b4
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c23b8
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(DriverHeadBuilder, 0x50)
 DECOMP_SIZE_ASSERT(DriverHeadBuilder::LoadParams, 0x18)

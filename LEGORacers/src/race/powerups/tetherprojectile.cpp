@@ -1,6 +1,7 @@
 #include "race/powerups/tetherprojectile.h"
 
 #include "decomp.h"
+#include "race/raceconstants.h"
 #include "race/triggerworld.h"
 #include "render/golcommondrawstate.h"
 

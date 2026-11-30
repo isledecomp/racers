@@ -15,7 +15,6 @@
 #include <string.h>
 
 extern LegoFloat g_arcCosineTable[1024];
-extern LegoU32 g_defaultPowerslideFactorBits;
 extern const LegoFloat g_maxTurnRadius;
 extern const LegoFloat g_minTurnRadius;
 extern const LegoFloat g_physicsSoundMaxDistance;
@@ -25,38 +24,110 @@ extern const LegoS32 g_wheelDiagonalIndices[];
 extern const LegoS32 g_wheelLengthwiseIndices[];
 extern const LegoS32 g_wheelSidewaysIndices[];
 
+// GLOBAL: LEGORACERS 0x004befec
+LegoU16 g_randomTable[1024] = {
+	0x256, 0x200, 0x331, 0x81,  0x197, 0x3A,  0x3D1, 0x2FD, 0x252, 0x1B6, 0x396, 0x141, 0xC,   0x333, 0x253, 0x1A5,
+	0x24B, 0x277, 0x1CB, 0x1B3, 0x3,   0x3EF, 0xC5,  0xE5,  0x351, 0x396, 0x5E,  0xAF,  0x16B, 0x117, 0x3A3, 0x1C0,
+	0x2D8, 0x336, 0x15F, 0x286, 0x3DC, 0x26C, 0x32,  0x2F0, 0x137, 0x2D1, 0xE3,  0x177, 0x10F, 0x140, 0x2F7, 0x15F,
+	0x2A,  0x3B5, 0x383, 0x23A, 0x360, 0xF9,  0x23E, 0xAF,  0x150, 0x382, 0xDA,  0x79,  0x53,  0x394, 0x95,  0x3B2,
+	0xAE,  0xAD,  0x20B, 0x352, 0x30C, 0x220, 0x34E, 0xF3,  0x32B, 0x300, 0x38,  0x1D7, 0x2D5, 0x13F, 0x100, 0x32B,
+	0x112, 0x17,  0x30C, 0x38D, 0x19C, 0x1A9, 0x6,   0x1CD, 0x93,  0x3E5, 0x332, 0xF0,  0x272, 0xA9,  0xFF,  0x17B,
+	0x42,  0x12D, 0xDC,  0x3EE, 0xD,   0x9E,  0x14C, 0x8E,  0x196, 0x209, 0x23D, 0x67,  0x347, 0x17B, 0x196, 0x392,
+	0x36B, 0x67,  0x20F, 0xB4,  0x19D, 0x147, 0x45,  0x1C7, 0x80,  0x286, 0x20E, 0x21D, 0x3B1, 0x9E,  0x9,   0x1A1,
+	0x1FA, 0x37E, 0x17A, 0x161, 0x3C9, 0x32E, 0x255, 0x149, 0x1E0, 0x3B5, 0x399, 0x331, 0x4D,  0x3B,  0x1DF, 0x31B,
+	0x19D, 0x16B, 0x233, 0xB5,  0x24D, 0x31B, 0x122, 0x226, 0x81,  0x12F, 0x14,  0x6,   0x3F8, 0x3BA, 0xDD,  0x2AE,
+	0x240, 0x267, 0x38E, 0xB3,  0x326, 0x318, 0x291, 0x2AD, 0x171, 0x3CC, 0xF5,  0x3D,  0x3D0, 0x3C6, 0x306, 0x24E,
+	0x210, 0x3EC, 0x121, 0x29A, 0x292, 0x26D, 0xC6,  0x70,  0x3FD, 0x1A6, 0x3EF, 0x2B5, 0x330, 0x247, 0x2A0, 0x32A,
+	0x17B, 0xB1,  0x2C0, 0x2EC, 0x30E, 0x1A3, 0x227, 0x41,  0x1B1, 0x216, 0x2F8, 0x191, 0x3B6, 0x265, 0x231, 0x1B3,
+	0x32C, 0xB1,  0x80,  0x16B, 0x156, 0x284, 0x159, 0x230, 0x25C, 0x1B4, 0x45,  0x232, 0x13F, 0x8B,  0x7D,  0x19B,
+	0x12,  0x124, 0x2B7, 0x115, 0x68,  0x18,  0x140, 0x18D, 0x9,   0x25B, 0x24B, 0x137, 0x1E9, 0x260, 0x89,  0x1D3,
+	0x35A, 0x84,  0x1F9, 0x2E,  0x180, 0x2A9, 0x102, 0xEB,  0x305, 0x321, 0x3BF, 0x283, 0x20F, 0x2CF, 0x19A, 0x8B,
+	0x26F, 0x288, 0x31C, 0x36,  0x1C,  0x3BF, 0x3,   0x21A, 0x1DF, 0x62,  0x395, 0x137, 0x4F,  0x1FF, 0x335, 0x335,
+	0x100, 0x2B,  0x334, 0x1ED, 0x1F8, 0x224, 0x1E9, 0x22B, 0x162, 0x3B5, 0x104, 0x3B2, 0x187, 0x15A, 0x11F, 0x281,
+	0xF9,  0x3A5, 0x396, 0x155, 0x311, 0x1E0, 0x299, 0x16F, 0x9C,  0x3F4, 0x37F, 0x397, 0xD2,  0x38A, 0x35D, 0x261,
+	0x288, 0x6F,  0x1D8, 0x1AF, 0x1A6, 0x3D,  0x237, 0x377, 0xDA,  0x138, 0x2BD, 0x1C7, 0x38E, 0x76,  0x235, 0x206,
+	0x18,  0x343, 0x3CE, 0x17C, 0x231, 0x3C3, 0x129, 0x315, 0x1A9, 0xD9,  0x2B1, 0x261, 0x159, 0x148, 0x22B, 0x3E0,
+	0x258, 0x218, 0x38D, 0x27D, 0x372, 0x3C,  0x14,  0x258, 0xD5,  0x171, 0x391, 0xC8,  0xE,   0x69,  0x4,   0x1A1,
+	0x34,  0x29,  0x36B, 0x1B2, 0x263, 0x2B0, 0x3DC, 0x292, 0x26C, 0x2D9, 0x1D2, 0x39D, 0x3CB, 0x182, 0xC5,  0x39,
+	0x2DA, 0x1EE, 0x1FD, 0x35E, 0x244, 0x168, 0x1A7, 0x55,  0xBB,  0x229, 0x229, 0xBF,  0x2EE, 0x17C, 0x1B3, 0x3DA,
+	0x1B5, 0x120, 0x216, 0x300, 0x8F,  0x3EE, 0x2DA, 0x370, 0x4F,  0x1BB, 0x18A, 0x151, 0x212, 0x280, 0x53,  0x3F4,
+	0x274, 0xB9,  0x2CE, 0x35A, 0x104, 0x30A, 0x119, 0x2F6, 0x3F5, 0x128, 0x12C, 0x1B3, 0x16,  0x3F7, 0x26A, 0x339,
+	0x104, 0xF0,  0x377, 0x26C, 0x19D, 0xC6,  0x24A, 0x136, 0xB9,  0x149, 0x283, 0x187, 0x215, 0x28A, 0x1FE, 0x39A,
+	0x390, 0x340, 0x3A8, 0x179, 0x29A, 0x6A,  0x91,  0x3C3, 0x1E9, 0x36,  0x343, 0x3AD, 0x36D, 0x22,  0x153, 0x247,
+	0x287, 0x261, 0x335, 0x101, 0x276, 0x280, 0x254, 0x36D, 0x112, 0x149, 0x162, 0x246, 0x1BC, 0x3E8, 0x2ED, 0x3B2,
+	0x95,  0x24C, 0x234, 0xC4,  0x1EE, 0xD0,  0x238, 0x45,  0x200, 0x11B, 0x316, 0x2B4, 0xDD,  0x244, 0x193, 0x38B,
+	0x2A7, 0x3A,  0xF9,  0x3C4, 0x0,   0x264, 0x322, 0x19C, 0x2C1, 0x184, 0x2D2, 0x197, 0x2EF, 0xE1,  0x4A,  0xC4,
+	0x3EB, 0x2A5, 0x19,  0x42,  0x1E8, 0x384, 0x36,  0x203, 0x3A2, 0x19E, 0x34C, 0x2D0, 0x4E,  0x2A7, 0x255, 0x18D,
+	0x1CC, 0x145, 0x6A,  0x3BF, 0x324, 0x1B9, 0xD9,  0x34B, 0x330, 0x1C2, 0x379, 0x180, 0x396, 0x3BE, 0x33A, 0x358,
+	0x3FA, 0x113, 0x300, 0x2FB, 0x171, 0x3CD, 0xB2,  0x285, 0x238, 0x389, 0x28D, 0x9,   0x1A6, 0x191, 0x2BF, 0x2D6,
+	0x5F,  0x48,  0x131, 0x1F9, 0xCB,  0x1C9, 0x3A4, 0x3,   0x3C6, 0x1CB, 0x3FF, 0xC,   0x199, 0x2C8, 0xE7,  0x3F7,
+	0x329, 0x25E, 0x91,  0x3F8, 0x36F, 0xF5,  0x1D4, 0x354, 0x128, 0xA2,  0x383, 0x268, 0xCE,  0x34B, 0x1F9, 0x1ED,
+	0x2C6, 0xC,   0x2F5, 0x37A, 0x1DB, 0x3DA, 0x3A9, 0x34A, 0x1EB, 0x166, 0x10D, 0x340, 0x2E0, 0x44,  0x279, 0x328,
+	0x3E2, 0x34D, 0x273, 0x240, 0x2CC, 0x242, 0x1C6, 0x1F7, 0x3DC, 0x2B2, 0xD4,  0x1F4, 0x1AE, 0x1D,  0x32C, 0x15A,
+	0x16B, 0x359, 0x15F, 0x14B, 0x33E, 0x135, 0x110, 0xAB,  0x307, 0x5D,  0x34B, 0x126, 0x154, 0x27D, 0x118, 0x174,
+	0x8D,  0xA9,  0x24F, 0xDB,  0x26E, 0x2FD, 0x2AD, 0x3F6, 0x1BA, 0x380, 0x128, 0x2B6, 0x2E,  0x4E,  0x180, 0x3A6,
+	0xB4,  0xF7,  0x17,  0x73,  0x1DA, 0x322, 0x2,   0x3AB, 0x82,  0x276, 0x360, 0x3C5, 0x2DB, 0x3BA, 0x1EA, 0x362,
+	0x390, 0x33A, 0x1CC, 0x2D2, 0x13F, 0x26D, 0x2B4, 0x2DA, 0x22C, 0xD6,  0x328, 0xB4,  0x37,  0x28,  0x1C,  0x358,
+	0x10B, 0x3AD, 0x2C4, 0x1FA, 0x299, 0x2E8, 0xA7,  0x3D4, 0x3C5, 0x37A, 0x1F5, 0x125, 0x15E, 0x242, 0x21A, 0x17A,
+	0x354, 0x3C8, 0x293, 0x32C, 0x225, 0x3DC, 0x0,   0x2A,  0x99,  0x7A,  0x17B, 0x3F8, 0x1AF, 0x3F1, 0x229, 0x2F8,
+	0x2D7, 0x244, 0x10E, 0x2E9, 0x261, 0x1D1, 0x326, 0xAD,  0x236, 0x330, 0x3B1, 0x34F, 0x2C6, 0x5E,  0x2CE, 0x44,
+	0x241, 0x31B, 0x24B, 0xF1,  0xA,   0x290, 0xBC,  0x16E, 0x69,  0x35,  0x2CA, 0x8A,  0x80,  0x3F2, 0x2CE, 0x10F,
+	0x280, 0x385, 0x29F, 0x47,  0x21C, 0x123, 0x3A7, 0x1BE, 0x13E, 0x162, 0x13D, 0x4A,  0xF9,  0x56,  0x12F, 0x49,
+	0x2C0, 0x1FA, 0x29D, 0x32A, 0x1D5, 0x1D2, 0x30E, 0x2F,  0x103, 0x1CF, 0x1BD, 0x270, 0x90,  0x73,  0x134, 0x24,
+	0x6E,  0x235, 0x31C, 0x31C, 0x2B1, 0x227, 0x254, 0x290, 0x246, 0x1D6, 0x340, 0x21E, 0x1E1, 0x72,  0x264, 0x210,
+	0x337, 0x12F, 0x131, 0xDE,  0x26E, 0xEA,  0x11E, 0x1F3, 0x1D1, 0x310, 0xFB,  0x1B4, 0x1C9, 0x1BC, 0x82,  0x2BF,
+	0x108, 0x11F, 0x230, 0x70,  0x108, 0x225, 0x353, 0x2AA, 0x2B4, 0x55,  0x263, 0x2D4, 0x365, 0x2FA, 0x395, 0x221,
+	0x20F, 0x180, 0x3AE, 0x115, 0xBD,  0x320, 0x115, 0x45,  0x23A, 0x1C0, 0x32D, 0x25E, 0x11,  0x14,  0x3E1, 0x368,
+	0xB8,  0x30A, 0x381, 0x14C, 0x209, 0x265, 0x2CC, 0x194, 0x3F1, 0xA7,  0x34E, 0x73,  0x36C, 0x235, 0x1EC, 0x105,
+	0x1B1, 0x3B6, 0x3BD, 0x2D7, 0x3A9, 0x3BC, 0x11B, 0xAA,  0x1A6, 0x3A6, 0x2FA, 0x74,  0x352, 0x3C5, 0x279, 0xA8,
+	0x3E6, 0x2BD, 0x2B7, 0x2B7, 0x29C, 0x2E,  0xE8,  0x2D7, 0x366, 0x294, 0x2A8, 0x103, 0x3E0, 0x6C,  0x28E, 0x343,
+	0x83,  0x99,  0x305, 0x12D, 0x21C, 0x205, 0x357, 0xAC,  0x37D, 0x28B, 0x30B, 0x0,   0x373, 0x115, 0x371, 0x106,
+	0x2F8, 0x301, 0x37B, 0x1BA, 0x3A9, 0xCA,  0x1CE, 0x1FA, 0x27A, 0x1E4, 0x119, 0x28D, 0x2A8, 0x3E7, 0x2A6, 0x163,
+	0xEF,  0xF0,  0x32F, 0x31E, 0x2FE, 0x144, 0x1F2, 0x1D2, 0x328, 0x37,  0x207, 0x109, 0x5C,  0x4D,  0x1F2, 0x30B,
+	0x257, 0x29E, 0x175, 0x35C, 0x218, 0x17F, 0x1A8, 0x285, 0x294, 0x25E, 0x34B, 0x317, 0x1AC, 0x2EE, 0x35A, 0x3EE,
+	0x15C, 0x185, 0x1E2, 0x3B3, 0x135, 0xC2,  0x314, 0x1A4, 0xD,   0x272, 0x297, 0x398, 0x1F5, 0x1B4, 0x123, 0x13D,
+	0x26B, 0x5C,  0x4C,  0xA5,  0x2D1, 0x396, 0x9B,  0x1,   0x11E, 0x3CC, 0x1E3, 0xAC,  0x2D4, 0x3C9, 0x1D2, 0x36B,
+	0x32,  0x31E, 0xC7,  0x1F3, 0x3AA, 0x3C4, 0xE3,  0x1AB, 0x195, 0x304, 0x363, 0x3B4, 0x26,  0x194, 0x2D,  0x227,
+	0x39C, 0x303, 0x3A8, 0x29D, 0x2BC, 0x56,  0x2D1, 0x1F5, 0x37F, 0x1F4, 0x18C, 0x151, 0x8,   0xBF,  0x337, 0x62,
+	0x3D8, 0x284, 0x185, 0xE6,  0x145, 0x195, 0x18A, 0x36E, 0x328, 0x3B4, 0x312, 0x165, 0x2D7, 0x33,  0x237, 0x4E
+};
+
 // GLOBAL: LEGORACERS 0x004c6bf8
 RacerPhysics::SavedWheelState g_carBodySavedWheels[4];
 
 // GLOBAL: LEGORACERS 0x004c6db8
-GolBoundingVolume::HitTriangle g_carBodyHitTriangle;
+GolBoundingVolume::HitTriangle g_carBodyHitTriangle = {0};
 
 // GLOBAL: LEGORACERS 0x004c6df0
-RacerPhysics::SavedBodyPoints g_carBodySavedPoints;
+RacerPhysics::SavedBodyPoints g_carBodySavedPoints = {0};
 
 // GLOBAL: LEGORACERS 0x004c6e30
-GolVec3 g_carBodyRayEndsLocal[4];
+GolVec3 g_carBodyRayEndsLocal[4] = {0};
 
 // GLOBAL: LEGORACERS 0x004c6e60
-GolVec3 g_carBodyRayStartsLocal[4];
+GolVec3 g_carBodyRayStartsLocal[4] = {0};
 
 // GLOBAL: LEGORACERS 0x004c6e90
-GolVec3 g_carBodySavedAngularMomentum;
+GolVec3 g_carBodySavedAngularMomentum = {0};
 
 // GLOBAL: LEGORACERS 0x004c6e9c
-LegoFloat g_carBodySavedSlideLift;
+LegoFloat g_carBodySavedSlideLift = 0.0f;
 
 // GLOBAL: LEGORACERS 0x004c6ea0
-LegoFloat g_carBodySavedSlideBankAngle;
+LegoFloat g_carBodySavedSlideBankAngle = 0.0f;
 
 // GLOBAL: LEGORACERS 0x004c6ea8
-GolVec3 g_carBodyContactForce;
+GolVec3 g_carBodyContactForce = {0};
 
+// A float array, not a GolMatrix3: the original's copy is only 4-aligned (0x4c6eb4).
 // GLOBAL: LEGORACERS 0x004c6eb4
-GolMatrix3 g_carBodySavedInverseInertia;
+LegoFloat g_carBodySavedInverseInertia[3][3] = {0};
 
 // GLOBAL: LEGORACERS 0x004c6ed8
-GolVec3 g_carBodySavedAngularVelocity;
+GolVec3 g_carBodySavedAngularVelocity = {0};
+
+// GLOBAL: LEGORACERS 0x004c6ee4
+LegoU32 g_randomTableIndex = 0;
 
 extern LegoFloat g_cosineTable[1024];
 
@@ -93,6 +164,9 @@ extern const LegoFloat g_physicsSoundMinDistance = 30.0f;
 // GLOBAL: LEGORACERS 0x004b0cdc
 extern const LegoFloat g_physicsSoundMaxDistance = 300.0f;
 
+// GLOBAL: LEGORACERS 0x004b0ce0
+const LegoFloat g_wheelAverageScale = 0.25f;
+
 // GLOBAL: LEGORACERS 0x004b0ce4
 extern const LegoFloat g_carGravity = 39.0f;
 
@@ -126,8 +200,17 @@ extern const LegoFloat g_wallHorizontalDamping = 0.30000001f;
 // GLOBAL: LEGORACERS 0x004b0d0c
 extern const LegoFloat g_wallVerticalDamping = 0.15000001f;
 
+// GLOBAL: LEGORACERS 0x004b0d10
+const LegoFloat g_gravityForceScale = 4.0f;
+
 // GLOBAL: LEGORACERS 0x004b0d14
 extern const LegoFloat g_wallResponseScale = 0.0040000002f;
+
+// GLOBAL: LEGORACERS 0x004b0d18
+const LegoFloat g_slowSpeedThreshold = 0.03f;
+
+// GLOBAL: LEGORACERS 0x004b0d1c
+const LegoFloat g_minMovingSpeed = 0.00050000002f;
 
 // GLOBAL: LEGORACERS 0x004b0d20
 extern const LegoFloat g_defaultSlideLiftTarget = 6.0f;
@@ -162,11 +245,20 @@ extern const LegoS32 g_wheelLengthwiseIndices[] = {2, 3, 0, 1};
 // GLOBAL: LEGORACERS 0x004b0d60
 extern const LegoS32 g_wheelSidewaysIndices[] = {1, 0, 3, 2};
 
+// GLOBAL: LEGORACERS 0x004b0d70
+const LegoFloat g_facingAlignedDot = 0.98000002f;
+
+// GLOBAL: LEGORACERS 0x004b0d74
+const LegoFloat g_facingTurnRateScale = 0.0025f;
+
 // GLOBAL: LEGORACERS 0x004b0d78
 static const LegoFloat g_maxVisualBankAngle = 0.5f;
 
+// GLOBAL: LEGORACERS 0x004b0d7c
+const LegoFloat g_visualBankRate = 0.0020000001f;
+
 // GLOBAL: LEGORACERS 0x004b0d80
-LegoU32 g_defaultPowerslideFactorBits = 0x3e4ccccd;
+const LegoFloat g_defaultPowerslideFactor = 0.2f;
 
 // GLOBAL: LEGORACERS 0x004b0d84
 extern const LegoFloat g_wallMaxRiseSpeed = 0.30000001f;
@@ -266,7 +358,7 @@ void RacerCarBody::Reset()
 	m_slideBankTarget = 0;
 	m_slideBankAngle = 0;
 	m_visualBankAngle = 0;
-	m_powerslideFactorBits = g_defaultPowerslideFactorBits;
+	m_powerslideFactor = g_defaultPowerslideFactor;
 	m_spinOutMs = 0;
 	SetMaxSpeed(g_defaultMaxSpeed);
 	m_gripScale = 1.0f;
@@ -561,13 +653,13 @@ void RacerCarBody::UpdateVisualBank(LegoS32 p_elapsedMs)
 	}
 
 	if (targetAngle < m_visualBankAngle) {
-		m_visualBankAngle -= static_cast<LegoFloat>(p_elapsedMs) * 0.0020000001f;
+		m_visualBankAngle -= static_cast<LegoFloat>(p_elapsedMs) * g_visualBankRate;
 		if (m_visualBankAngle < targetAngle) {
 			m_visualBankAngle = targetAngle;
 		}
 	}
 	else if (targetAngle > m_visualBankAngle) {
-		m_visualBankAngle += static_cast<LegoFloat>(p_elapsedMs) * 0.0020000001f;
+		m_visualBankAngle += static_cast<LegoFloat>(p_elapsedMs) * g_visualBankRate;
 		if (m_visualBankAngle > targetAngle) {
 			m_visualBankAngle = targetAngle;
 		}
@@ -630,7 +722,7 @@ void RacerCarBody::AccumulateForces()
 
 	if (m_contactCount == 0) {
 		force.Clear();
-		force.m_z = GOL_MUL(m_gravityForce, 4.0f);
+		force.m_z = GOL_MUL(m_gravityForce, g_gravityForceScale);
 		AddForce(&force);
 
 		LegoFloat scale = m_thrust * m_massScale;
@@ -786,9 +878,9 @@ void RacerCarBody::AccumulateForces()
 					}
 				}
 				else {
-					if (m_forwardSpeed < 0.03f && m_forwardSpeed > 0.00050000002f) {
+					if (m_forwardSpeed < g_slowSpeedThreshold && m_forwardSpeed > g_minMovingSpeed) {
 						LegoFloat turnRadius = m_turnRadius;
-						scale = 0.03f / turnRadius;
+						scale = g_slowSpeedThreshold / turnRadius;
 					}
 					else {
 						scale = m_forwardSpeed / m_turnRadius;
@@ -826,7 +918,7 @@ void RacerCarBody::AccumulateForces()
 		}
 
 		LegoFloat scale = m_massScale;
-		scale *= 0.25f;
+		scale *= g_wheelAverageScale;
 		force.m_x = sumX * scale;
 		force.m_y = sumY;
 		force.m_y *= scale;
@@ -842,7 +934,7 @@ void RacerCarBody::AccumulateForces()
 			drag += entry->m_rollingResistance;
 			entry++;
 		}
-		drag *= 0.25f;
+		drag *= g_wheelAverageScale;
 	}
 	drag += m_dragCoefficient;
 	drag *= m_speed;
@@ -1639,7 +1731,7 @@ void RacerCarBody::UpdateFacingDirection(LegoU32 p_elapsedMs)
 	direction.m_y = m_physicsEntity.GetOrientation().m_rows[0].m_y;
 	direction.m_z = m_physicsEntity.GetOrientation().m_rows[0].m_z;
 
-	if (!m_contactCount || m_forwardSpeed < 0.03f) {
+	if (!m_contactCount || m_forwardSpeed < g_slowSpeedThreshold) {
 		RotateFacingToward(p_elapsedMs, &direction);
 		return;
 	}
@@ -1748,7 +1840,7 @@ void RacerCarBody::RotateFacingToward(LegoS32 p_elapsedMs, GolVec3* p_target)
 	value *= current->m_x;
 	dot += value;
 
-	if (dot > 0.98000002f) {
+	if (dot > g_facingAlignedDot) {
 		current->m_x = target->m_x;
 		current->m_y = target->m_y;
 		current->m_z = target->m_z;
@@ -1756,7 +1848,7 @@ void RacerCarBody::RotateFacingToward(LegoS32 p_elapsedMs, GolVec3* p_target)
 	}
 
 	LegoFloat maxStep = static_cast<LegoFloat>(p_elapsedMs);
-	maxStep *= 0.0025f;
+	maxStep *= g_facingTurnRateScale;
 	LegoS32 tableIndex = static_cast<LegoS32>((dot + 1.0f) * -511.5f);
 	LegoFloat angle = *(g_arcCosineTable - tableIndex);
 	if (maxStep > angle) {
@@ -1857,31 +1949,32 @@ void RacerCarBody::UpdateVelocityStats()
 // FUNCTION: LEGORACERS 0x004474c0
 void RacerCarBody::SaveState()
 {
-	GolOrientedEntity* entity = &m_physicsEntity;
-	entity->GetPosition(&m_savedPosition);
+	RacerCarBody* self = this;
+	GolOrientedEntity* entity = &self->m_physicsEntity;
+	entity->GetPosition(&self->m_savedPosition);
 
-	m_savedVelocity = m_velocity;
+	self->m_savedVelocity = self->m_velocity;
 
-	entity->CopyOrientation(&m_savedOrientation);
+	entity->CopyOrientation(&self->m_savedOrientation);
 
-	g_carBodySavedInverseInertia.m_m[0][0] = m_worldInverseInertia.m_m[0][0];
-	g_carBodySavedInverseInertia.m_m[0][1] = m_worldInverseInertia.m_m[0][1];
-	g_carBodySavedInverseInertia.m_m[0][2] = m_worldInverseInertia.m_m[0][2];
-	g_carBodySavedInverseInertia.m_m[1][0] = m_worldInverseInertia.m_m[1][0];
-	g_carBodySavedInverseInertia.m_m[1][1] = m_worldInverseInertia.m_m[1][1];
-	g_carBodySavedInverseInertia.m_m[1][2] = m_worldInverseInertia.m_m[1][2];
-	g_carBodySavedInverseInertia.m_m[2][0] = m_worldInverseInertia.m_m[2][0];
-	g_carBodySavedInverseInertia.m_m[2][1] = m_worldInverseInertia.m_m[2][1];
-	g_carBodySavedInverseInertia.m_m[2][2] = m_worldInverseInertia.m_m[2][2];
-	g_carBodySavedAngularVelocity = m_angularVelocity;
-	g_carBodySavedAngularMomentum = m_angularMomentum;
-	g_carBodySavedSlideLift = m_slideLift;
-	g_carBodySavedSlideBankAngle = m_slideBankAngle;
-	g_carBodySavedPoints.m_facingDirection = m_facingDirection;
+	g_carBodySavedInverseInertia[0][0] = self->m_worldInverseInertia.m_m[0][0];
+	g_carBodySavedInverseInertia[0][1] = self->m_worldInverseInertia.m_m[0][1];
+	g_carBodySavedInverseInertia[0][2] = self->m_worldInverseInertia.m_m[0][2];
+	g_carBodySavedInverseInertia[1][0] = self->m_worldInverseInertia.m_m[1][0];
+	g_carBodySavedInverseInertia[1][1] = self->m_worldInverseInertia.m_m[1][1];
+	g_carBodySavedInverseInertia[1][2] = self->m_worldInverseInertia.m_m[1][2];
+	g_carBodySavedInverseInertia[2][0] = self->m_worldInverseInertia.m_m[2][0];
+	g_carBodySavedInverseInertia[2][1] = self->m_worldInverseInertia.m_m[2][1];
+	g_carBodySavedInverseInertia[2][2] = self->m_worldInverseInertia.m_m[2][2];
+	g_carBodySavedAngularVelocity = self->m_angularVelocity;
+	g_carBodySavedAngularMomentum = self->m_angularMomentum;
+	g_carBodySavedSlideLift = self->m_slideLift;
+	g_carBodySavedSlideBankAngle = self->m_slideBankAngle;
+	g_carBodySavedPoints.m_facingDirection = self->m_facingDirection;
 
-	WheelProbe* entry = m_wheelProbes;
+	WheelProbe* entry = self->m_wheelProbes;
 	SavedWheelState* snapshotEntry = g_carBodySavedWheels;
-	while (entry < m_wheelProbes + sizeOfArray(m_wheelProbes)) {
+	while (entry < self->m_wheelProbes + sizeOfArray(self->m_wheelProbes)) {
 		snapshotEntry->m_wheelPosition = entry->m_wheelPosition;
 
 		RaceEventRecord* record = entry->m_hitRecord;
@@ -1900,39 +1993,40 @@ void RacerCarBody::SaveState()
 		snapshotEntry++;
 	}
 
-	for (LegoS32 pointIndex = 0; pointIndex < sizeOfArray(m_bodyPointsWorld); pointIndex++) {
-		g_carBodySavedPoints.m_bodyPointsWorld[pointIndex] = m_bodyPointsWorld[pointIndex];
+	for (LegoS32 pointIndex = 0; pointIndex < sizeOfArray(self->m_bodyPointsWorld); pointIndex++) {
+		g_carBodySavedPoints.m_bodyPointsWorld[pointIndex] = self->m_bodyPointsWorld[pointIndex];
 	}
 }
 
 // FUNCTION: LEGORACERS 0x00447690
 void RacerCarBody::RestoreState()
 {
-	GolOrientedEntity* entity = &m_physicsEntity;
-	entity->SetPosition(m_savedPosition);
+	RacerCarBody* self = this;
+	GolOrientedEntity* entity = &self->m_physicsEntity;
+	entity->SetPosition(self->m_savedPosition);
 
-	m_velocity = m_savedVelocity;
+	self->m_velocity = self->m_savedVelocity;
 
-	entity->SetOrientationMatrix(m_savedOrientation);
+	entity->SetOrientationMatrix(self->m_savedOrientation);
 
-	m_worldInverseInertia.m_m[0][0] = g_carBodySavedInverseInertia.m_m[0][0];
-	m_worldInverseInertia.m_m[0][1] = g_carBodySavedInverseInertia.m_m[0][1];
-	m_worldInverseInertia.m_m[0][2] = g_carBodySavedInverseInertia.m_m[0][2];
-	m_worldInverseInertia.m_m[1][0] = g_carBodySavedInverseInertia.m_m[1][0];
-	m_worldInverseInertia.m_m[1][1] = g_carBodySavedInverseInertia.m_m[1][1];
-	m_worldInverseInertia.m_m[1][2] = g_carBodySavedInverseInertia.m_m[1][2];
-	m_worldInverseInertia.m_m[2][0] = g_carBodySavedInverseInertia.m_m[2][0];
-	m_worldInverseInertia.m_m[2][1] = g_carBodySavedInverseInertia.m_m[2][1];
-	m_worldInverseInertia.m_m[2][2] = g_carBodySavedInverseInertia.m_m[2][2];
-	m_angularVelocity = g_carBodySavedAngularVelocity;
-	m_angularMomentum = g_carBodySavedAngularMomentum;
-	m_slideLift = g_carBodySavedSlideLift;
-	m_slideBankAngle = g_carBodySavedSlideBankAngle;
-	m_facingDirection = g_carBodySavedPoints.m_facingDirection;
+	self->m_worldInverseInertia.m_m[0][0] = g_carBodySavedInverseInertia[0][0];
+	self->m_worldInverseInertia.m_m[0][1] = g_carBodySavedInverseInertia[0][1];
+	self->m_worldInverseInertia.m_m[0][2] = g_carBodySavedInverseInertia[0][2];
+	self->m_worldInverseInertia.m_m[1][0] = g_carBodySavedInverseInertia[1][0];
+	self->m_worldInverseInertia.m_m[1][1] = g_carBodySavedInverseInertia[1][1];
+	self->m_worldInverseInertia.m_m[1][2] = g_carBodySavedInverseInertia[1][2];
+	self->m_worldInverseInertia.m_m[2][0] = g_carBodySavedInverseInertia[2][0];
+	self->m_worldInverseInertia.m_m[2][1] = g_carBodySavedInverseInertia[2][1];
+	self->m_worldInverseInertia.m_m[2][2] = g_carBodySavedInverseInertia[2][2];
+	self->m_angularVelocity = g_carBodySavedAngularVelocity;
+	self->m_angularMomentum = g_carBodySavedAngularMomentum;
+	self->m_slideLift = g_carBodySavedSlideLift;
+	self->m_slideBankAngle = g_carBodySavedSlideBankAngle;
+	self->m_facingDirection = g_carBodySavedPoints.m_facingDirection;
 
-	WheelProbe* entry = m_wheelProbes;
+	WheelProbe* entry = self->m_wheelProbes;
 	SavedWheelState* snapshotEntry = g_carBodySavedWheels;
-	while (entry < m_wheelProbes + sizeOfArray(m_wheelProbes)) {
+	while (entry < self->m_wheelProbes + sizeOfArray(self->m_wheelProbes)) {
 		entry->m_wheelPosition = snapshotEntry->m_wheelPosition;
 		entry->m_hitRecord = snapshotEntry->m_hitRecord;
 		entry->m_flags = snapshotEntry->m_flags;
@@ -1948,11 +2042,11 @@ void RacerCarBody::RestoreState()
 	}
 
 	for (LegoS32 pointIndex = 0; pointIndex < 4; pointIndex++) {
-		m_bodyPointsWorld[pointIndex] = g_carBodySavedPoints.m_bodyPointsWorld[pointIndex];
+		self->m_bodyPointsWorld[pointIndex] = g_carBodySavedPoints.m_bodyPointsWorld[pointIndex];
 	}
 
-	entity->LocalToWorld(m_centerOfMassLocal, &m_centerOfMassWorld);
-	UpdateVelocityStats();
+	entity->LocalToWorld(self->m_centerOfMassLocal, &self->m_centerOfMassWorld);
+	self->UpdateVelocityStats();
 }
 
 // FUNCTION: LEGORACERS 0x00447880
@@ -2653,7 +2747,7 @@ LegoFloat RacerCarBody::GetAverageSupportThreshold()
 		entry++;
 	}
 
-	return result * 0.25f;
+	return result * g_wheelAverageScale;
 }
 
 // FUNCTION: LEGORACERS 0x004489c0
@@ -2666,7 +2760,7 @@ LegoFloat RacerCarBody::GetAverageFriction()
 		entry++;
 	}
 
-	return result * 0.25f;
+	return result * g_wheelAverageScale;
 }
 
 // FUNCTION: LEGORACERS 0x004489f0
@@ -2956,9 +3050,8 @@ undefined4 RacerPhysics::EndPowerslide()
 	flags &= ~c_flagPowerslide;
 	m_flags = flags;
 
-	LegoU32 value = g_defaultPowerslideFactorBits;
-	m_powerslideFactorBits = value;
-	return value;
+	m_powerslideFactor = g_defaultPowerslideFactor;
+	return m_powerslideFactorBits;
 }
 
 // FUNCTION: LEGORACERS 0x004490b0

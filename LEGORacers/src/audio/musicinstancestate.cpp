@@ -12,7 +12,7 @@ DECOMP_SIZE_ASSERT(MusicInstanceState, 0x18)
 const LegoFloat g_minMusicVolume = 0.0f;
 
 // GLOBAL: LEGORACERS 0x004afba0
-const LegoFloat g_defaultMusicVolume = 1.0f;
+extern const LegoFloat g_maxMusicInstanceVolume = 1.0f;
 
 // FUNCTION: LEGORACERS 0x0041a570
 MusicInstanceState::MusicInstanceState()
@@ -22,7 +22,7 @@ MusicInstanceState::MusicInstanceState()
 	m_paused = FALSE;
 	m_wasPaused = FALSE;
 	m_playFlag = FALSE;
-	m_volume = g_defaultMusicVolume;
+	m_volume = g_maxMusicInstanceVolume;
 }
 
 // FUNCTION: LEGORACERS 0x0041a5c0
@@ -40,8 +40,8 @@ void MusicInstanceState::SetVolume(LegoFloat p_volume)
 		m_volume = g_minMusicVolume;
 	}
 	else {
-		if (!(p_volume <= g_defaultMusicVolume)) {
-			m_volume = g_defaultMusicVolume;
+		if (!(p_volume <= g_maxMusicInstanceVolume)) {
+			m_volume = g_maxMusicInstanceVolume;
 		}
 		else {
 			m_volume = p_volume;

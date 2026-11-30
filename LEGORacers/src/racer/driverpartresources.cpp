@@ -21,15 +21,7 @@
 
 DECOMP_SIZE_ASSERT(DriverPartResources, 0x60)
 
-// GLOBAL: LEGORACERS 0x004be390
-static LegoS32 g_resourceBinaryMode = TRUE;
-
-// FUNCTION: LEGORACERS 0x00414840
-static LegoS32 SetResourceBinaryMode(LegoS32 p_binary)
-{
-	g_resourceBinaryMode = p_binary;
-	return p_binary;
-}
+LegoS32 SetResourceBinaryMode(LegoS32 p_binary);
 
 // FUNCTION: LEGORACERS 0x00497e40
 DriverPartResources::DriverPartResources()

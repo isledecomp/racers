@@ -8,10 +8,18 @@
 #include "goltxtparser.h"
 #include "model/legopiecelibrary.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 #include "world/golworlddatabase.h"
 
 #include <stdlib.h>
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c2308
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c230c
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(LegoColorTable, 0x38)
 DECOMP_SIZE_ASSERT(LegoColorTable::ColorRecord, 0x10)

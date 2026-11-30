@@ -2,6 +2,7 @@
 #include "audio/spatialsoundinstance.h"
 #include "audio/streamingsoundinstance.h"
 #include "camera/golcamera.h"
+#include "carshadowrenderstate.h"
 #include "cmbmodelpart.h"
 #include "golbinparser.h"
 #include "golerror.h"
@@ -11,6 +12,7 @@
 #include "menu/runtime/cutsceneparticle.h"
 #include "menu/runtime/cutsceneplayer.h"
 #include "race/racecameracontroller.h"
+#include "race/raceconstants.h"
 #include "race/raceeventtable.h"
 #include "race/raceforcefeedback.h"
 #include "race/racehud.h"
@@ -18,7 +20,6 @@
 #include "race/timeracemanager.h"
 #include "render/gold3drenderdevice.h"
 #include "surface/gold3dtexture.h"
-#include "util/carshadowrenderstate.h"
 
 #include <float.h>
 #include <math.h>
@@ -44,8 +45,6 @@ DECOMP_SIZE_ASSERT(RaceSetup, 0x1c)
 
 extern const LegoFloat g_ghostAnimationRateScale;
 extern const LegoFloat g_ghostSampleFractionScale;
-extern LegoU32 g_silhouetteClearFlag;
-extern LegoU32 g_silhouetteFlattenFlag;
 extern LegoFloat g_cosineTable[1024];
 
 inline LegoFloat DotVectors(const GolVec3& p_left, const GolVec3& p_right)
@@ -72,15 +71,6 @@ inline GolVec3 CrossVectors(const GolVec3& p_left, const GolVec3& p_right)
 	return result;
 }
 
-// GLOBAL: LEGORACERS 0x004b02e4
-extern const LegoFloat g_unk0x004b02e4 = 0.0057142857f;
-
-// GLOBAL: LEGORACERS 0x004b02e8
-extern const LegoFloat g_unk0x004b02e8 = -6.0f;
-
-// GLOBAL: LEGORACERS 0x004b02ec
-extern const LegoFloat g_unk0x004b02ec = -14.0f;
-
 // GLOBAL: LEGORACERS 0x004b094c
 extern const LegoFloat g_enginePitchFloor = 0.40000001f;
 
@@ -102,6 +92,9 @@ extern const LegoFloat g_shieldHitSoundMinDistance = 200.0f;
 // GLOBAL: LEGORACERS 0x004b0964
 extern const LegoFloat g_shieldHitSoundMaxDistance = 600.0f;
 
+// GLOBAL: LEGORACERS 0x004b0968
+const LegoChar g_carsprkName[] = "carsprk";
+
 // GLOBAL: LEGORACERS 0x004b0970
 extern const LegoFloat g_collisionRestitution = 0.75f;
 
@@ -119,9 +112,6 @@ extern const LegoFloat g_engineFadeVolumeScale = 2.2439947f;
 
 // GLOBAL: LEGORACERS 0x004b0998
 extern const LegoFloat g_engineVolumeRampScale = 0.059999999f;
-
-// GLOBAL: LEGORACERS 0x004b09cc
-extern const LegoFloat g_unk0x004b09cc = 0.059999999f;
 
 // GLOBAL: LEGORACERS 0x004b099c
 extern const LegoFloat g_engineVolumeRampRate = 0.030000029f;
@@ -153,142 +143,13 @@ extern const LegoFloat g_bodyPointZ = 3.5f;
 // GLOBAL: LEGORACERS 0x004b09ac
 static const LegoFloat g_statChanceStep = 0.0111111114f;
 
-// GLOBAL: LEGORACERS 0x004b09b8
-extern const LegoFloat g_aiAggressionRange = 30.0f;
-
-// GLOBAL: LEGORACERS 0x004b09bc
-extern const LegoFloat g_aiAggressionScale = 0.001953125f;
-
-// GLOBAL: LEGORACERS 0x004b09c4
-extern const LegoFloat g_carAnimationMaxSpeed = 9.9999997e-05f;
-
-// GLOBAL: LEGORACERS 0x004b09c8
-extern const LegoFloat g_carAnimationMinSpeed = -9.9999997e-05f;
-
-// GLOBAL: LEGORACERS 0x004b09d0
-extern const LegoFloat g_engineIdleRampScale = 1.5f;
-
-// GLOBAL: LEGORACERS 0x004b09d4
-extern const LegoFloat g_shieldShoveStrength = 200.0f;
-
-// GLOBAL: LEGORACERS 0x004b09dc
-extern const LegoFloat g_rubberBandScale = 0.050000001f;
-
-// GLOBAL: LEGORACERS 0x004b0a00
-extern const LegoFloat g_driverModelScale = 250000.0f;
-
-// GLOBAL: LEGORACERS 0x004b0a08
-extern const LegoFloat g_proximityPitchFloor = 0.40000001f;
-
-// GLOBAL: LEGORACERS 0x004b0a0c
-extern const LegoFloat g_proximityPitchBand = 0.1f;
-
-// GLOBAL: LEGORACERS 0x004b0a10
-extern const LegoFloat g_proximityPitchSpeedRange = 0.17f;
-
-// GLOBAL: LEGORACERS 0x004b0a14
-extern const LegoFloat g_carModelScale = 250000.0f;
-
-// GLOBAL: LEGORACERS 0x004b0a18
-extern const LegoFloat g_proximitySoundMinDistance = 30.0f;
-
-// GLOBAL: LEGORACERS 0x004b0a1c
-extern const LegoFloat g_unk0x004b0a1c = 2.0f;
-
-// GLOBAL: LEGORACERS 0x004b0a20
-extern const LegoFloat g_proximitySoundMaxDistance = 200.0f;
-
-// GLOBAL: LEGORACERS 0x004b0ac0
-extern const LegoFloat g_hiddenModelDistance = -1.0f;
-
-// GLOBAL: LEGORACERS 0x004b0ae8
-extern const LegoFloat g_landingSoundMinDistance = 30.0f;
-
-// GLOBAL: LEGORACERS 0x004b0aec
-extern const LegoFloat g_landingSoundMaxDistance = 300.0f;
-
-// GLOBAL: LEGORACERS 0x004b0af0
-extern const LegoFloat g_unk0x004b0af0 = 15.0f;
-
-// GLOBAL: LEGORACERS 0x004b0af4
-extern const LegoFloat g_shadowProbeHeight = 6.0f;
-
-// GLOBAL: LEGORACERS 0x004b0b0c
-extern const LegoFloat g_curseChaseMinSpeed = 0.1f;
-
-// GLOBAL: LEGORACERS 0x004b0b10
-extern const LegoFloat g_curseOrbitRadius = 6.0f;
-
-// GLOBAL: LEGORACERS 0x004b0b14
-extern const LegoFloat g_curseHoverHeight = 9.0f;
-
-// GLOBAL: LEGORACERS 0x004b0b18
-extern const LegoFloat g_unk0x004b0b18 = 0.0099999998f;
-
-// GLOBAL: LEGORACERS 0x004b0b1c
-extern const LegoFloat g_curseShrinkRate = 0.065999999f;
-
-// GLOBAL: LEGORACERS 0x004b0b20
-extern const LegoFloat g_curseMinScale = 0.66600001f;
-
-// GLOBAL: LEGORACERS 0x004b0b24
-extern const LegoFloat g_lookTargetRangeSquared = 40000.0f;
-
-// GLOBAL: LEGORACERS 0x004b0b28
-extern const LegoFloat g_pitchLeanRate = 30.0f;
-
-// GLOBAL: LEGORACERS 0x004b0b2c
-extern const LegoFloat g_rollLeanRate = 100.0f;
-
-// GLOBAL: LEGORACERS 0x004b0b30
-extern const LegoFloat g_pitchLeanDamping = 0.0099999998f;
-
-// GLOBAL: LEGORACERS 0x004b0b34
-extern const LegoFloat g_rollLeanDamping = 0.029999999f;
-
-// GLOBAL: LEGORACERS 0x004b0b38
-extern const LegoFloat g_shadowFadeNearSquared = 2500.0f;
-
-// GLOBAL: LEGORACERS 0x004b0b3c
-extern const LegoFloat g_shadowFadeFarSquared = 10000.0f;
-
-// GLOBAL: LEGORACERS 0x004b0b40
-extern const LegoFloat g_lookAtDotBehind = -0.60000002f;
-
-// GLOBAL: LEGORACERS 0x004b0b44
-extern const LegoFloat g_lookAtDotBeside = -0.2f;
-
-// GLOBAL: LEGORACERS 0x004b0b50
-extern const LegoFloat g_carShadowScale = 1.15f;
-
 extern const LegoFloat g_pathMinSegmentLengthSquared;
 
 // GLOBAL: LEGORACERS 0x004c67a4
 LegoFloat g_statChanceScale = ((1.0f - g_statChanceBase) * 100.0f) * g_statChanceStep;
 
-// GLOBAL: LEGORACERS 0x004c67a8
-LegoFloat g_proximitySoundMaxDistanceSquared = g_proximitySoundMaxDistance * g_proximitySoundMaxDistance;
-
-// GLOBAL: LEGORACERS 0x004c67ac
-undefined4 g_unk0x004c67ac;
-
-// GLOBAL: LEGORACERS 0x004c67b0
-RaceState::RacerProgressEntry RaceState::g_racerProgressEntries[RaceState::c_racerProgressEntryCount];
-
-// GLOBAL: LEGORACERS 0x004bef3c
-const LegoChar* g_racerDatabaseNames[3] = {"drivers", "champs", "chassis"};
-
-// GLOBAL: LEGORACERS 0x004bef70
-LegoU32 g_raceLapCount = 3;
-
-// Angular rate in radians per millisecond for a frequency in cycles per second.
-inline LegoFloat RadiansPerMillisecond(LegoFloat p_frequency)
-{
-	return p_frequency * 6.2831855f / 1000.0f;
-}
-
-// GLOBAL: LEGORACERS 0x004c6b34
-LegoFloat g_cursePhaseScale = RadiansPerMillisecond(1.0f);
+// GLOBAL: LEGORACERS 0x004be028
+// $S12
 
 // FUNCTION: LEGORACERS 0x00436990
 Racer::Racer()
@@ -572,8 +433,8 @@ void Racer::Initialize(
 	}
 	else {
 		LegoFloat aggressionScaled = static_cast<LegoFloat>(aggressionScore);
-		aggressionScaled *= g_aiAggressionScale;
-		aggressionScaled *= g_aiAggressionRange;
+		aggressionScaled *= 0.001953125f;
+		aggressionScaled *= 30.0f;
 		m_aiAggression = static_cast<LegoU8>(aggressionScaled);
 	}
 
@@ -828,7 +689,7 @@ void Racer::UpdateCarAnimation(LegoU32 p_elapsedMs)
 	LegoFloat value = m_physics.m_forwardSpeed;
 	CarVisuals* field;
 
-	if (value > g_carAnimationMinSpeed && value < g_carAnimationMaxSpeed) {
+	if (value > -9.9999997e-05f && value < 9.9999997e-05f) {
 		value = 0.0f;
 	}
 	else if (value < 0.0f) {
@@ -1049,7 +910,7 @@ void Racer::UpdateDriftLean()
 	}
 
 	LegoFloat scaledValue = value;
-	scaledValue *= g_unk0x004b09cc;
+	scaledValue *= 0.059999999f;
 	m_visuals.m_rollLean += scaledValue;
 }
 
@@ -1186,7 +1047,7 @@ void Racer::UpdateEngineSound(LegoU32 p_elapsedMs)
 		case 0:
 			if (m_engineIdleVolume < targetVolume) {
 				LegoFloat increment = elapsedStep;
-				increment *= g_engineIdleRampScale;
+				increment *= 1.5f;
 				m_engineIdleVolume += increment;
 			}
 			if (m_engineIdleVolume > targetVolume) {
@@ -1580,7 +1441,7 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 			secondRacer->m_scrapeSoundCooldownMs = 250;
 		}
 
-		m_visuals.m_particleAnimation->SpawnParticle("carsprk", &collision->m_contactPoint, NULL, NULL);
+		m_visuals.m_particleAnimation->SpawnParticle(g_carsprkName, &collision->m_contactPoint, NULL, NULL);
 
 		secondRacer->PlayReaction(FALSE);
 	}
@@ -1595,9 +1456,9 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 			LegoFloat dot = DotVectors(secondForward, secondContactOffset);
 
 			if (dot < g_shieldShoveConeCosine && dot > -g_shieldShoveConeCosine) {
-				secondContactOffset.m_x *= g_shieldShoveStrength;
-				secondContactOffset.m_y *= g_shieldShoveStrength;
-				secondContactOffset.m_z *= g_shieldShoveStrength;
+				secondContactOffset.m_x *= 200.0f;
+				secondContactOffset.m_y *= 200.0f;
+				secondContactOffset.m_z *= 200.0f;
 				secondRacer->ApplyShove(&secondContactOffset);
 			}
 		}
@@ -1616,9 +1477,9 @@ void Racer::OnEvent(LegoEventQueue::CallbackData* p_data)
 			LegoFloat dot = DotVectors(firstForward, firstContactOffset);
 
 			if (dot < g_shieldShoveConeCosine && dot > -g_shieldShoveConeCosine) {
-				firstContactOffset.m_x *= g_shieldShoveStrength;
-				firstContactOffset.m_y *= g_shieldShoveStrength;
-				firstContactOffset.m_z *= g_shieldShoveStrength;
+				firstContactOffset.m_x *= 200.0f;
+				firstContactOffset.m_y *= 200.0f;
+				firstContactOffset.m_z *= 200.0f;
 				firstRacer->ApplyShove(&firstContactOffset);
 			}
 		}

@@ -15,6 +15,7 @@
 #include "golmodelentity.h"
 #include "golmodelmaterialtable.h"
 #include "golscenenode.h"
+#include "golworldentity.h"
 #include "mabmaterialanimation.h"
 #include "mabmaterialtrack.h"
 #include "render/rectangle.h"
@@ -29,20 +30,14 @@ DECOMP_SIZE_ASSERT(WdbCamera, 0x4c)
 DECOMP_SIZE_ASSERT(WdbLight, 0x10)
 DECOMP_SIZE_ASSERT(WdbBillboardSprite, 0x38)
 
+#ifdef BUILDING_GOL
 // GLOBAL: GOLDP 0x100576e4
-LegoFloat g_fltMax0x100576e4 = FLT_MAX;
+extern const LegoFloat g_fltMax0x100576e4 = FLT_MAX;
 
 // GLOBAL: GOLDP 0x100576e8
-LegoFloat g_fltMax0x100576e8 = FLT_MAX;
+extern const LegoFloat g_fltMax0x100576e8 = FLT_MAX;
 
-// GLOBAL: GOLDP 0x1005cf0c
-undefined4 g_loadTexturesImmediately = 1;
-
-// FUNCTION: GOLDP 0x1002baf0
-void SetLoadTexturesImmediately(undefined4 p_arg)
-{
-	g_loadTexturesImmediately = p_arg;
-}
+void SetLoadTexturesImmediately(undefined4 p_arg);
 
 // FUNCTION: GOLDP 0x1002c030
 GolWorldDatabase::GolWorldDatabase()
@@ -1771,4 +1766,105 @@ void GolWorldDatabase::SetupCamera(LegoU32 p_cameraIndex, GolCameraBase* p_lens)
 void GolWorldDatabase::SetLoadTexturesImmediately(undefined4 p_immediate)
 {
 	::SetLoadTexturesImmediately(p_immediate);
+}
+#endif // BUILDING_GOL
+
+// FUNCTION: LEGORACERS 0x00416040
+void GolWorldDatabase::DrawWorld()
+{
+	if (m_collidableEntityCount) {
+		DrawCollidableEntities(m_renderer);
+	}
+
+	if (m_animatedEntityCount) {
+		DrawAnimatedEntities(m_renderer);
+	}
+
+	if (m_modelEntityCount) {
+		DrawModelEntities(m_renderer);
+	}
+
+	if (m_spriteCount) {
+		DrawSprites(m_renderer);
+	}
+}
+
+// FUNCTION: LEGORACERS 0x00416090
+void GolWorldDatabase::Update(LegoS32 p_elapsedMs)
+{
+	LegoU32 i;
+
+	for (i = 0; i < m_materialAnimationCount; i++) {
+		GetMaterialAnimation(i)->Update(p_elapsedMs);
+	}
+
+	for (i = 0; i < m_modelEntityCount; i++) {
+		m_modelEntities[i].Update(p_elapsedMs);
+	}
+
+	for (i = 0; i < m_animatedEntityCount; i++) {
+		m_animatedEntities[i].Update(p_elapsedMs);
+	}
+
+	for (i = 0; i < m_cameraCount; i++) {
+		GetCamera(i)->UpdateFromTrackedEntity();
+	}
+}
+
+// FUNCTION: LEGORACERS 0x00416140
+void GolWorldDatabase::ResetEntities()
+{
+	LegoU32 i;
+
+	for (i = 0; i < m_modelEntityCount; i++) {
+		m_modelEntities[i].MirrorY();
+	}
+
+	for (i = 0; i < m_animatedEntityCount; i++) {
+		m_animatedEntities[i].MirrorY();
+	}
+
+	for (i = 0; i < m_collidableEntityCount; i++) {
+		m_collidableEntities[i].MirrorY();
+	}
+
+	for (i = 0; i < m_boundedEntityCount; i++) {
+		m_boundedEntities[i].MirrorY();
+	}
+
+	for (i = 0; i < m_modelCount; i++) {
+		GetModel(i)->MirrorY();
+	}
+
+	for (i = 0; i < m_spriteCount; i++) {
+		GolWorldEntity* entity = GetWorldEntity(i);
+		GolVec3 center;
+		entity->GetBoundsCenter(&center);
+		center.m_y = -center.m_y;
+		entity->SetPosition(center);
+	}
+
+	for (i = 0; i < m_modelPartCount; i++) {
+		GetModelPart(i)->MirrorY();
+	}
+
+	for (i = 0; i < m_sceneNodeCount; i++) {
+		GetSceneNode(i)->MirrorY();
+	}
+}
+
+// FUNCTION: LEGORACERS 0x00416290
+LegoU32 GolWorldDatabase::SetCameraAspectRatios(LegoFloat p_scale)
+{
+	LegoU32 i = 0;
+	LegoU32 result = m_cameraCount;
+	if (result > 0) {
+		do {
+			GetCamera(i)->SetAspectRatio(p_scale);
+			result = m_cameraCount;
+			i++;
+		} while (i < result);
+	}
+
+	return result;
 }

@@ -89,6 +89,14 @@ void GdbUncoloredVertexArray::Parse(GolFileParser& p_parser)
 	p_parser.ReadRightCurly();
 }
 
+// FUNCTION: GOLDP 0x10015860 FOLDED
+void GdbUncoloredVertexArray::GetPosition(LegoU32 p_index, GolVec3* p_dest) const
+{
+	p_dest->m_x = m_positions[p_index].m_x;
+	p_dest->m_y = m_positions[p_index].m_y;
+	p_dest->m_z = m_positions[p_index].m_z;
+}
+
 // FUNCTION: GOLDP 0x10006210 FOLDED
 void GdbUncoloredVertexArray::GetTextureCoordinate(LegoU32 p_index, GolVec2* p_dest) const
 {
@@ -103,6 +111,14 @@ void GdbUncoloredVertexArray::GetColor(LegoU32 p_index, ColorRGBA* p_dest) const
 	p_dest->m_grn = 0xff;
 	p_dest->m_blu = 0xff;
 	p_dest->m_alp = 0xff;
+}
+
+// FUNCTION: GOLDP 0x100158b0 FOLDED
+void GdbUncoloredVertexArray::SetPosition(LegoU32 p_index, const GolVec3& p_src)
+{
+	m_positions[p_index].m_x = p_src.m_x;
+	m_positions[p_index].m_y = p_src.m_y;
+	m_positions[p_index].m_z = p_src.m_z;
 }
 
 // FUNCTION: GOLDP 0x100158f0 FOLDED

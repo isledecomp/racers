@@ -105,8 +105,7 @@ public:
 	virtual undefined4 Poll(LegoS32 p_elapsedMs);                                         // vtable+0x14
 	virtual undefined4 IsAcquired();                                                      // vtable+0x18
 
-	// FUNCTION: LEGORACERS 0x0044bed0
-	virtual LegoS32 GetButtonCount() { return sizeOfArray(g_defaultMapping); } // vtable+0x1c
+	virtual LegoS32 GetButtonCount(); // vtable+0x1c
 
 	virtual LegoS32 GetAxisCount();                        // vtable+0x20
 	virtual const wchar_t* GetControlName(undefined4);     // vtable+0x24

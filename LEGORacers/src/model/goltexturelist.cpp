@@ -8,11 +8,8 @@
 
 #include <string.h>
 
-// GLOBAL: LEGORACERS 0x004c2930
-GolTgaFile g_textureTgaFile;
-
-// GLOBAL: LEGORACERS 0x004c2f10
-GolBmpFile g_textureBmpFile;
+extern GolBmpFile g_bmpFile;
+extern GolTgaFile g_tgaFile;
 
 // FUNCTION: LEGORACERS 0x004146a0
 void GolTextureList::LoadTextures()
@@ -72,13 +69,23 @@ void GolTextureList::LoadTextures()
 		textureName[sizeof(GolName)] = '\0';
 
 		LegoU8 textureFlags = static_cast<LegoU8>(texture->m_textureFlags);
-		GolImgFile* imageFile = &g_textureBmpFile;
+		GolImgFile* imageFile = &g_bmpFile;
 		if (!(textureFlags & GolTexture::c_textureFlagBmpSource)) {
-			imageFile = &g_textureTgaFile;
+			imageFile = &g_tgaFile;
 		}
 
 		imageFile->Open(textureName);
 		texture->LoadFromImgFile(*m_renderer, imageFile);
 		imageFile->Destroy();
 	}
+}
+
+// GLOBAL: LEGORACERS 0x004be390
+LegoS32 g_resourceBinaryMode = TRUE;
+
+// FUNCTION: LEGORACERS 0x00414840
+LegoS32 SetResourceBinaryMode(LegoS32 p_binary)
+{
+	g_resourceBinaryMode = p_binary;
+	return p_binary;
 }

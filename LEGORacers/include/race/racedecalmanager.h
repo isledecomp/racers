@@ -1,11 +1,11 @@
 #ifndef RACEDECALMANAGER_H
 #define RACEDECALMANAGER_H
 
+#include "decalgeometry.h"
 #include "decomp.h"
 #include "golmath.h"
 #include "golmodelentity.h"
 #include "types.h"
-#include "util/decalgeometry.h"
 
 class GolD3DRenderDevice;
 class GolExport;

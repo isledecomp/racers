@@ -9,19 +9,15 @@
 
 DECOMP_SIZE_ASSERT(GolModelEntity, 0x90)
 
-// GLOBAL: GOLDP 0x1005726c
-// GLOBAL: LEGORACERS 0x004af750
-const LegoFloat g_negativeOneFloat = -1.0f;
-
+// Both originals keep g_maxFloat before -1.0f. The texture-scroll factors (1/65536, 1000/65536)
+// are literals: they sit after the vtable with the other pooled constants.
 // GLOBAL: GOLDP 0x10057268
 // GLOBAL: LEGORACERS 0x004af74c
 const LegoFloat g_maxFloat = FLT_MAX;
 
-// GLOBAL: LEGORACERS 0x004af7b4
-const LegoFloat g_unk0x004af7b4 = 1.0f / 65536.0f;
-
-// GLOBAL: LEGORACERS 0x004af7b8
-const LegoFloat g_unk0x004af7b8 = 1000.0f / 65536.0f;
+// GLOBAL: GOLDP 0x1005726c
+// GLOBAL: LEGORACERS 0x004af750
+const LegoFloat g_negativeOneFloat = -1.0f;
 
 // FUNCTION: GOLDP 0x10027b50
 // FUNCTION: LEGORACERS 0x00411150
@@ -297,21 +293,13 @@ void GolModelEntity::ClearColorTransform()
 // FUNCTION: LEGORACERS 0x00411640
 LegoFloat GolModelEntity::GetTextureScrollU() const
 {
-#ifdef BUILDING_GOL
 	return static_cast<LegoFloat>(m_textureScrollU) * (1.0f / 65536.0f);
-#else
-	return static_cast<LegoFloat>(m_textureScrollU) * g_unk0x004af7b4;
-#endif
 }
 
 // FUNCTION: LEGORACERS 0x00411660
 LegoFloat GolModelEntity::GetTextureScrollV() const
 {
-#ifdef BUILDING_GOL
 	return static_cast<LegoFloat>(m_textureScrollV) * (1.0f / 65536.0f);
-#else
-	return static_cast<LegoFloat>(m_textureScrollV) * g_unk0x004af7b4;
-#endif
 }
 
 // FUNCTION: LEGORACERS 0x00411680
@@ -331,13 +319,13 @@ void GolModelEntity::SetTextureScrollV(LegoFloat p_arg)
 // FUNCTION: LEGORACERS 0x004116e0
 LegoFloat GolModelEntity::GetTextureScrollSpeedU() const
 {
-	return static_cast<LegoFloat>(static_cast<LegoS32>(m_textureScrollSpeedU)) * g_unk0x004af7b8;
+	return static_cast<LegoFloat>(static_cast<LegoS32>(m_textureScrollSpeedU)) * (1000.0f / 65536.0f);
 }
 
 // FUNCTION: LEGORACERS 0x004116f0
 LegoFloat GolModelEntity::GetTextureScrollSpeedV() const
 {
-	return static_cast<LegoFloat>(static_cast<LegoS32>(m_textureScrollSpeedV)) * g_unk0x004af7b8;
+	return static_cast<LegoFloat>(static_cast<LegoS32>(m_textureScrollSpeedV)) * (1000.0f / 65536.0f);
 }
 
 // FUNCTION: GOLDP 0x10028110

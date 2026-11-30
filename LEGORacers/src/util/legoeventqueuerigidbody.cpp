@@ -35,8 +35,8 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 
 	LegoS32 contactCount = 0;
 	LegoU32 shapeIndex = 0;
-	LegoFloat& contactX = p_contactPoint->m_x;
-	contactX = 0.0f;
+	LegoFloat& contactPointX = p_contactPoint->m_x;
+	contactPointX = 0.0f;
 	p_contactPoint->m_y = 0.0f;
 	p_contactPoint->m_z = p_contactPoint->m_x;
 
@@ -162,7 +162,10 @@ LegoBool32 LegoEventQueue::Descriptor::RigidBody::CalculateBoxContact(
 
 			if (projected >= distance) {
 				contactCount++;
-				p_contactPoint->m_x = position->m_x + p_contactPoint->m_x + corner.m_x;
+				LegoFloat contactX = position->m_x;
+				contactX += p_contactPoint->m_x;
+				contactX += corner.m_x;
+				p_contactPoint->m_x = static_cast<LegoFloat>(contactX);
 				p_contactPoint->m_y = position->m_y + p_contactPoint->m_y + corner.m_y;
 				p_contactPoint->m_z = corner.m_z + position->m_z + p_contactPoint->m_z;
 			}

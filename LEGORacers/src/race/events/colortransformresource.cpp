@@ -2,6 +2,7 @@
 
 #include "decomp.h"
 #include "golworldentity.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 
 DECOMP_SIZE_ASSERT(ColorTransformResource, 0x48)

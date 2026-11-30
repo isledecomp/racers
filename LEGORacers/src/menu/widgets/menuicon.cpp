@@ -10,19 +10,6 @@ DECOMP_SIZE_ASSERT(MenuIcon::SoundIdPair, 0x04)
 DECOMP_SIZE_ASSERT(MenuIcon::CreateParams, 0x84)
 DECOMP_SIZE_ASSERT(MenuIcon::CreateState, 0x90)
 
-// FUNCTION: LEGORACERS 0x004664f0
-LegoBool32 MenuIcon::IsEnabled()
-{
-	if (m_flags & 2) {
-		LegoBool32 result = TRUE;
-		if (result & m_stateFlags) {
-			return result;
-		}
-	}
-
-	return FALSE;
-}
-
 // FUNCTION: LEGORACERS 0x00471c30
 MenuIcon::MenuIcon()
 {

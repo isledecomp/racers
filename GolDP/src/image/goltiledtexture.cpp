@@ -12,8 +12,8 @@ DECOMP_SIZE_ASSERT(GolTiledTexture, 0x50)
 DECOMP_SIZE_ASSERT(GolTiledTexture::TileImageName, 0x09)
 
 extern const ColorRGBA g_transparentBlack;
-extern GolTgaFile g_textureTgaFile;
-extern GolBmpFile g_textureBmpFile;
+extern GolTgaFile g_tgaFile;
+extern GolBmpFile g_bmpFile;
 
 // FUNCTION: GOLDP 0x1001f1e0
 GolTiledTexture::GolTiledTexture()
@@ -58,9 +58,9 @@ void GolTiledTexture::Load()
 	imageName.m_name[1] = m_name[1];
 	imageName.m_chars[8] = 0;
 
-	GolImgFile* imageFile = &g_textureTgaFile;
+	GolImgFile* imageFile = &g_tgaFile;
 	if (!(m_flags & GolTexture::c_textureFlagTgaSource)) {
-		imageFile = &g_textureBmpFile;
+		imageFile = &g_bmpFile;
 	}
 
 	imageFile->Open(imageName.m_chars);

@@ -19,6 +19,10 @@ DECOMP_SIZE_ASSERT(RaceDecalManager::Trail, 0x334)
 DECOMP_SIZE_ASSERT(RaceDecalManager::Trail::ModelEntry, 0x98)
 DECOMP_SIZE_ASSERT(RaceDecalManager::Trail::ModelSlot, 0x9c)
 
+// A FLT_MAX nothing references, first in this object's .rdata in the original.
+// GLOBAL: LEGORACERS 0x004b4770
+extern const LegoFloat g_unk0x004b4770 = FLT_MAX;
+
 // GLOBAL: LEGORACERS 0x004b4774
 const LegoFloat g_raceDecalMaxFloat = FLT_MAX;
 

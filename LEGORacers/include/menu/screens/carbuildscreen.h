@@ -30,11 +30,7 @@ public:
 	GolString* GetHelpString(undefined4) override;                                                   // vtable+0x98
 	GolFont* GetHelpFont(undefined4) override;                                                       // vtable+0x9c
 
-	// FUNCTION: LEGORACERS 0x00474be0
-	void GetTooltipLayout(LegoS32*, LegoS32*, LegoS32* p_wrapWidth, LegoS32*) override
-	{
-		*p_wrapWidth = 0;
-	} // vtable+0xa0
+	void GetTooltipLayout(LegoS32*, LegoS32*, LegoS32*, LegoS32*) override; // vtable+0xa0
 
 	void EnterBrowseMode() override;    // vtable+0xa4
 	void ExitBrowseMode() override;     // vtable+0xa8
@@ -100,8 +96,6 @@ protected:
 		undefined4 p_cursorY
 	);
 	void UpdateHoverRegions();
-	void HandleViewDrag(LegoS32 p_deltaX, LegoS32 p_deltaY);
-	LegoBool32 UndoPiece();
 
 	MenuHotspotButton m_movePad;  // 0x2b20
 	MenuHotspotButton m_viewPad;  // 0x2d48

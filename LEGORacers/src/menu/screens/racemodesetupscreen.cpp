@@ -6,8 +6,16 @@
 #include "menu/menuscreencreateparams.h"
 #include "race/data/racenameentry.h"
 #include "save/savesystem.h"
+#include "silhouettemasks.h"
 
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c21fc
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c2200
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(RaceModeSetupScreen, 0x2e60)
 

@@ -2,6 +2,14 @@
 
 #include "menu/menugamecontext.h"
 #include "menu/menuscreenid.h"
+#include "silhouettemasks.h"
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c21a4
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c21a8
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(PickRacerScreen, 0x4c8c)
 

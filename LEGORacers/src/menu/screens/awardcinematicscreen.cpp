@@ -6,6 +6,7 @@
 #include "golhashtable.h"
 #include "golmaterial.h"
 #include "golmodelbase.h"
+#include "golname.h"
 #include "golstring.h"
 #include "mabmaterialanimation.h"
 #include "mabmaterialframe.h"
@@ -14,12 +15,50 @@
 #include "menu/menuscreencreateparams.h"
 #include "menu/menuscreenid.h"
 #include "model/carbuildmodel.h"
+#include "silhouettemasks.h"
 #include "world/golworlddatabase.h"
 
 #include <stdio.h>
 #include <string.h>
 
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c1d54
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c1d58
+// g_silhouetteFlattenMask
+
 DECOMP_SIZE_ASSERT(AwardCinematicScreen, 0x7b0)
+
+// GLOBAL: LEGORACERS 0x004b2c0c
+const GolName g_dfltName = "dflt";
+
+// GLOBAL: LEGORACERS 0x004b2c14
+const GolName g_angryName = "angry";
+
+// GLOBAL: LEGORACERS 0x004b2c1c
+const GolName g_blinkName = "blink";
+
+// GLOBAL: LEGORACERS 0x004b2c24
+const GolName g_happyName = "happy";
+
+// GLOBAL: LEGORACERS 0x004b2c2c
+const GolName g_sadName = "sad";
+
+// GLOBAL: LEGORACERS 0x004b2c34
+const GolName g_suprzName = "suprz";
+
+// GLOBAL: LEGORACERS 0x004b2c3c
+const GolName g_guy1Name = "guy1";
+
+// GLOBAL: LEGORACERS 0x004b2c44
+const GolName g_swapName = "swap";
+
+// GLOBAL: LEGORACERS 0x004b2c4c
+const GolName g_plegName = "pleg";
+
+// GLOBAL: LEGORACERS 0x004b2c54
+const GolName g_carbodyName = "carbody";
 
 // FUNCTION: LEGORACERS 0x00475c30
 AwardCinematicScreen::AwardCinematicScreen() : m_driverModel(NULL)
@@ -191,22 +230,22 @@ void AwardCinematicScreen::CreateWidgets()
 	for (i = 0; i < definition->GetWorldDatabaseCount(); i++) {
 		GolWorldDatabase* worldDatabase = definition->GetWorldDatabase(i);
 		if (!sourceDriverEntity) {
-			sourceDriverEntity = worldDatabase->FindAnimatedEntity("guy1");
+			sourceDriverEntity = worldDatabase->FindAnimatedEntity(g_guy1Name);
 		}
 
 		if (!carBodyEntity) {
-			carBodyEntity = worldDatabase->FindModelEntity("carbody");
+			carBodyEntity = worldDatabase->FindModelEntity(g_carbodyName);
 			if (!carBodyEntity) {
-				carBodyEntity = worldDatabase->FindAnimatedEntity("carbody");
+				carBodyEntity = worldDatabase->FindAnimatedEntity(g_carbodyName);
 			}
 		}
 
 		if (!swapEntity) {
-			swapEntity = worldDatabase->FindAnimatedEntity("swap");
+			swapEntity = worldDatabase->FindAnimatedEntity(g_swapName);
 		}
 
 		if (!pLegEntity) {
-			pLegEntity = worldDatabase->FindAnimatedEntity("pleg");
+			pLegEntity = worldDatabase->FindAnimatedEntity(g_plegName);
 		}
 	}
 
@@ -318,23 +357,23 @@ void AwardCinematicScreen::CreateWidgets()
 						::memcpy(expressionName, material->GetName(), sizeof(GolName));
 						LegoS32 expressionIndex;
 
-						if (::strncmp(expressionName, "dflt", sizeof(GolName)) == 0) {
+						if (::strncmp(expressionName, g_dfltName, sizeof(GolName)) == 0) {
 							expressionIndex = 0;
 						}
-						else if (::strncmp(expressionName, "angry", sizeof(GolName)) == 0) {
+						else if (::strncmp(expressionName, g_angryName, sizeof(GolName)) == 0) {
 							expressionIndex = 1;
 						}
-						else if (::strncmp(expressionName, "blink", sizeof(GolName)) == 0) {
+						else if (::strncmp(expressionName, g_blinkName, sizeof(GolName)) == 0) {
 							expressionIndex = 2;
 						}
-						else if (::strncmp(expressionName, "happy", sizeof(GolName)) == 0) {
+						else if (::strncmp(expressionName, g_happyName, sizeof(GolName)) == 0) {
 							expressionIndex = 3;
 						}
-						else if (::strncmp(expressionName, "sad", sizeof(GolName)) == 0) {
+						else if (::strncmp(expressionName, g_sadName, sizeof(GolName)) == 0) {
 							expressionIndex = 4;
 						}
 						else {
-							expressionIndex = ::strncmp(expressionName, "suprz", sizeof(GolName)) == 0 ? 5 : 0;
+							expressionIndex = ::strncmp(expressionName, g_suprzName, sizeof(GolName)) == 0 ? 5 : 0;
 						}
 
 						LegoU8* p = (LegoU8*) m_context;

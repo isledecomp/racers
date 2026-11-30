@@ -10,10 +10,45 @@
 #include "menu/menuscreencreateparams.h"
 #include "menu/menuscreenid.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 
 #include <string.h>
 
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c1f98
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c1f9c
+// g_silhouetteFlattenMask
+
 DECOMP_SIZE_ASSERT(MenuSceneScreen, 0x658)
+
+// GLOBAL: LEGORACERS 0x004b2f50
+const LegoChar g_spanishName[] = "spanish";
+
+// GLOBAL: LEGORACERS 0x004b2f58
+const LegoChar g_frenchName[] = "french";
+
+// GLOBAL: LEGORACERS 0x004b2f60
+const LegoChar g_germanName[] = "german";
+
+// GLOBAL: LEGORACERS 0x004b2f68
+const LegoChar g_italianName[] = "italian";
+
+// GLOBAL: LEGORACERS 0x004b2f70
+const LegoChar g_danishName[] = "danish";
+
+// GLOBAL: LEGORACERS 0x004b2f78
+const LegoChar g_swedishName[] = "swedish";
+
+// GLOBAL: LEGORACERS 0x004b2f80
+const LegoChar g_norwegiName[] = "norwegi";
+
+// GLOBAL: LEGORACERS 0x004b2f88
+const LegoChar g_dutchName[] = "dutch";
+
+// GLOBAL: LEGORACERS 0x004b2f90
+const LegoChar g_finnishName[] = "finnish";
 
 // FUNCTION: LEGORACERS 0x004796a0
 MenuSceneScreen::MenuSceneScreen() : m_renderer(NULL), m_savedCamera(NULL), m_firstUpdate(0)
@@ -56,33 +91,33 @@ LegoBool32 MenuSceneScreen::Initialize(MenuGameContext* p_context, MenuScreenCre
 
 		switch (p_context->m_context->m_languageIndex) {
 		case 1:
-			::strcpy(languageFile, "spanish");
+			::strcpy(languageFile, g_spanishName);
 			break;
 		case 2:
-			::strcpy(languageFile, "french");
+			::strcpy(languageFile, g_frenchName);
 			break;
 		case 3:
-			::strcpy(languageFile, "german");
+			::strcpy(languageFile, g_germanName);
 			break;
 		case 4:
-			::strcpy(languageFile, "italian");
+			::strcpy(languageFile, g_italianName);
 			break;
 		case 5:
-			::strcpy(languageFile, "danish");
+			::strcpy(languageFile, g_danishName);
 			break;
 		case 6:
-			::strcpy(languageFile, "swedish");
+			::strcpy(languageFile, g_swedishName);
 			break;
 		case 7:
-			::strcpy(languageFile, "norwegi");
+			::strcpy(languageFile, g_norwegiName);
 			break;
 		case 8:
-			::strcpy(languageFile, "dutch");
+			::strcpy(languageFile, g_dutchName);
 			break;
 		case 9:
 			break;
 		case 10:
-			::strcpy(languageFile, "finnish");
+			::strcpy(languageFile, g_finnishName);
 			break;
 		}
 

@@ -5,6 +5,7 @@
 #include "decomp.h"
 #include "golbinparser.h"
 #include "golworldentity.h"
+#include "race/raceconstants.h"
 #include "race/racesoundsource.h"
 #include "render/gold3drenderdevice.h"
 #include "world/golworlddatabase.h"
@@ -37,21 +38,147 @@ DECOMP_SIZE_ASSERT(WarpAction, 0xe4)
 
 extern LegoU16 g_randomTable[1024];
 extern LegoU32 g_randomTableIndex;
-extern const LegoFloat g_aimMinDistanceSquared;
-extern const LegoFloat g_aimMaxDistanceSquared;
-extern const LegoFloat g_aimRacerConeCosine;
-extern const LegoFloat g_aimPointConeCosine;
-extern const LegoFloat g_dynamiteAimMinDistanceSquared;
-extern const LegoFloat g_dynamiteAimMaxDistanceSquared;
-extern const LegoFloat g_dynamiteAimConeCosine;
-extern const LegoFloat g_hookAimMinDistanceSquared;
-extern const LegoFloat g_hookAimFarMaxDistanceSquared;
-extern const LegoFloat g_hookAimMaxDistanceSquared;
-extern const LegoFloat g_hookAimFarConeCosine;
-extern const LegoFloat g_hookAimWideConeCosine;
+
+// GLOBAL: LEGORACERS 0x004b172c
+const LegoChar g_magnetName[] = "magnet";
+
+// GLOBAL: LEGORACERS 0x004b1734
+const LegoChar g_magringName[] = "magring";
+
+// GLOBAL: LEGORACERS 0x004b173c
+const LegoChar g_insdName[] = "insd";
+
+// GLOBAL: LEGORACERS 0x004b1744
+const LegoChar g_warpprtName[] = "warpprt";
+
+// GLOBAL: LEGORACERS 0x004b174c
+const LegoChar g_dmissilName[] = "dmissil";
+
+// GLOBAL: LEGORACERS 0x004b1754
+const LegoChar g_dmissilAltName[] = "dmissil";
+
+// GLOBAL: LEGORACERS 0x004b175c
+const LegoChar g_explsnName[] = "Explsn";
+
+// GLOBAL: LEGORACERS 0x004b1764
+const LegoChar g_spikexpName[] = "spikexp";
+
+// GLOBAL: LEGORACERS 0x004b176c
+const LegoChar g_barrelName[] = "barrel";
+
+// GLOBAL: LEGORACERS 0x004b1774
+const LegoChar g_curseName[] = "curse";
+
+// GLOBAL: LEGORACERS 0x004b177c
+const LegoChar g_cgreenName[] = "cgreen";
+
+// GLOBAL: LEGORACERS 0x004b1784
+const LegoChar g_cgreen2Name[] = "cgreen2";
+
+// GLOBAL: LEGORACERS 0x004b178c
+const LegoChar g_shield0Name[] = "shield0";
+
+// GLOBAL: LEGORACERS 0x004b1794
+const LegoChar g_shield1Name[] = "shield1";
+
+// GLOBAL: LEGORACERS 0x004b179c
+const LegoChar g_shield2Name[] = "shield2";
+
+// GLOBAL: LEGORACERS 0x004b17a4
+const LegoChar g_shield3Name[] = "shield3";
+
+// GLOBAL: LEGORACERS 0x004b17ac
+const LegoChar g_shldin0Name[] = "shldin0";
+
+// GLOBAL: LEGORACERS 0x004b17b4
+const LegoChar g_shldin1Name[] = "shldin1";
+
+// GLOBAL: LEGORACERS 0x004b17bc
+const LegoChar g_shldin2Name[] = "shldin2";
+
+// GLOBAL: LEGORACERS 0x004b17c4
+const LegoChar g_shldin3Name[] = "shldin3";
+
+// GLOBAL: LEGORACERS 0x004b17cc
+const LegoChar g_genName[8] = "gen";
+
+// GLOBAL: LEGORACERS 0x004b17d4
+const LegoChar g_enhName[8] = "enh";
+
+// GLOBAL: LEGORACERS 0x004b17dc
+const LegoChar g_genblenName[] = "genblen";
+
+// GLOBAL: LEGORACERS 0x004b17e4
+const LegoChar g_enhblenName[] = "enhblen";
+
+// GLOBAL: LEGORACERS 0x004b17ec
+const LegoChar g_pbrickPName[] = "pbrickP";
+
+// GLOBAL: LEGORACERS 0x004b17f4
+const LegoChar g_ptrailPName[] = "ptrailP";
+
+// GLOBAL: LEGORACERS 0x004b17fc
+const LegoChar g_pbrickMName[] = "pbrickM";
+
+// GLOBAL: LEGORACERS 0x004b1804
+const LegoChar g_ptrailMName[] = "ptrailM";
+
+// GLOBAL: LEGORACERS 0x004b180c
+const LegoChar g_pbrickSName[] = "pbrickS";
+
+// GLOBAL: LEGORACERS 0x004b1814
+const LegoChar g_ptrailSName[] = "ptrailS";
+
+// GLOBAL: LEGORACERS 0x004b181c
+const LegoChar g_pbrickTName[] = "pbrickT";
+
+// GLOBAL: LEGORACERS 0x004b1824
+const LegoChar g_ptrailTName[] = "ptrailT";
+
+// GLOBAL: LEGORACERS 0x004b182c
+const LegoChar g_exflashName[] = "exflash";
+
+// GLOBAL: LEGORACERS 0x004b1834
+const LegoChar g_exscarName[] = "exscar";
 
 // GLOBAL: LEGORACERS 0x004b183c
 extern const LegoFloat g_flightSoundMinDistance = 200.0f;
+
+// GLOBAL: LEGORACERS 0x004b1840
+extern const LegoFloat g_aimMinDistanceSquared = 100.0f;
+
+// GLOBAL: LEGORACERS 0x004b1844
+extern const LegoFloat g_aimMaxDistanceSquared = 160000.0f;
+
+// GLOBAL: LEGORACERS 0x004b1848
+extern const LegoFloat g_aimRacerConeCosine = 0.89999998f;
+
+// GLOBAL: LEGORACERS 0x004b184c
+extern const LegoFloat g_aimPointConeCosine = 0.94999999f;
+
+// GLOBAL: LEGORACERS 0x004b1850
+extern const LegoFloat g_dynamiteAimMinDistanceSquared = 100.0f;
+
+// GLOBAL: LEGORACERS 0x004b1854
+extern const LegoFloat g_dynamiteAimMaxDistanceSquared = 160000.0f;
+
+// GLOBAL: LEGORACERS 0x004b1858
+extern const LegoFloat g_dynamiteAimConeCosine = 0.89999998f;
+
+// GLOBAL: LEGORACERS 0x004b185c
+extern const LegoFloat g_hookAimMinDistanceSquared = 100.0f;
+
+// GLOBAL: LEGORACERS 0x004b1860
+extern const LegoFloat g_hookAimFarMaxDistanceSquared = 62500.0f;
+
+// GLOBAL: LEGORACERS 0x004b1864
+extern const LegoFloat g_hookAimMaxDistanceSquared = 160000.0f;
+
+// GLOBAL: LEGORACERS 0x004b1868
+extern const LegoFloat g_hookAimFarConeCosine = 0.93000001f;
+
+// GLOBAL: LEGORACERS 0x004b186c
+extern const LegoFloat g_hookAimWideConeCosine = 0.60000002f;
 
 // GLOBAL: LEGORACERS 0x004b1870
 extern const LegoFloat g_flightSoundMaxDistanceSquared = 500.0f;
@@ -62,8 +189,14 @@ extern const LegoFloat g_brickSpinRate = 0.0040000002f;
 // GLOBAL: LEGORACERS 0x004b1878
 extern const LegoFloat g_brickSpinWrap = 6.2831855f;
 
+// GLOBAL: LEGORACERS 0x004b187c
+const LegoChar g_turbo3Name[] = "turbo3";
+
 // GLOBAL: LEGORACERS 0x004c7644
 LegoFloat g_projectileSoundRangeSquared = g_flightSoundMaxDistanceSquared * g_flightSoundMaxDistanceSquared;
+
+// GLOBAL: LEGORACERS 0x004be064
+// $S12
 
 // FUNCTION: LEGORACERS 0x00457990
 RacePowerupManager::RacePowerupManager()
@@ -197,7 +330,7 @@ void RacePowerupManager::LoadDatabases(
 	m_worldDatabase->Load(m_renderer, p_databaseName, p_binary, 1.0f);
 	m_materialAnimation.Load(m_renderer, p_animationName, p_binary);
 	m_turbo3Database = m_golExport->CreateWorldDatabase();
-	m_turbo3Database->Load(m_renderer, "turbo3", p_binary, 1.0f);
+	m_turbo3Database->Load(m_renderer, g_turbo3Name, p_binary, 1.0f);
 }
 
 // FUNCTION: LEGORACERS 0x00457cf0
@@ -418,16 +551,16 @@ void RacePowerupManager::ParseColorBricks(GolFileParser* p_parser, LegoBool32 p_
 		GOL_FATALERROR(c_golErrorOutOfMemory);
 	}
 
-	m_brickModel = m_worldDatabase->FindAnimatedEntity("gen");
-	m_brickBlendModel = m_worldDatabase->FindAnimatedEntity("genblen");
-	m_brickMaterials[c_brickMaterialRed] = m_renderer->FindMaterialByName("pbrickP");
-	m_brickMaterials[c_trailMaterialRed] = m_renderer->FindMaterialByName("ptrailP");
-	m_brickMaterials[c_brickMaterialYellow] = m_renderer->FindMaterialByName("pbrickM");
-	m_brickMaterials[c_trailMaterialYellow] = m_renderer->FindMaterialByName("ptrailM");
-	m_brickMaterials[c_brickMaterialBlue] = m_renderer->FindMaterialByName("pbrickS");
-	m_brickMaterials[c_trailMaterialBlue] = m_renderer->FindMaterialByName("ptrailS");
-	m_brickMaterials[c_brickMaterialGreen] = m_renderer->FindMaterialByName("pbrickT");
-	m_brickMaterials[c_trailMaterialGreen] = m_renderer->FindMaterialByName("ptrailT");
+	m_brickModel = m_worldDatabase->FindAnimatedEntity(g_genName);
+	m_brickBlendModel = m_worldDatabase->FindAnimatedEntity(g_genblenName);
+	m_brickMaterials[c_brickMaterialRed] = m_renderer->FindMaterialByName(g_pbrickPName);
+	m_brickMaterials[c_trailMaterialRed] = m_renderer->FindMaterialByName(g_ptrailPName);
+	m_brickMaterials[c_brickMaterialYellow] = m_renderer->FindMaterialByName(g_pbrickMName);
+	m_brickMaterials[c_trailMaterialYellow] = m_renderer->FindMaterialByName(g_ptrailMName);
+	m_brickMaterials[c_brickMaterialBlue] = m_renderer->FindMaterialByName(g_pbrickSName);
+	m_brickMaterials[c_trailMaterialBlue] = m_renderer->FindMaterialByName(g_ptrailSName);
+	m_brickMaterials[c_brickMaterialGreen] = m_renderer->FindMaterialByName(g_pbrickTName);
+	m_brickMaterials[c_trailMaterialGreen] = m_renderer->FindMaterialByName(g_ptrailTName);
 
 	LegoU32 i;
 	for (i = 0; i < m_colorBrickCount; i++) {
@@ -524,8 +657,8 @@ void RacePowerupManager::ParseWhiteBricks(GolFileParser* p_parser, LegoBool32 p_
 		GOL_FATALERROR(c_golErrorOutOfMemory);
 	}
 
-	m_whiteBrickModel = m_worldDatabase->FindAnimatedEntity("enh");
-	m_whiteBrickBlendModel = m_worldDatabase->FindAnimatedEntity("enhblen");
+	m_whiteBrickModel = m_worldDatabase->FindAnimatedEntity(g_enhName);
+	m_whiteBrickBlendModel = m_worldDatabase->FindAnimatedEntity(g_enhblenName);
 
 	LegoU32 i;
 	for (i = 0; i < m_whiteBrickCount; i++) {
@@ -642,7 +775,7 @@ void RacePowerupManager::CreateActionPools()
 				m_collisionWorld,
 				this,
 				m_cutsceneAnimation,
-				m_worldDatabase->FindModelEntity("barrel")
+				m_worldDatabase->FindModelEntity(g_barrelName)
 			);
 			m_dynamiteActions[i].SetSoundSource(m_soundSource);
 			i++;
@@ -655,7 +788,7 @@ void RacePowerupManager::CreateActionPools()
 		m_collisionWorld,
 		this,
 		m_cutsceneAnimation,
-		m_worldDatabase->FindModelEntity("barrel")
+		m_worldDatabase->FindModelEntity(g_barrelName)
 	);
 	m_dynamiteActions[m_actionPoolCounts[2] - 1].SetSoundSource(m_soundSource);
 	m_freeDynamiteActions = m_dynamiteActions;
@@ -795,11 +928,11 @@ void RacePowerupManager::CreateExplosionPools()
 	PowerupExplosion::Params params;
 	params.m_golExport = m_golExport;
 	params.m_collidable = m_collidable;
-	params.m_model = m_worldDatabase->FindModelEntity("Explsn");
+	params.m_model = m_worldDatabase->FindModelEntity(g_explsnName);
 	params.m_billboardMaterial = NULL;
 	params.m_billboardAnimation = NULL;
-	params.m_flashMaterial = m_renderer->FindMaterialByName("exflash");
-	params.m_scarMaterial = m_renderer->FindMaterialByName("exscar");
+	params.m_flashMaterial = m_renderer->FindMaterialByName(g_exflashName);
+	params.m_scarMaterial = m_renderer->FindMaterialByName(g_exscarName);
 	params.m_eventQueue = m_raceState->GetEventQueue();
 	params.m_manager = this;
 	params.m_particleAnimation = NULL;
@@ -830,7 +963,7 @@ void RacePowerupManager::CreateExplosionPools()
 	params.m_particleAnimation = NULL;
 	params.m_blastRadius = 10.0f;
 	params.m_blastMode = 2;
-	params.m_model = m_worldDatabase->FindModelEntity("spikexp");
+	params.m_model = m_worldDatabase->FindModelEntity(g_spikexpName);
 	params.m_flashMaterial = NULL;
 	params.m_flashWidth = 5.0f;
 	params.m_flashHeight = 5.0f;
@@ -1572,7 +1705,7 @@ void RacePowerupManager::ActivateMagnet(Racer* p_racer, LegoU32 p_level)
 		model0 = NULL;
 	}
 	else {
-		model0 = m_worldDatabase->GetAnimatedEntityByName("magnet");
+		model0 = m_worldDatabase->GetAnimatedEntityByName(g_magnetName);
 	}
 
 	GolAnimatedEntity* model1;
@@ -1580,7 +1713,7 @@ void RacePowerupManager::ActivateMagnet(Racer* p_racer, LegoU32 p_level)
 		model1 = NULL;
 	}
 	else {
-		model1 = m_worldDatabase->GetAnimatedEntityByName("magring");
+		model1 = m_worldDatabase->GetAnimatedEntityByName(g_magringName);
 	}
 
 	GolAnimatedEntity* model2;
@@ -1588,7 +1721,7 @@ void RacePowerupManager::ActivateMagnet(Racer* p_racer, LegoU32 p_level)
 		model2 = NULL;
 	}
 	else {
-		model2 = m_worldDatabase->GetAnimatedEntityByName("insd");
+		model2 = m_worldDatabase->GetAnimatedEntityByName(g_insdName);
 	}
 
 	action->Activate(p_racer, model0, model1, model2);
@@ -1617,21 +1750,21 @@ void RacePowerupManager::CastCurse(Racer* p_racer, LegoU32 p_level)
 		model0 = NULL;
 	}
 	else {
-		model0 = m_worldDatabase->GetAnimatedEntityByName("curse");
+		model0 = m_worldDatabase->GetAnimatedEntityByName(g_curseName);
 	}
 
 	if (m_worldDatabase->GetAnimatedEntityEntries() == NULL) {
 		model1 = NULL;
 	}
 	else {
-		model1 = m_worldDatabase->GetAnimatedEntityByName("cgreen");
+		model1 = m_worldDatabase->GetAnimatedEntityByName(g_cgreenName);
 	}
 
 	if (m_worldDatabase->GetAnimatedEntityEntries() == NULL) {
 		model2 = NULL;
 	}
 	else {
-		model2 = m_worldDatabase->GetAnimatedEntityByName("cgreen2");
+		model2 = m_worldDatabase->GetAnimatedEntityByName(g_cgreen2Name);
 	}
 
 	action->Activate(p_racer, model0, model1, model2, m_aimTarget);
@@ -1659,7 +1792,7 @@ void RacePowerupManager::FireHomingMissiles(Racer* p_racer, LegoU32 p_level)
 			model0 = NULL;
 		}
 		else {
-			model0 = m_worldDatabase->GetAnimatedEntityByName("dmissil");
+			model0 = m_worldDatabase->GetAnimatedEntityByName(g_dmissilAltName);
 		}
 
 		GolAnimatedEntity* model1;
@@ -1667,7 +1800,7 @@ void RacePowerupManager::FireHomingMissiles(Racer* p_racer, LegoU32 p_level)
 			model1 = NULL;
 		}
 		else {
-			model1 = m_worldDatabase->GetAnimatedEntityByName("dmissil");
+			model1 = m_worldDatabase->GetAnimatedEntityByName(g_dmissilName);
 		}
 
 		action->Activate(model1, model0, p_racer, i);
@@ -1699,11 +1832,11 @@ void RacePowerupManager::UseBluePowerup(Racer* p_racer, LegoU32 p_level)
 				model = NULL;
 			}
 			else {
-				model = m_worldDatabase->GetAnimatedEntityByName("shield0");
+				model = m_worldDatabase->GetAnimatedEntityByName(g_shield0Name);
 			}
 
 			if (m_worldDatabase->GetAnimatedEntityEntries()) {
-				inputModel = m_worldDatabase->GetAnimatedEntityByName("shldin0");
+				inputModel = m_worldDatabase->GetAnimatedEntityByName(g_shldin0Name);
 			}
 			else {
 				inputModel = NULL;
@@ -1714,11 +1847,11 @@ void RacePowerupManager::UseBluePowerup(Racer* p_racer, LegoU32 p_level)
 				model = NULL;
 			}
 			else {
-				model = m_worldDatabase->GetAnimatedEntityByName("shield1");
+				model = m_worldDatabase->GetAnimatedEntityByName(g_shield1Name);
 			}
 
 			if (m_worldDatabase->GetAnimatedEntityEntries()) {
-				inputModel = m_worldDatabase->GetAnimatedEntityByName("shldin1");
+				inputModel = m_worldDatabase->GetAnimatedEntityByName(g_shldin1Name);
 			}
 			else {
 				inputModel = NULL;
@@ -1729,11 +1862,11 @@ void RacePowerupManager::UseBluePowerup(Racer* p_racer, LegoU32 p_level)
 				model = NULL;
 			}
 			else {
-				model = m_worldDatabase->GetAnimatedEntityByName("shield2");
+				model = m_worldDatabase->GetAnimatedEntityByName(g_shield2Name);
 			}
 
 			if (m_worldDatabase->GetAnimatedEntityEntries()) {
-				inputModel = m_worldDatabase->GetAnimatedEntityByName("shldin2");
+				inputModel = m_worldDatabase->GetAnimatedEntityByName(g_shldin2Name);
 			}
 			else {
 				inputModel = NULL;
@@ -1744,11 +1877,11 @@ void RacePowerupManager::UseBluePowerup(Racer* p_racer, LegoU32 p_level)
 				model = NULL;
 			}
 			else {
-				model = m_worldDatabase->GetAnimatedEntityByName("shield3");
+				model = m_worldDatabase->GetAnimatedEntityByName(g_shield3Name);
 			}
 
 			if (m_worldDatabase->GetAnimatedEntityEntries()) {
-				inputModel = m_worldDatabase->GetAnimatedEntityByName("shldin3");
+				inputModel = m_worldDatabase->GetAnimatedEntityByName(g_shldin3Name);
 			}
 			else {
 				inputModel = NULL;
@@ -1806,7 +1939,7 @@ void RacePowerupManager::ActivateWarp(Racer* p_racer, LegoU32 p_level)
 		model = NULL;
 	}
 	else {
-		model = m_worldDatabase->GetModelEntityByName("warpprt");
+		model = m_worldDatabase->GetModelEntityByName(g_warpprtName);
 	}
 
 	action->Activate(p_racer, model, m_aimTarget);

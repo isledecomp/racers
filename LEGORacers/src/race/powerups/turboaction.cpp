@@ -8,6 +8,7 @@
 #include "golmodelbase.h"
 #include "menu/runtime/cutsceneparticle.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "race/racesoundsource.h"
 #include "render/gold3drenderdevice.h"
 #include "world/golworlddatabase.h"
@@ -21,14 +22,38 @@ const LegoFloat g_turboSoundMinDistance = 30.0f;
 // GLOBAL: LEGORACERS 0x004b19d8
 const LegoFloat g_turboSoundMaxDistance = 300.0f;
 
+// GLOBAL: LEGORACERS 0x004b19dc
+const LegoChar g_trbsmkeName[] = "trbsmke";
+
 // GLOBAL: LEGORACERS 0x004b19e4
 const LegoFloat g_turboSmokeVelocityScale = 0.7f;
 
-// GLOBAL: LEGORACERS 0x004b1a54
-const LegoFloat g_turboFadeAlphaScale = 0.0028571428f;
+// GLOBAL: LEGORACERS 0x004b19e8
+const LegoChar g_turboL0Name[] = "TurboL0";
 
-// GLOBAL: LEGORACERS 0x004b1a58
-const LegoFloat g_turboEndVolumeBase = 0.6f;
+// GLOBAL: LEGORACERS 0x004b19f0
+const LegoChar g_turboL1Name[] = "TurboL1";
+
+// GLOBAL: LEGORACERS 0x004b19f8
+const LegoChar g_turboL2Name[] = "TurboL2";
+
+// GLOBAL: LEGORACERS 0x004b1a00
+const LegoChar g_turb0f1Name[] = "turb0f1";
+
+// GLOBAL: LEGORACERS 0x004b1a08
+const LegoChar g_turb0f2Name[] = "turb0f2";
+
+// GLOBAL: LEGORACERS 0x004b1a10
+const LegoChar g_turb1f1Name[] = "turb1f1";
+
+// GLOBAL: LEGORACERS 0x004b1a18
+const LegoChar g_turb1f2Name[] = "turb1f2";
+
+// GLOBAL: LEGORACERS 0x004b1a20
+const LegoChar g_turb2f1Name[] = "turb2f1";
+
+// GLOBAL: LEGORACERS 0x004b1a28
+const LegoChar g_turb2f2Name[] = "turb2f2";
 
 // FUNCTION: LEGORACERS 0x0044f580 FOLDED
 LegoS32 TurboAction::GetBrickColor()
@@ -118,19 +143,19 @@ void TurboAction::Activate(Racer* p_racer, LegoU32 p_level)
 	m_level = p_level;
 	switch (p_level) {
 	case 2:
-		model = m_manager->m_worldDatabase->FindAnimatedEntity("TurboL2");
-		effect0 = m_manager->m_worldDatabase->FindAnimatedEntity("turb2f1");
-		effect1 = m_manager->m_worldDatabase->FindAnimatedEntity("turb2f2");
+		model = m_manager->m_worldDatabase->FindAnimatedEntity(g_turboL2Name);
+		effect0 = m_manager->m_worldDatabase->FindAnimatedEntity(g_turb2f1Name);
+		effect1 = m_manager->m_worldDatabase->FindAnimatedEntity(g_turb2f2Name);
 		break;
 	case 1:
-		model = m_manager->m_worldDatabase->FindAnimatedEntity("TurboL1");
-		effect0 = m_manager->m_worldDatabase->FindAnimatedEntity("turb1f1");
-		effect1 = m_manager->m_worldDatabase->FindAnimatedEntity("turb1f2");
+		model = m_manager->m_worldDatabase->FindAnimatedEntity(g_turboL1Name);
+		effect0 = m_manager->m_worldDatabase->FindAnimatedEntity(g_turb1f1Name);
+		effect1 = m_manager->m_worldDatabase->FindAnimatedEntity(g_turb1f2Name);
 		break;
 	case 0:
-		model = m_manager->m_worldDatabase->FindAnimatedEntity("TurboL0");
-		effect0 = m_manager->m_worldDatabase->FindAnimatedEntity("turb0f1");
-		effect1 = m_manager->m_worldDatabase->FindAnimatedEntity("turb0f2");
+		model = m_manager->m_worldDatabase->FindAnimatedEntity(g_turboL0Name);
+		effect0 = m_manager->m_worldDatabase->FindAnimatedEntity(g_turb0f1Name);
+		effect1 = m_manager->m_worldDatabase->FindAnimatedEntity(g_turb0f2Name);
 		break;
 	}
 
@@ -247,7 +272,7 @@ void TurboAction::Update(LegoU32 p_elapsedMs)
 
 	if (m_level == 2 && m_state == c_stateBoosting && m_smokeParticle == NULL && m_stateTimerMs < c_smokeWindowMs &&
 		!(m_manager->m_cheatFlags & c_flyskyhgh)) {
-		m_smokeParticle = m_particleAnimation->SpawnParticle("trbsmke", NULL, NULL, NULL);
+		m_smokeParticle = m_particleAnimation->SpawnParticle(g_trbsmkeName, NULL, NULL, NULL);
 	}
 
 	if (m_smokeParticle != NULL) {
@@ -345,7 +370,7 @@ void TurboAction::DrawTransparent(GolD3DRenderDevice* p_renderer)
 			elapsed = 0;
 		}
 
-		LegoFloat amount = static_cast<LegoFloat>(elapsed) * g_turboFadeAlphaScale;
+		LegoFloat amount = static_cast<LegoFloat>(elapsed) * 0.0028571428f;
 		LegoS32 alpha = static_cast<LegoS32>(amount * 191.0f);
 		p_renderer->SetAlphaOverride(alpha, TRUE);
 	}
@@ -379,7 +404,7 @@ void TurboAction::AdvanceState()
 			);
 		}
 		else {
-			LegoFloat volume = static_cast<LegoFloat>(state) * 0.2f + g_turboEndVolumeBase;
+			LegoFloat volume = static_cast<LegoFloat>(state) * 0.2f + 0.6f;
 			m_soundSource->PlaySpatialSoundById(
 				c_soundEnd,
 				&position,

@@ -1,3 +1,4 @@
+#include "race/raceconstants.h"
 #include "race/racestate.h"
 
 // FUNCTION: LEGORACERS 0x0043d150

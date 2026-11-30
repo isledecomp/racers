@@ -24,10 +24,12 @@
 #include "material/goltexturelist.h"
 #include "menu/menuscreenid.h"
 #include "menu/screens/menugamescreen.h"
+#include "race/raceconstants.h"
 #include "race/racemoderunner.h"
 #include "render/golcommondrawstate.h"
 #include "render/goldrawstate.h"
 #include "save/memorycardsavegame.h"
+#include "silhouettemasks.h"
 #include "surface/gold3dtexture.h"
 
 #include <float.h>
@@ -36,6 +38,13 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004beb70
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004beb74
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(MenuManager, 0x4dd4)
 DECOMP_SIZE_ASSERT(MenuGameContext, 0x4bc8)
@@ -48,22 +57,27 @@ const LegoFloat g_menuManagerMaxFloat = FLT_MAX;
 // GLOBAL: LEGORACERS 0x004beb78
 LegoFloat g_menuViewportParams[7] = {0.04f, 0.04f, 0.04f, 0.04f, 0.39f, 0.4f, 0.04f};
 
-// GLOBAL: LEGORACERS 0x004c4918
-MenuManager* g_menuManager = NULL;
-
-// GLOBAL: LEGORACERS 0x004c4928
-DisplayDriverGuid g_displayDriverGuid = {0};
-
 extern LegoU16 g_randomTable[1024];
 extern LegoU32 g_randomTableIndex;
 
 DECOMP_SIZE_ASSERT(RaceModeRunner, 0x37b8)
 
-// GLOBAL: LEGORACERS 0x004c4914
-RaceModeRunner* g_raceModeRunner = NULL;
+// The original's .bss holds these in declaration order, so all of them have explicit zero initializers
+// (VC6 orders uninitialized globals by a hash of the name). g_raceModeRunner (0x4c4914) is racemoderunner.cpp's:
+// this object's .bss is 8-aligned (g_displayDriverGuid), so it starts at 0x4c4918.
+
+// GLOBAL: LEGORACERS 0x004c4918
+MenuManager* g_menuManager = NULL;
 
 // GLOBAL: LEGORACERS 0x004c491c
-LegoChar g_raceNameBuffer[9];
+LegoChar g_raceNameBuffer[9] = {0};
+
+// GLOBAL: LEGORACERS 0x004c4928
+DisplayDriverGuid g_displayDriverGuid = {0};
+
+// Unreferenced: the original reserves these 0x100 bytes after g_displayDriverGuid.
+// GLOBAL: LEGORACERS 0x004c4938
+undefined g_unk0x004c4938[0x100] = {0};
 
 // FUNCTION: LEGORACERS 0x0042c1b0
 RaceModeRunner::RaceModeRunner()
@@ -460,6 +474,7 @@ void MenuManager::UnloadMenuImages()
 	}
 }
 
+// Copies one save record; the size is a parameter, so the count is loaded before the addresses.
 inline void CopySaveRecord(void* p_dest, const void* p_src, LegoU32 p_size)
 {
 	::memcpy(p_dest, p_src, p_size);
@@ -698,7 +713,7 @@ void MenuManager::Run()
 // FUNCTION: LEGORACERS 0x0042d730
 void MenuManager::PrepareRaceContext()
 {
-	LegoU32 i;
+	LegoU32 saveIndex;
 	GolString string;
 	GolRenderDevice::MaterialColor materialColor;
 	GolRenderDevice::Light light;
@@ -711,9 +726,9 @@ void MenuManager::PrepareRaceContext()
 		context->m_cheatFlags = 0;
 	}
 
-	for (i = 0; i < m_gameContext.m_saveSystem.GetSessionSave().GetRecordCount(); i++) {
-		SaveRecordList::Record* record = m_gameContext.m_saveSystem.GetSessionSave().GetRecord(i);
-		CopySaveRecord(context->m_saveRecords[i], record->m_data, sizeof(context->m_saveRecords[i]));
+	for (saveIndex = 0; saveIndex < m_gameContext.m_saveSystem.GetSessionSave().GetRecordCount(); saveIndex++) {
+		SaveRecordList::Record* record = m_gameContext.m_saveSystem.GetSessionSave().GetRecord(saveIndex);
+		CopySaveRecord(context->m_saveRecords[saveIndex], record->m_data, sizeof(context->m_saveRecords[saveIndex]));
 	}
 	SaveGame* session = &m_gameContext.m_saveSystem.GetSessionSave();
 	context->m_saveRecordCount = session->GetRecordCount();
@@ -765,8 +780,12 @@ void MenuManager::PrepareRaceContext()
 		}
 
 		LegoRacers::Context::PlayerSetupSlot* defaultSlot = context->m_playerSetupSlots;
-		for (i = 0; i < context->m_racerCount; i++) {
-			::memcpy(defaultSlot->m_driverName, circuitDefinition->GetDriverName(i), sizeof(defaultSlot->m_driverName));
+		for (saveIndex = 0; saveIndex < context->m_racerCount; saveIndex++) {
+			::memcpy(
+				defaultSlot->m_driverName,
+				circuitDefinition->GetDriverName(saveIndex),
+				sizeof(defaultSlot->m_driverName)
+			);
 			defaultSlot->m_chassisName[0] = '\0';
 			defaultSlot->m_slotState = 2;
 			defaultSlot->m_cosmetics.m_hatIndex = 0;
@@ -817,8 +836,8 @@ void MenuManager::PrepareRaceContext()
 	ReleasePartResources();
 
 	LoadPartResources(TRUE);
-	for (i = 0; i < selectedRecords.GetSelectedRecordCount(); i++) {
-		SaveRecordList::Record* record = selectedRecords.GetSelectedRecord(i);
+	for (saveIndex = 0; saveIndex < selectedRecords.GetSelectedRecordCount(); saveIndex++) {
+		SaveRecordList::Record* record = selectedRecords.GetSelectedRecord(saveIndex);
 
 		rendererState.ResetLighting();
 
@@ -848,32 +867,35 @@ void MenuManager::PrepareRaceContext()
 		BuildPlayerCarModel(record, slots, &rendererState);
 		BuildPlayerDriverModel(record, slots, &rendererState);
 		LegoU32 recordSource = record->m_recordSource;
-		context->m_playerRecordStates[i].m_recordSource = recordSource;
+		context->m_playerRecordStates[saveIndex].m_recordSource = recordSource;
 		LegoU32 recordSaveIndex = record->m_saveIndex;
-		context->m_playerRecordStates[i].m_saveIndex = recordSaveIndex;
+		context->m_playerRecordStates[saveIndex].m_saveIndex = recordSaveIndex;
 		LegoU32 recordId = record->m_recordId;
-		context->m_playerRecordStates[i].m_recordId = recordId;
+		context->m_playerRecordStates[saveIndex].m_recordId = recordId;
 		record->GetCosmetics(&slots->m_cosmetics);
 		slots->m_slotState = 0;
 
 		slots++;
 	}
 
-	for (i = 0; i < 4; i++) {
-		context->m_bestLapTimes[i] = 0;
-		context->m_bestLapHolders[i] = 0;
-		context->m_bestRaceTimes[i] = 0;
-		context->m_bestRaceHolders[i] = 0;
+	for (saveIndex = 0; saveIndex < 4; saveIndex++) {
+		context->m_bestLapTimes[saveIndex] = 0;
+		context->m_bestLapHolders[saveIndex] = 0;
+		context->m_bestRaceTimes[saveIndex] = 0;
+		context->m_bestRaceHolders[saveIndex] = 0;
 	}
 
 	if (!selectedRecords.GetSelectedRecordCount()) {
 		context->m_playerCount = m_gameContext.m_inputBindings.m_inputManager->GetJoystickCount();
 	}
 
-	for (i = 0; i < context->m_playerCount; i++) {
-		LegoU32 entryIndex =
-			m_gameContext.m_saveSystem.GetGameState().GetState().m_inputBindings.m_players[i].m_selectedEntryIndex;
-		m_gameContext.m_saveSystem.GetGameState().GetInputBindingEntry(i, entryIndex, &context->m_inputBindings[i]);
+	for (saveIndex = 0; saveIndex < context->m_playerCount; saveIndex++) {
+		LegoU32 entryIndex = m_gameContext.m_saveSystem.GetGameState()
+								 .GetState()
+								 .m_inputBindings.m_players[saveIndex]
+								 .m_selectedEntryIndex;
+		m_gameContext.m_saveSystem.GetGameState()
+			.GetInputBindingEntry(saveIndex, entryIndex, &context->m_inputBindings[saveIndex]);
 	}
 
 	if (!selectedRecords.GetSelectedRecordCount()) {

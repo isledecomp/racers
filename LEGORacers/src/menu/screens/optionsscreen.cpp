@@ -5,9 +5,17 @@
 #include "menu/menugamecontext.h"
 #include "menu/menuscreencreateparams.h"
 #include "render/goldrawstate.h"
+#include "silhouettemasks.h"
 #include "util/displaydriverguid.h"
 
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c1d4c
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c1d50
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(OptionsScreen, 0x6750)
 DECOMP_SIZE_ASSERT(OptionsScreen::DriverNameBuffer, 0x64)

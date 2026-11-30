@@ -6,6 +6,7 @@
 #include "material/materialtable.h"
 #include "menu/runtime/cutsceneparticle.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "race/racesoundsource.h"
 
 #include <float.h>

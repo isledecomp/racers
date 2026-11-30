@@ -8,6 +8,10 @@
 
 DECOMP_SIZE_ASSERT(GdbPartFaceGroup, 0x14)
 
+// Nothing references these, but the original keeps them as this object's .data.
+// GLOBAL: LEGORACERS 0x004be1d4
+static LegoU32 g_unusedFaceGroupLimits[3] = {0x400, 0x40, 9};
+
 // FUNCTION: LEGORACERS 0x00407e70
 GdbPartFaceGroup::GdbPartFaceGroup()
 {

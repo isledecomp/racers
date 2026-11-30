@@ -4,6 +4,7 @@
 #include "audio/spatialsoundinstance.h"
 #include "audio/streamingsoundinstance.h"
 #include "camera/golcamera.h"
+#include "carshadowrenderstate.h"
 #include "cmbmodelpart.h"
 #include "golbinparser.h"
 #include "golerror.h"
@@ -13,6 +14,7 @@
 #include "menu/runtime/cutsceneparticle.h"
 #include "menu/runtime/cutsceneplayer.h"
 #include "race/racecameracontroller.h"
+#include "race/raceconstants.h"
 #include "race/raceeventtable.h"
 #include "race/raceforcefeedback.h"
 #include "race/racehud.h"
@@ -21,11 +23,11 @@
 #include "race/timeracemanager.h"
 #include "render/gold3drenderdevice.h"
 #include "surface/gold3dtexture.h"
-#include "util/carshadowrenderstate.h"
 
 DECOMP_SIZE_ASSERT(RaceSetup, 0x1c)
 
-extern const LegoFloat g_rubberBandScale;
+// GLOBAL: LEGORACERS 0x004b09dc
+const LegoFloat g_rubberBandScale = 0.050000001f;
 
 // FUNCTION: LEGORACERS 0x0043a410
 RaceSetup::RaceSetup()

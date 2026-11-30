@@ -8,7 +8,20 @@
 DECOMP_SIZE_ASSERT(RaceDialog, 0x68)
 
 extern LegoFloat g_cosineTable[1024];
-extern const LegoFloat g_selectedPulseAmplitude;
+
+// Used by RaceHud::Draw. In the original they come after RaceHud's literals and before
+// g_selectedPulseAmplitude, so they are defined here.
+// GLOBAL: LEGORACERS 0x004b02e4
+extern const LegoFloat g_unk0x004b02e4 = 0.0057142857f;
+
+// GLOBAL: LEGORACERS 0x004b02e8
+extern const LegoFloat g_unk0x004b02e8 = -6.0f;
+
+// GLOBAL: LEGORACERS 0x004b02ec
+extern const LegoFloat g_unk0x004b02ec = -14.0f;
+
+// GLOBAL: LEGORACERS 0x004b02f0
+extern const LegoFloat g_selectedPulseAmplitude = -64.0f;
 
 // FUNCTION: LEGORACERS 0x00427160
 RaceDialog::RaceDialog()
@@ -146,7 +159,7 @@ void RaceDialog::Draw()
 	DrawBackdrop();
 
 	if (m_selecting) {
-		LegoFloat blinkPhase = static_cast<LegoFloat>(static_cast<LegoS32>(m_blinkMs)) * 0.002f;
+		LegoFloat blinkPhase = static_cast<LegoFloat>(static_cast<LegoS32>(m_blinkMs)) / 500.0f;
 		blinkPhase *= 6.2831855f;
 		blinkPhase *= -162.97466f;
 

@@ -5,6 +5,7 @@
 #include "golerror.h"
 #include "golfileparser.h"
 #include "golstream.h"
+#include "race/raceconstants.h"
 #include "world/golworlddatabase.h"
 
 #include <math.h>
@@ -20,6 +21,12 @@ extern const LegoFloat g_ghostPositionQuantizationScale = 32.0f;
 
 // GLOBAL: LEGORACERS 0x004b018c
 extern const LegoFloat g_ghostRotationQuantizationScale = 127.0f;
+
+// GLOBAL: LEGORACERS 0x004b0190
+const LegoChar g_ghostWorldName[] = "ghost";
+
+// GLOBAL: LEGORACERS 0x004b0198
+const LegoChar g_ghostRunName[] = "ghost";
 
 // GLOBAL: LEGORACERS 0x004b01a4
 extern const LegoFloat g_ghostAnimationRateScale = 1.8f;
@@ -129,7 +136,7 @@ void TimeRaceManager::Initialize(
 	m_recordRun->m_initialRotation.m_w = 0.0f;
 
 	m_worldDatabase = m_golExport->CreateWorldDatabase();
-	m_worldDatabase->Load(p_renderer, "ghost", p_binary, 1.0f);
+	m_worldDatabase->Load(p_renderer, g_ghostWorldName, p_binary, 1.0f);
 
 	m_recordGhostMarker = m_worldDatabase->GetAnimatedEntities();
 	m_recordGhostDriver = m_worldDatabase->GetAnimatedEntities() + 1;
@@ -414,7 +421,7 @@ void TimeRaceManager::Draw(GolD3DRenderDevice* p_renderer)
 void TimeRaceManager::PrepareRun()
 {
 	m_flags &= ~c_flagRecordRunValid;
-	LoadGhostRun(m_recordRun, "ghost");
+	LoadGhostRun(m_recordRun, g_ghostRunName);
 	if (0 < m_recordRun->m_sampleCount) {
 		m_flags |= c_flagRecordRunValid;
 	}

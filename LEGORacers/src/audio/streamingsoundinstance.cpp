@@ -5,9 +5,6 @@
 
 DECOMP_SIZE_ASSERT(StreamingSoundInstance, 0x48)
 
-// GLOBAL: LEGORACERS 0x004afc00
-LegoFloat g_streamingSoundPriorityScale = 2048.0f;
-
 // FUNCTION: LEGORACERS 0x0041acb0
 StreamingSoundInstance::StreamingSoundInstance()
 {
@@ -59,7 +56,7 @@ void StreamingSoundInstance::UpdateSpatial(SoundNode* p_node)
 	m_soundBuffer->SetVolume(m_spatialVolume);
 	m_soundBuffer->SetPan(m_spatialPan);
 	m_soundBuffer->SetFrequencyScale(m_spatialFrequencyScale);
-	m_soundBuffer->SetPriority((LegoS32) (m_soundBuffer->GetVolume() * g_streamingSoundPriorityScale));
+	m_soundBuffer->SetPriority((LegoS32) (m_soundBuffer->GetVolume() * 2048.0f));
 }
 
 // FUNCTION: LEGORACERS 0x0041ae00 FOLDED

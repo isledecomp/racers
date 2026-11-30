@@ -46,17 +46,8 @@ public:
 	undefined4 SetExclusiveMode() override;             // vtable+0x40
 	undefined4 SetNonExclusiveMode() override;          // vtable+0x44
 
-	// FUNCTION: LEGORACERS 0x0044f220 FOLDED
-	undefined4 IsBackgroundMode() override // vtable+0x48
-	{
-		return m_cooperativeLevel & DISCL_BACKGROUND;
-	}
-
-	// FUNCTION: LEGORACERS 0x0044f230 FOLDED
-	undefined4 IsExclusiveMode() override // vtable+0x4c
-	{
-		return m_cooperativeLevel & DISCL_EXCLUSIVE;
-	}
+	undefined4 IsBackgroundMode() override; // vtable+0x48
+	undefined4 IsExclusiveMode() override;  // vtable+0x4c
 
 	undefined4 Acquire() override;                                              // vtable+0x50
 	undefined4 Unacquire() override;                                            // vtable+0x54

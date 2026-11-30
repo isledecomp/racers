@@ -5,18 +5,6 @@
 
 DECOMP_SIZE_ASSERT(GolOrientedEntity, 0x58)
 
-// FUNCTION: GOLDP 0x1001ad90 FOLDED
-// FUNCTION: LEGORACERS 0x00403c90
-void GolOrientedEntity::GetAxes(GolVec3* p_dest1, GolVec3* p_dest2) const
-{
-	p_dest1->m_x = m_orientation.m_m[0][0];
-	p_dest1->m_y = m_orientation.m_m[0][1];
-	p_dest1->m_z = m_orientation.m_m[0][2];
-	p_dest2->m_x = m_orientation.m_m[2][0];
-	p_dest2->m_y = m_orientation.m_m[2][1];
-	p_dest2->m_z = m_orientation.m_m[2][2];
-}
-
 // FUNCTION: GOLDP 0x10026ac0
 // FUNCTION: LEGORACERS 0x004108a0
 GolOrientedEntity::GolOrientedEntity()

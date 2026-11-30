@@ -24,32 +24,33 @@ DECOMP_SIZE_ASSERT(GdbPartLibrary::GdbTxtParser, 0x1fc)
 static const LegoU32 g_gdbPartBatchVertexCapacity = 0x40;
 static const LegoU32 g_gdbPartModelDirty = 1;
 
+// The original reserves 0x80 entries (0x100 bytes), though a batch flushes at g_gdbPartBatchVertexCapacity.
 // GLOBAL: LEGORACERS 0x004c2734
-static LegoU16 g_copyBatchSourceVertices[g_gdbPartBatchVertexCapacity];
+static LegoU16 g_copyBatchSourceVertices[0x80] = {0};
 
 // GLOBAL: LEGORACERS 0x004c2834
-static GolModelBase* g_copyModel;
+static GolModelBase* g_copyModel = NULL;
 
 // GLOBAL: LEGORACERS 0x004c2838
-static GdbVertexArray* g_copyVertexArray;
+static GdbVertexArray* g_copyVertexArray = NULL;
 
 // GLOBAL: LEGORACERS 0x004c283c
-static GdbModelIndexArray::Indices* g_copyIndices;
+static GdbModelIndexArray::Indices* g_copyIndices = NULL;
 
 // GLOBAL: LEGORACERS 0x004c2840
-static LegoU32 g_copyBatchVertexStart;
+static LegoU32 g_copyBatchVertexStart = 0;
 
 // GLOBAL: LEGORACERS 0x004c2844
-static LegoU32 g_copyBatchVertexCount;
+static LegoU32 g_copyBatchVertexCount = 0;
 
 // GLOBAL: LEGORACERS 0x004c2848
-static LegoU32 g_copyIndexStart;
+static LegoU32 g_copyIndexStart = 0;
 
 // GLOBAL: LEGORACERS 0x004c284c
-static LegoU32 g_copyBatchIndexCount;
+static LegoU32 g_copyBatchIndexCount = 0;
 
 // GLOBAL: LEGORACERS 0x004c2850
-static LegoU32 g_copyGroupWrite;
+static LegoU32 g_copyGroupWrite = 0;
 
 // FUNCTION: LEGORACERS 0x004075c0
 GdbPartLibrary::GdbPartLibrary()

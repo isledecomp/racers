@@ -6,13 +6,13 @@
 #include <dsound.h>
 
 // GLOBAL: LEGORACERS 0x004afb28
-LegoFloat g_directSoundVolumeScale = -3000.0f;
+extern const LegoFloat g_directSoundVolumeScale = -3000.0f;
 
 // GLOBAL: LEGORACERS 0x004afb2c
-LegoFloat g_minAudibleSoundVolume = 0.005f;
+extern const LegoFloat g_minAudibleSoundVolume = 0.005f;
 
 // GLOBAL: LEGORACERS 0x004afb30
-LegoFloat g_directSoundPanScale = 2500.0f;
+extern const LegoFloat g_directSoundPanScale = 2500.0f;
 
 // FUNCTION: LEGORACERS 0x00419650
 LegoS32 ConvertVolumeToDirectSound(LegoFloat p_volume)

@@ -6,6 +6,7 @@
 #include "golmodelbase.h"
 #include "menu/runtime/cutsceneparticle.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "race/racesoundsource.h"
 #include "render/golcommondrawstate.h"
 #include "render/gold3drenderdevice.h"
@@ -13,8 +14,8 @@
 #include <float.h>
 #include <math.h>
 
-// GLOBAL: LEGORACERS 0x004b1424
-const LegoFloat g_dynamiteLaunchHeight = 5.0f;
+// GLOBAL: LEGORACERS 0x004b142c
+const LegoChar g_dynsprkName[] = "dynsprk";
 
 // GLOBAL: LEGORACERS 0x004b1434
 const LegoFloat g_dynamiteFuseSoundMinDistance = 30.0f;
@@ -236,7 +237,7 @@ void DynamiteAction::AdvanceState()
 		projectileParams.m_targetOffset.m_y = 0.0f;
 		projectileParams.m_targetOffset.m_z = 0.0f;
 		projectileParams.m_lifetimeMs = c_flightLifetimeMs;
-		projectileParams.m_launchHeight = g_dynamiteLaunchHeight;
+		projectileParams.m_launchHeight = g_targetHeightOffset;
 
 		CarVisuals* racerField = &m_ownerRacer->m_visuals;
 		GolVec3 racerPosition;
@@ -258,14 +259,14 @@ void DynamiteAction::AdvanceState()
 			GolVec3 target;
 			target.m_x = racerPosition.m_x + forward.m_x * g_dynamiteThrowDistance;
 			target.m_y = racerPosition.m_y + forward.m_y * g_dynamiteThrowDistance;
-			target.m_z = racerPosition.m_z + forward.m_z * g_dynamiteThrowDistance + g_dynamiteLaunchHeight;
+			target.m_z = racerPosition.m_z + forward.m_z * g_dynamiteThrowDistance + g_targetHeightOffset;
 
 			m_projectile.LaunchAtPoint(&projectileParams, m_ownerRacer, &target, &targetVelocity, TRUE);
 		}
 
 		m_state = c_stateThrown;
 		m_stateTimerMs = c_fuseDurationMs;
-		m_sparkParticle = m_cutsceneAnimation->SpawnParticle("dynsprk", NULL, NULL, NULL);
+		m_sparkParticle = m_cutsceneAnimation->SpawnParticle(g_dynsprkName, NULL, NULL, NULL);
 		if (m_sparkParticle != NULL) {
 			position.m_x -= 0.727681994f;
 			position.m_y += 0.155761003f;

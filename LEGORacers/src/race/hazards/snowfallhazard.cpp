@@ -6,6 +6,7 @@
 #include "golmath.h"
 #include "menu/runtime/cutsceneparticle.h"
 #include "race/hazards/hazardcontext.h"
+#include "race/raceconstants.h"
 #include "race/racer/racer.h"
 #include "types.h"
 
@@ -108,7 +109,7 @@ void SnowfallHazard::Update(undefined4 p_elapsedMs)
 	}
 
 	if (m_snowEnabled && !m_snowParticle) {
-		m_snowParticle = m_particleAnimation->SpawnParticle("snow", NULL, NULL, NULL);
+		m_snowParticle = m_particleAnimation->SpawnParticle(g_snowName, NULL, NULL, NULL);
 		if (m_snowParticle) {
 			m_resetMs = 0;
 		}

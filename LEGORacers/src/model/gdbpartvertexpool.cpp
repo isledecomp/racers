@@ -16,11 +16,11 @@ static const LegoFloat g_gdbPartTexCoordDivisor = 4096.0f;
 // GLOBAL: LEGORACERS 0x004af4b0
 static const LegoFloat g_gdbPartNormalDivisor = 127.0f;
 
-// GLOBAL: LEGORACERS 0x004c2854
-static LegoFloat g_gdbPartNormalScale = 1.0f / g_gdbPartNormalDivisor;
-
 // GLOBAL: LEGORACERS 0x004c2858
 static LegoFloat g_gdbPartTexCoordScale = 1.0f / g_gdbPartTexCoordDivisor;
+
+// GLOBAL: LEGORACERS 0x004c2854
+static LegoFloat g_gdbPartNormalScale = 1.0f / g_gdbPartNormalDivisor;
 
 // FUNCTION: LEGORACERS 0x00407fe0
 GdbPartVertexPool::GdbPartVertexPool()

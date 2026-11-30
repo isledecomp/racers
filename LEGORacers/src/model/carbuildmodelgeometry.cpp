@@ -12,6 +12,7 @@
 #include "model/carbuildmodel.h"
 #include "model/legocolortable.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 #include "surface/color.h"
 #include "surface/gold3dtexture.h"
 #include "world/golworlddatabase.h"
@@ -19,16 +20,23 @@
 #include <float.h>
 #include <string.h>
 
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: LEGORACERS 0x004c2300
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004c2304
+// g_silhouetteFlattenMask
+
 DECOMP_SIZE_ASSERT(CarBuildModel::BuildVertex, 0x28)
 DECOMP_SIZE_ASSERT(CarBuildModel::BuildPrimitive, 0x10)
 DECOMP_SIZE_ASSERT(CarBuildModel::BuildPrimitiveBounds, 0x18)
 DECOMP_SIZE_ASSERT(CarBuildModel::VertexUse, 0x04)
 
-// GLOBAL: LEGORACERS 0x004ceba4
-static CarBuildModel::BuildVertex* g_carBuildModelSortVertices;
-
 // GLOBAL: LEGORACERS 0x004c7674
-static CarBuildModel::VertexUse g_carBuildModelVertexUses[CarBuildModel::c_buildVertexCapacity];
+static CarBuildModel::VertexUse g_carBuildModelVertexUses[CarBuildModel::c_buildVertexCapacity] = {0};
+
+// GLOBAL: LEGORACERS 0x004ceba4
+static CarBuildModel::BuildVertex* g_carBuildModelSortVertices = NULL;
 
 // GLOBAL: LEGORACERS 0x004b480c
 static const LegoFloat g_carBuildModelNegativePlaneEpsilon = -0.0049999999f;

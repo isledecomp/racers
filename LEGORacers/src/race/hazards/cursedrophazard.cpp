@@ -6,6 +6,7 @@
 #include "race/hazards/hazardcontext.h"
 #include "race/powerups/actiontarget.h"
 #include "race/powerups/racepowerupmanager.h"
+#include "race/raceconstants.h"
 #include "types.h"
 
 DECOMP_SIZE_ASSERT(CurseDropHazard, 0x18)
@@ -13,15 +14,15 @@ DECOMP_SIZE_ASSERT(CurseDropHazard, 0x18)
 extern LegoU16 g_randomTable[1024];
 extern LegoU32 g_randomTableIndex;
 
-// GLOBAL: LEGORACERS 0x004b4230
-static const GolVec3 g_curseDropActionDirection = {1.0f, 0.0f, 0.0f};
-
 // GLOBAL: LEGORACERS 0x004b4208
 static const GolVec3 g_curseDropActionPositions[] = {
 	{-357.582703f, 458.126984f, -11.665112f},
 	{-351.203125f, 518.713013f, -94.215683f},
 	{-362.258179f, 397.303925f, -94.959518f},
 };
+
+// GLOBAL: LEGORACERS 0x004b4230
+static const GolVec3 g_curseDropActionDirection = {1.0f, 0.0f, 0.0f};
 
 // FUNCTION: LEGORACERS 0x0048b060 FOLDED
 void CurseDropHazard::Update(undefined4 p_elapsedMs)

@@ -1,38 +1,42 @@
-#include "util/carshadowrenderstate.h"
+#include "carshadowrenderstate.h"
 
 #include "device/golpalettebase.h"
 #include "golmodelentity.h"
 #include "goltexture.h"
 #include "render/gold3drenderdevice.h"
+#include "silhouettemasks.h"
 
 #include <string.h>
+
+// This object's copies of the silhouettemasks.h flags.
+// GLOBAL: GOLDP 0x1005cd64
+// g_silhouetteClearMask
+
+// GLOBAL: GOLDP 0x1005cd68
+// g_silhouetteFlattenMask
+
+// GLOBAL: LEGORACERS 0x004be22c
+// g_silhouetteClearMask
+
+// GLOBAL: LEGORACERS 0x004be230
+// g_silhouetteFlattenMask
 
 DECOMP_SIZE_ASSERT(CarShadowRenderState::TransformedVertex, 0x0c)
 DECOMP_SIZE_ASSERT(CarShadowRenderState, 0x33c)
 
+// GLOBAL: GOLDP 0x10056ecc
 // GLOBAL: LEGORACERS 0x004af55c
-LegoU32 g_nextVertexIndex[3] = {1, 2, 0};
+extern const LegoU32 g_nextVertexIndex[3] = {1, 2, 0};
 
+// GLOBAL: GOLDP 0x10056ed8
 // GLOBAL: LEGORACERS 0x004af568
-LegoU32 g_previousVertexIndex[3] = {2, 0, 1};
+extern const LegoU32 g_previousVertexIndex[3] = {2, 0, 1};
 
-// GLOBAL: LEGORACERS 0x004be22c
-LegoU32 g_silhouetteClearMask = 1;
-
-// GLOBAL: LEGORACERS 0x004be230
-LegoU32 g_silhouetteFlattenMask = 2;
-
+// A float array, not a GolMatrix3: any struct of 8 bytes or more makes VC6 align the object's .data
+// to 8, and both originals keep this object's .data 4-aligned (GOLDP 0x1005cd64).
+// GLOBAL: GOLDP 0x1005cd6c
 // GLOBAL: LEGORACERS 0x004be234
-const GolMatrix3 g_identityMatrix = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-
-// GLOBAL: LEGORACERS 0x004bef68
-LegoU32 g_silhouetteClearFlag = 1;
-
-// GLOBAL: LEGORACERS 0x004bef6c
-LegoU32 g_silhouetteFlattenFlag = 2;
-
-// GLOBAL: LEGORACERS 0x004c67f8
-CarShadowRenderState g_carShadowRenderState;
+LegoFloat g_identityMatrix[3][3] = {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}};
 
 // FUNCTION: LEGORACERS 0x00416030 FOLDED
 void CarShadowRenderState::Begin(GolD3DRenderDevice*, GolModelEntity*, LegoU32)
@@ -166,7 +170,7 @@ void CarShadowRenderState::RenderEntity(GolModelEntity* p_model, LegoU32 p_lodIn
 
 	if (g_silhouetteFlattenMask & m_flags) {
 		p_model->CopyOrientation(&orientation);
-		p_model->SetOrientationMatrix(g_identityMatrix);
+		p_model->SetOrientationMatrix(*(const GolMatrix3*) g_identityMatrix);
 	}
 
 	m_renderer->DrawModelEntityWithScopedState(p_model, this, p_lodIndex);

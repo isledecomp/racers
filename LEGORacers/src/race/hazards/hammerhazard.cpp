@@ -13,6 +13,9 @@
 
 DECOMP_SIZE_ASSERT(HammerHazard, 0x18)
 
+// GLOBAL: LEGORACERS 0x004b440c
+const LegoChar g_rkhammName[] = "rkhamm";
+
 // GLOBAL: LEGORACERS 0x004b4414
 extern const LegoFloat g_hammerStrikeStart0 = 22.0f;
 
@@ -60,7 +63,7 @@ void HammerHazard::Load(HazardContext* p_context, GolFileParser*)
 	m_eventTable = p_context->GetEventTable();
 
 	GolName name;
-	::strncpy(name, "rkhamm", sizeof(name));
+	::strncpy(name, g_rkhammName, sizeof(name));
 	name[6] = '0';
 	name[7] = '2';
 

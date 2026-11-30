@@ -21,6 +21,33 @@ DECOMP_SIZE_ASSERT(InputBindingState::PlayerState, 0x04)
 DECOMP_SIZE_ASSERT(InputBindingState, 0xd0)
 DECOMP_SIZE_ASSERT(PersistentGameState, 0x42c)
 
+// GLOBAL: LEGORACERS 0x004b05dc
+const LegoChar g_englishName[] = "english";
+
+// GLOBAL: LEGORACERS 0x004b05e4
+const LegoChar g_spanishName[] = "spanish";
+
+// GLOBAL: LEGORACERS 0x004b05ec
+const LegoChar g_frenchName[] = "french";
+
+// GLOBAL: LEGORACERS 0x004b05f4
+const LegoChar g_germanName[] = "german";
+
+// GLOBAL: LEGORACERS 0x004b05fc
+const LegoChar g_italianName[] = "italian";
+
+// GLOBAL: LEGORACERS 0x004b0604
+const LegoChar g_danishName[] = "danish";
+
+// GLOBAL: LEGORACERS 0x004b060c
+const LegoChar g_swedishName[] = "swedish";
+
+// GLOBAL: LEGORACERS 0x004b0614
+const LegoChar g_norwegiName[] = "norwegi";
+
+// GLOBAL: LEGORACERS 0x004b061c
+const LegoChar g_dutchName[] = "dutch";
+
 // GLOBAL: LEGORACERS 0x004b0624
 const LegoU32 g_keyboardInputBindingEvents[3][9] = {
 	{
@@ -59,8 +86,17 @@ const LegoU32 g_keyboardInputBindingEvents[3][9] = {
 };
 
 // GLOBAL: LEGORACERS 0x004becd8
-const LegoChar* g_menuLanguageDirectories[9] =
-	{"english", "spanish", "french", "german", "italian", "danish", "swedish", "norwegi", "dutch"};
+const LegoChar* g_menuLanguageDirectories[9] = {
+	g_englishName,
+	g_spanishName,
+	g_frenchName,
+	g_germanName,
+	g_italianName,
+	g_danishName,
+	g_swedishName,
+	g_norwegiName,
+	g_dutchName
+};
 
 extern DisplayDriverGuid g_displayDriverGuid;
 

@@ -95,7 +95,7 @@ LegoS32 SaveGame::LoadFromFile(GolFile& p_file)
 		}
 	}
 
-	m_unk0x10 = recordCount;
+	m_loadedRecordCount = recordCount;
 	m_dirty = 0;
 	return GolStream::e_ioSuccess;
 }

@@ -315,7 +315,7 @@ void SaveRecordList::Initialize()
 	m_usedRecords = 0;
 	m_recordSource = 0;
 	m_saveIndex = 0;
-	m_unk0x10 = 0;
+	m_loadedRecordCount = 0;
 }
 
 // FUNCTION: LEGORACERS 0x0042b720

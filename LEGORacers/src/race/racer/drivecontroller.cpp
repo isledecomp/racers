@@ -41,7 +41,7 @@ extern const LegoFloat g_lowSpeedThreshold = 0.04f;
 extern const LegoFloat g_lowSpeedSteerScale = 0.2f;
 
 // GLOBAL: LEGORACERS 0x004b0074
-extern const LegoFloat g_unk0x004b0074 = 1.0f;
+extern const LegoFloat g_driveControllerThrustScale = 1.0f;
 
 // GLOBAL: LEGORACERS 0x004b0078
 extern const LegoFloat g_returnPathMinClosing = 0.00050000002f;
@@ -50,10 +50,10 @@ extern const LegoFloat g_returnPathMinClosing = 0.00050000002f;
 extern const LegoFloat g_slideSteerAssistMin = 0.050000001f;
 
 // GLOBAL: LEGORACERS 0x004b0080
-extern const LegoFloat g_unk0x004b0080 = 0.03f;
+extern const LegoFloat g_slideMinForwardSpeed = 0.03f;
 
 // GLOBAL: LEGORACERS 0x004b0084
-extern const LegoFloat g_unk0x004b0084 = 0.0089999996f;
+extern const LegoFloat g_stuckSpeedThreshold = 0.0089999996f;
 
 // GLOBAL: LEGORACERS 0x004b0088
 extern const LegoFloat g_returnPathArriveDistance = 3.0f;
@@ -154,7 +154,7 @@ void DriveController::Update(LegoU32 p_elapsedMs)
 
 	flags = m_flags;
 	if (flags & c_flagSliding) {
-		if (m_physics->m_forwardSpeed < g_unk0x004b0080) {
+		if (m_physics->m_forwardSpeed < g_slideMinForwardSpeed) {
 			m_slideMs = 0;
 			ReleaseSlide();
 		}
@@ -219,7 +219,7 @@ void DriveController::UpdateStuckDetection(LegoU32 p_elapsedMs)
 		}
 	}
 	else {
-		if (physics->GetForwardSpeed() > g_unk0x004b0084 || physics->GetForwardSpeed() < -g_unk0x004b0084) {
+		if (physics->GetForwardSpeed() > g_stuckSpeedThreshold || physics->GetForwardSpeed() < -g_stuckSpeedThreshold) {
 			m_stuckMs = 0;
 		}
 		else if (m_stuckMs >= 1000) {
@@ -374,7 +374,7 @@ void DriveController::ApplyThrust()
 		}
 		else {
 			LegoFloat value = m_thrust;
-			value *= g_unk0x004b0074;
+			value *= g_driveControllerThrustScale;
 			m_physics->SetThrust(value);
 		}
 	}

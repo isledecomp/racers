@@ -86,7 +86,7 @@ protected:
 	GolHashTable m_hashTable;           // 0x7dc
 	GolExport* m_golExport;             // 0x800
 	GolDrawState* m_golDrawState;       // 0x804
-	undefined4 m_unk0x808;              // 0x808
+	undefined4 m_displaySurface;        // 0x808
 	GolD3DRenderDevice* m_renderer;     // 0x80c
 	LegoU32 m_width;                    // 0x810
 	LegoU32 m_height;                   // 0x814

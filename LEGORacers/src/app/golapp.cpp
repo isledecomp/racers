@@ -11,7 +11,7 @@ void GolApp::ResetRuntimeState()
 	m_maxFrameDeltaMs = 100;
 	m_golExport = NULL;
 	m_golDrawState = NULL;
-	m_unk0x808 = 0;
+	m_displaySurface = 0;
 	m_renderer = NULL;
 	m_flags = 0;
 	m_width = 0;

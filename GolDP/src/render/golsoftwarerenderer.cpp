@@ -388,33 +388,33 @@ void GolSoftwareRenderer::SetupPipeline(RasterizerPipeline* p_buffer, GolMateria
 		if (m_currentMipmap) {
 			switch (m_currentMipmap->m_sizeLog2) {
 			case MipmapLevel::c_size8:
-				p_buffer->m_triangleRasterizer = FUN_10045520;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture8;
 				break;
 			case MipmapLevel::c_size16:
-				p_buffer->m_triangleRasterizer = FUN_10044ce0;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture16;
 				break;
 			case MipmapLevel::c_size32:
-				p_buffer->m_triangleRasterizer = FUN_100444a0;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture32;
 				break;
 			case MipmapLevel::c_size64:
-				p_buffer->m_triangleRasterizer = FUN_10043c60;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture64;
 				break;
 			case MipmapLevel::c_size128:
-				p_buffer->m_triangleRasterizer = FUN_10043420;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture128;
 				break;
 			case MipmapLevel::c_size256:
-				p_buffer->m_triangleRasterizer = FUN_10042bd0;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture256;
 				break;
 			default:
-				p_buffer->m_triangleRasterizer = FUN_10041a50;
+				p_buffer->m_triangleRasterizer = NoopTriangle8Rasterizer;
 			}
 		}
 		else {
 			if (rasterizerMode & c_flag0x2cBit0) {
-				p_buffer->m_triangleRasterizer = FUN_10042020;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Gouraud;
 			}
 			else {
-				p_buffer->m_triangleRasterizer = FUN_10041a60;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Flat;
 			}
 		}
 	}

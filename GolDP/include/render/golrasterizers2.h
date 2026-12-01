@@ -4,55 +4,55 @@
 #include "d3dtypes.h"
 #include "golrasterizers_shared.h"
 
-void FUN_10041a50(
+void NoopTriangle8Rasterizer(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
 	D3DTLVERTEX* p_vertex2
 );
-void FUN_10041a60(
+void DrawTriangle8Flat(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
 	D3DTLVERTEX* p_vertex2
 );
-void FUN_10042020(
+void DrawTriangle8Gouraud(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
 	D3DTLVERTEX* p_vertex2
 );
-void FUN_10042bd0(
+void DrawTriangle8Texture256(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
 	D3DTLVERTEX* p_vertex2
 );
-void FUN_10043420(
+void DrawTriangle8Texture128(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
 	D3DTLVERTEX* p_vertex2
 );
-void FUN_10043c60(
+void DrawTriangle8Texture64(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
 	D3DTLVERTEX* p_vertex2
 );
-void FUN_100444a0(
+void DrawTriangle8Texture32(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
 	D3DTLVERTEX* p_vertex2
 );
-void FUN_10044ce0(
+void DrawTriangle8Texture16(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
 	D3DTLVERTEX* p_vertex2
 );
-void FUN_10045520(
+void DrawTriangle8Texture8(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,

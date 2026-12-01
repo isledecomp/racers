@@ -148,7 +148,7 @@ void DriverCosmeticTable::Load(LoadParams* p_params)
 		for (LegoU32 i = 0; i < entryCount; i++) {
 			GolName name;
 
-			m_entries[i].m_unk0x00 = 0;
+			m_entries[i].m_stringId = 0;
 			m_entries[i].m_materialName[0] = '\0';
 			m_entries[i].m_textureName[0] = '\0';
 			m_entries[i].m_modelName[0] = '\0';
@@ -176,7 +176,7 @@ void DriverCosmeticTable::Load(LoadParams* p_params)
 			while ((token = parser->GetNextToken()) != GolFileParser::e_rightCurly) {
 				switch (token) {
 				case DdfTxtParser::e_unknown0x33:
-					m_entries[i].m_unk0x00 = parser->ReadInteger();
+					m_entries[i].m_stringId = parser->ReadInteger();
 					break;
 				case DdfTxtParser::e_material:
 					::strncpy(
@@ -373,5 +373,5 @@ void DriverCosmeticTable::CopyCosmetics(LegoU32 p_index, DriverCosmetics* p_cosm
 undefined2* DriverCosmeticTable::GetStringBuffer(const LegoChar* p_name)
 {
 	Entry* entry = static_cast<Entry*>(GetName(p_name));
-	return m_strings.GetStringBuffer(entry->m_unk0x00);
+	return m_strings.GetStringBuffer(entry->m_stringId);
 }

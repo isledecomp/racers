@@ -37,7 +37,7 @@ void MenuIcon::Reset()
 	m_prevSibling = NULL;
 	m_parent = NULL;
 	m_transitionRemainingMs = 0;
-	m_unk0x1a4 = 0;
+	m_activationKeyCode = 0;
 	m_activeKeyCode = 0;
 	m_helpStringId = 0;
 
@@ -653,7 +653,7 @@ MenuWidget* MenuIcon::OnKeyDown(InputEventQueue::Event* p_item, undefined4 p_x, 
 	if (stateFlags & c_flagEnabled) {
 		if (!m_activeKeyCode || m_activeKeyCode == keyCode) {
 			if ((stateFlags & c_flagFocused) || !p_item->m_isRepeat) {
-				if (keyCode == m_unk0x1a4) {
+				if (keyCode == m_activationKeyCode) {
 					activate = TRUE;
 				}
 				else if (stateFlags & c_flagSelected) {

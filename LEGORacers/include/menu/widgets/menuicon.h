@@ -148,7 +148,7 @@ protected:
 	LegoU8 m_visualStateIndex;              // 0x19c
 	undefined m_unk0x19d[0x1a0 - 0x19d];    // 0x19d
 	LegoU32 m_activeKeyCode;                // 0x1a0
-	undefined4 m_unk0x1a4;                  // 0x1a4
+	undefined4 m_activationKeyCode;         // 0x1a4
 };
 
 #endif // MENUICON_H

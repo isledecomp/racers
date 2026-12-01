@@ -13,7 +13,7 @@ public:
 	// SIZE 0x88
 	class CreateParams : public MenuSceneView::CreateParams {
 	public:
-		MenuFrame::CreateParams* m_unk0x84; // 0x84
+		MenuFrame::CreateParams* m_frameParams; // 0x84
 	};
 
 	MenuFramedSceneView();

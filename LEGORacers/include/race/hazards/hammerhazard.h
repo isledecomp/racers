@@ -33,7 +33,7 @@ public:
 
 private:
 	GolAnimatedEntity* m_entity; // 0x10
-	LegoU32 m_unk0x14;           // 0x14
+	LegoU32 m_strikeFlags;       // 0x14
 };
 
 #endif // HAMMERHAZARD_H

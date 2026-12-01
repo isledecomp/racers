@@ -1515,47 +1515,47 @@ void GolD3DRenderDevice::DrawBillboard(GolBillboard& p_param)
 
 // FUNCTION: GOLDP 0x10009b40
 void GolD3DRenderDevice::DrawCString(
-	const LegoChar* p_unk0x04,
+	const LegoChar* p_string,
 	GolFontBase* p_font,
-	LegoS32 p_unk0x0c,
-	LegoS32 p_unk0x10,
-	LegoFloat p_unk0x14,
-	LegoFloat p_unk0x18,
-	Rect* p_unk0x1c,
-	undefined4 p_unk0x20
+	LegoS32 p_x,
+	LegoS32 p_y,
+	LegoFloat p_scaleX,
+	LegoFloat p_scaleY,
+	Rect* p_rect,
+	undefined4 p_centered
 )
 {
-	p_font->DrawString(p_unk0x04, this, p_unk0x0c, p_unk0x10, p_unk0x14, p_unk0x18, p_unk0x1c, p_unk0x20);
+	p_font->DrawString(p_string, this, p_x, p_y, p_scaleX, p_scaleY, p_rect, p_centered);
 }
 
 // FUNCTION: GOLDP 0x10009b70
 void GolD3DRenderDevice::DrawString(
-	GolString* p_unk0x04,
+	GolString* p_string,
 	GolFontBase* p_font,
-	LegoS32 p_unk0x0c,
-	LegoS32 p_unk0x10,
-	LegoFloat p_unk0x14,
-	LegoFloat p_unk0x18,
-	Rect* p_unk0x1c,
-	undefined4 p_unk0x20
+	LegoS32 p_x,
+	LegoS32 p_y,
+	LegoFloat p_scaleX,
+	LegoFloat p_scaleY,
+	Rect* p_rect,
+	undefined4 p_centered
 )
 {
-	p_font->DrawString(p_unk0x04, this, p_unk0x0c, p_unk0x10, p_unk0x14, p_unk0x18, p_unk0x1c, p_unk0x20);
+	p_font->DrawString(p_string, this, p_x, p_y, p_scaleX, p_scaleY, p_rect, p_centered);
 }
 
 // FUNCTION: GOLDP 0x10009ba0
 void GolD3DRenderDevice::DrawStringFitted(
-	GolString* p_unk0x04,
+	GolString* p_string,
 	GolFontBase* p_font,
-	LegoS32 p_unk0x0c,
-	LegoS32 p_unk0x10,
-	LegoFloat p_unk0x14,
-	LegoFloat p_unk0x18,
-	Rect* p_unk0x1c,
-	undefined4 p_unk0x20
+	LegoS32 p_x,
+	LegoS32 p_y,
+	LegoFloat p_scaleX,
+	LegoFloat p_scaleY,
+	Rect* p_rect,
+	undefined4 p_centered
 )
 {
-	p_font->DrawStringFitted(p_unk0x04, this, p_unk0x0c, p_unk0x10, p_unk0x14, p_unk0x18, p_unk0x1c, p_unk0x20);
+	p_font->DrawStringFitted(p_string, this, p_x, p_y, p_scaleX, p_scaleY, p_rect, p_centered);
 }
 
 // FUNCTION: GOLDP 0x10009bd0

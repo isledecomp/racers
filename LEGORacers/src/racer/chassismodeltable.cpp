@@ -18,7 +18,7 @@ DECOMP_SIZE_ASSERT(ChassisModelTable::CmbTxtParser, 0x1fc)
 DECOMP_SIZE_ASSERT(ChassisModelTable::Item, 0x104)
 
 // GLOBAL: LEGORACERS 0x004afe6c
-static const LegoFloat g_unk0x004afe6c = 250000.0f;
+static const LegoFloat g_chassisModelDistance = 250000.0f;
 
 // FUNCTION: LEGORACERS 0x0041d8c0
 ChassisModelTable::ChassisModelTable()
@@ -406,7 +406,7 @@ LegoU32 ChassisModelTable::InstantiateModels(
 			m_models[m_instantiatedCount],
 			m_sceneNodes[m_instantiatedCount],
 			&m_modelParts[m_instantiatedCount],
-			g_unk0x004afe6c
+			g_chassisModelDistance
 		);
 	}
 

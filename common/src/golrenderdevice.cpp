@@ -936,7 +936,7 @@ void GolRenderDevice::DrawModelEntityWithScopedState(GolModelEntity*, GolD3DRend
 }
 
 // FUNCTION: GOLDP 0x1002c010 FOLDED
-void GolRenderDevice::SetViewportRect(LegoS32 p_unk0x04, const LegoFloat* p_unk0x08)
+void GolRenderDevice::SetViewportRect(LegoS32, const LegoFloat*)
 {
 	// empty
 }

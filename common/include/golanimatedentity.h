@@ -100,7 +100,7 @@ public:
 		m_flags = (m_flags & ~(c_flagPartTransition | c_flagLoopCurrentPart | c_flagPartAnimationDone)) |
 				  c_flagRestartQueuedPart | c_flagLoopQueuedPart;
 	}
-	void SetMsPerFrame(LegoFloat p_unk0xb8) { m_msPerFrame = p_unk0xb8; }
+	void SetMsPerFrame(LegoFloat p_msPerFrame) { m_msPerFrame = p_msPerFrame; }
 	void PlayPartScaled(LegoU32 p_partIndex, LegoS32 p_timeScale);
 
 private:

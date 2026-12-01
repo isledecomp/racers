@@ -55,8 +55,8 @@ void MenuInputHandler::Initialize(InputManager* p_inputManager)
 			joystick->SetRepeatDelays(250, 500);
 			joystick->SetDeadZonePercent(60);
 
-			LegoS32 sourceId = joystick->AddDirectionalTrigger(&m_unk0x224);
-			m_unk0x224.Configure(
+			LegoS32 sourceId = joystick->AddDirectionalTrigger(&m_joystickDirectionalTrigger);
+			m_joystickDirectionalTrigger.Configure(
 				sourceId,
 				InputDevice::c_sourceJoystickAxisButton | 0x3,
 				InputDevice::c_sourceJoystickAxisButton | 0x0,
@@ -100,7 +100,7 @@ void MenuInputHandler::Shutdown()
 				joystick->SetEventMappings(NULL, NULL);
 				joystick->SetRepeatEnabled(FALSE);
 				joystick->SetDeadZonePercent(11);
-				joystick->RemoveDirectionalTrigger(&m_unk0x224);
+				joystick->RemoveDirectionalTrigger(&m_joystickDirectionalTrigger);
 			}
 		}
 
@@ -124,10 +124,10 @@ void MenuInputHandler::MapAllJoystickButtons()
 
 		if (joystick != NULL) {
 			for (LegoS32 j = 0; j < joystick->GetButtonCountFast(); j++) {
-				m_unk0x004[j] = 4;
+				m_joystickButtonMappings[j] = 4;
 			}
 
-			joystick->SetEventMappings(m_unk0x004, NULL);
+			joystick->SetEventMappings(m_joystickButtonMappings, NULL);
 		}
 	}
 }

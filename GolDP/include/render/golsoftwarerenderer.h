@@ -84,10 +84,10 @@ public:
 	LegoS32 GetNodeCapacity() const { return m_nodeCapacity; }
 
 	void SetupPipeline(RasterizerPipeline* p_buffer, GolMaterial* p_material, LegoU32 p_index);
-	void FUN_100417a0(TriangleCommand* p_cmds, LegoU32 p_count, LegoFloat);
-	void FUN_100417c0(TriangleCommand* p_cmds, LegoU32 p_count);
-	void FUN_10041830(LegoS32 p_count, LegoBool p_sort);
-	void FUN_10041a20(LegoBool p_sort);
+	void SetCommandSortKeys(TriangleCommand* p_cmds, LegoU32 p_count, LegoFloat);
+	void ComputeCommandDepthSortKeys(TriangleCommand* p_cmds, LegoU32 p_count);
+	void BuildCommandList(LegoS32 p_count, LegoBool p_sort);
+	void DrawCommands(LegoBool p_sort);
 
 	LegoS8 GetPixelFormat() { return m_pixelFormat; }
 	TriangleRasterizerCallback GetCurrentTriangleRasterizer() { return m_currentTriangleRasterizer; }

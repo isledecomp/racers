@@ -614,10 +614,10 @@ GolSoftwareRenderer::~GolSoftwareRenderer()
 }
 
 // FUNCTION: GOLDP 0x100417a0
-void GolSoftwareRenderer::FUN_100417a0(TriangleCommand* p_cmds, LegoU32 p_count, LegoFloat p_arg3)
+void GolSoftwareRenderer::SetCommandSortKeys(TriangleCommand* p_cmds, LegoU32 p_count, LegoFloat p_sortKey)
 {
 	while (p_count) {
-		p_cmds->m_sortKey.m_value = p_arg3;
+		p_cmds->m_sortKey.m_value = p_sortKey;
 		p_cmds++;
 		p_count--;
 	}
@@ -625,7 +625,7 @@ void GolSoftwareRenderer::FUN_100417a0(TriangleCommand* p_cmds, LegoU32 p_count,
 
 #ifdef COMPAT_MODE
 
-void GolSoftwareRenderer::FUN_100417c0(TriangleCommand* p_cmds, LegoU32 p_count)
+void GolSoftwareRenderer::ComputeCommandDepthSortKeys(TriangleCommand* p_cmds, LegoU32 p_count)
 {
 	while (p_count != 0) {
 		LegoS32 sortKey = *reinterpret_cast<LegoS32*>(&m_tlVertices[p_cmds->m_vertexIndex0].sz);
@@ -646,7 +646,7 @@ void GolSoftwareRenderer::FUN_100417c0(TriangleCommand* p_cmds, LegoU32 p_count)
 #else
 
 // FUNCTION: GOLDP 0x100417c0
-__declspec(naked) void GolSoftwareRenderer::FUN_100417c0(TriangleCommand* p_cmds, LegoU32 p_count)
+__declspec(naked) void GolSoftwareRenderer::ComputeCommandDepthSortKeys(TriangleCommand* p_cmds, LegoU32 p_count)
 {
 	__asm {
 		mov edx, dword ptr [esp + 8]
@@ -699,7 +699,7 @@ __declspec(naked) void GolSoftwareRenderer::FUN_100417c0(TriangleCommand* p_cmds
 #endif
 
 // FUNCTION: GOLDP 0x10041830
-void GolSoftwareRenderer::FUN_10041830(LegoS32 p_count, LegoBool p_sort)
+void GolSoftwareRenderer::BuildCommandList(LegoS32 p_count, LegoBool p_sort)
 {
 	TriangleCommand* buckets0[256];
 	TriangleCommand* buckets1[256];
@@ -902,7 +902,7 @@ __declspec(naked) void GolSoftwareRenderer::DrawCommandList()
 #endif
 
 // FUNCTION: GOLDP 0x10041a20
-void GolSoftwareRenderer::FUN_10041a20(LegoBool p_sort)
+void GolSoftwareRenderer::DrawCommands(LegoBool p_sort)
 {
 	if (m_commandHead == NULL) {
 		return;

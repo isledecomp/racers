@@ -1258,7 +1258,7 @@ void GolD3DRenderDevice::EndFrame()
 		}
 	}
 	else {
-		m_softwareRenderer.FUN_10041830(m_triangleCommandCount, TRUE);
+		m_softwareRenderer.BuildCommandList(m_triangleCommandCount, TRUE);
 		if (m_triangleCommandCount != 0) {
 			m_softwareRenderer.SetTlVertexCount(m_nextVertexIndex);
 
@@ -1268,7 +1268,7 @@ void GolD3DRenderDevice::EndFrame()
 				->LockPixels(&pixels, &pitch, GolSurface::c_lockRequestRead | GolSurface::c_lockRequestWrite);
 			if (pixels != NULL) {
 				m_softwareRenderer.SetRenderTarget(pixels, pitch);
-				m_softwareRenderer.FUN_10041a20(FALSE);
+				m_softwareRenderer.DrawCommands(FALSE);
 				m_renderTargetInfo->UnlockPixels();
 			}
 		}
@@ -1735,10 +1735,10 @@ void GolD3DRenderDevice::DrawTriangle(
 			cmd->m_vertexIndex2 = m_nextVertexIndex++;
 			cmd->m_rasterizer = m_rasterizerPipelines.m_pipelines[0];
 			if (m_flags & c_flagZBufferActive) {
-				m_softwareRenderer.FUN_100417c0(cmd, 1);
+				m_softwareRenderer.ComputeCommandDepthSortKeys(cmd, 1);
 			}
 			else {
-				m_softwareRenderer.FUN_100417a0(cmd, 1, m_flatDepth);
+				m_softwareRenderer.SetCommandSortKeys(cmd, 1, m_flatDepth);
 			}
 		}
 	}
@@ -1789,10 +1789,10 @@ void GolD3DRenderDevice::DrawTriangleStrip(D3DTLVERTEX* p_vertices, LegoU32 p_co
 
 				m_nextVertexIndex += p_count;
 				if (m_flags & c_flagZBufferActive) {
-					m_softwareRenderer.FUN_100417c0(cmd, triangleCount);
+					m_softwareRenderer.ComputeCommandDepthSortKeys(cmd, triangleCount);
 				}
 				else {
-					m_softwareRenderer.FUN_100417a0(cmd, triangleCount, m_flatDepth);
+					m_softwareRenderer.SetCommandSortKeys(cmd, triangleCount, m_flatDepth);
 				}
 			}
 		}
@@ -6198,10 +6198,10 @@ void GolD3DRenderDevice::FUN_10010330(LegoU32 p_firstTriangle, LegoU32 p_triangl
 	}
 
 	if (m_flags & 0x20) {
-		m_softwareRenderer.FUN_100417c0(commandStart, p_triangleCount);
+		m_softwareRenderer.ComputeCommandDepthSortKeys(commandStart, p_triangleCount);
 	}
 	else {
-		m_softwareRenderer.FUN_100417a0(commandStart, p_triangleCount, m_flatDepth);
+		m_softwareRenderer.SetCommandSortKeys(commandStart, p_triangleCount, m_flatDepth);
 	}
 
 	m_triangleCommandCount += p_triangleCount;
@@ -6259,10 +6259,10 @@ void GolD3DRenderDevice::FUN_10010500(LegoU32 p_firstTriangle, LegoU32 p_triangl
 	}
 
 	if (m_flags & 0x20) {
-		m_softwareRenderer.FUN_100417c0(commandStart, p_triangleCount);
+		m_softwareRenderer.ComputeCommandDepthSortKeys(commandStart, p_triangleCount);
 	}
 	else {
-		m_softwareRenderer.FUN_100417a0(commandStart, p_triangleCount, m_flatDepth);
+		m_softwareRenderer.SetCommandSortKeys(commandStart, p_triangleCount, m_flatDepth);
 	}
 
 	m_triangleCommandCount += p_triangleCount;
@@ -6844,10 +6844,10 @@ void GolD3DRenderDevice::FUN_100106d0(LegoU32 p_firstTriangle, LegoU32 p_triangl
 	}
 
 	if (m_flags & 0x20) {
-		m_softwareRenderer.FUN_100417c0(commandStart, p_triangleCount);
+		m_softwareRenderer.ComputeCommandDepthSortKeys(commandStart, p_triangleCount);
 	}
 	else {
-		m_softwareRenderer.FUN_100417a0(commandStart, p_triangleCount, m_flatDepth);
+		m_softwareRenderer.SetCommandSortKeys(commandStart, p_triangleCount, m_flatDepth);
 	}
 
 	m_triangleCommandCount += p_triangleCount;

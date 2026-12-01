@@ -38,7 +38,7 @@ extern const LegoFloat g_surfaceSoundMaxDistance = 300.0f;
 extern const LegoFloat g_surfaceVolumeMax = 1.0f;
 
 // GLOBAL: LEGORACERS 0x004b043c
-extern const LegoFloat g_unk0x004b043c = 0.5f;
+extern const LegoFloat g_surfaceFrequencyMin = 0.5f;
 
 // GLOBAL: LEGORACERS 0x004b0440
 extern const LegoFloat g_surfaceFrequencyMax = 2.0f;
@@ -83,7 +83,7 @@ extern const LegoFloat g_surfaceSoundPitchSpeed = 0.22f;
 extern const LegoFloat g_surfaceSoundFadeInMs = 280.0f;
 
 // GLOBAL: LEGORACERS 0x004b0480
-extern const LegoFloat g_unk0x004b0480 = 0.78539819f;
+extern const LegoFloat g_routeSlideBankMaxAngle = 0.78539819f;
 
 // GLOBAL: LEGORACERS 0x004b0484
 extern const LegoFloat g_routePushImpulseMax = 300.0f;
@@ -377,8 +377,8 @@ void RacerPhysics::Update(LegoS32 p_elapsedMs)
 		m_surfaceSound->SetVelocity(m_velocity);
 
 		LegoFloat frequencyScale = m_speed / g_surfaceSoundPitchSpeed + g_carBuildModelHeightScale;
-		if (frequencyScale < g_unk0x004b043c) {
-			frequencyScale = g_unk0x004b043c;
+		if (frequencyScale < g_surfaceFrequencyMin) {
+			frequencyScale = g_surfaceFrequencyMin;
 		}
 		else if (frequencyScale > g_surfaceFrequencyMax) {
 			frequencyScale = g_surfaceFrequencyMax;
@@ -900,7 +900,7 @@ void RacerPhysics::UpdateRouteSlideBank()
 		dot = -1.0f;
 	}
 
-	m_slideBankTarget = g_unk0x004b0480 * dot;
+	m_slideBankTarget = g_routeSlideBankMaxAngle * dot;
 }
 
 // FUNCTION: LEGORACERS 0x0042a220

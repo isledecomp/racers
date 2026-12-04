@@ -86,9 +86,12 @@ void GolImageList::LoadImageDefinitions(GolD3DRenderDevice* p_renderer, const Le
 
 		GolImage* item = GetItem(i);
 
-		FourBytes name[2];
-		strncpy(&name[0].m_bytes[0], parser->ReadStringWithMaxLength(sizeof(name)), sizeof(name));
-		AddName(&name[0].m_bytes[0], item);
+		union {
+			GolName m_chars;
+			FourBytes m_parts[2];
+		} name;
+		strncpy(name.m_chars, parser->ReadStringWithMaxLength(sizeof(name)), sizeof(name));
+		AddName(name.m_chars, item);
 
 		parser->ReadLeftCurly();
 
@@ -133,8 +136,8 @@ void GolImageList::LoadImageDefinitions(GolD3DRenderDevice* p_renderer, const Le
 			token = parser->GetNextToken();
 		}
 
-		item->m_name[0] = name[0];
-		item->m_name[1] = name[1];
+		item->m_name[0] = name.m_parts[0];
+		item->m_name[1] = name.m_parts[1];
 
 		if (p_renderer->VTable0x110()) {
 			flags = flags | GolTexture::c_textureFlagBit6;

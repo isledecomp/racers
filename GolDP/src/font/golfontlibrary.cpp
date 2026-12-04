@@ -90,9 +90,12 @@ void GolFontLibrary::LoadFontDefinitions(
 
 		GolFontBase* font = GetItem(i);
 
-		FourBytes name[2];
-		::strncpy(&name[0].m_bytes[0], parser->ReadStringWithMaxLength(sizeof(name)), sizeof(name));
-		AddName(&name[0].m_bytes[0], font);
+		union {
+			GolName m_chars;
+			FourBytes m_parts[2];
+		} name;
+		::strncpy(name.m_chars, parser->ReadStringWithMaxLength(sizeof(name)), sizeof(name));
+		AddName(name.m_chars, font);
 
 		parser->ReadLeftCurly();
 
@@ -155,8 +158,8 @@ void GolFontLibrary::LoadFontDefinitions(
 			token = parser->GetNextToken();
 		}
 
-		font->m_nameParts[0] = name[0];
-		font->m_nameParts[1] = name[1];
+		font->m_nameParts[0] = name.m_parts[0];
+		font->m_nameParts[1] = name.m_parts[1];
 		font->m_flags = flags;
 		font->m_color = textColor;
 

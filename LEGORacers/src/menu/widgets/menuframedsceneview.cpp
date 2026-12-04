@@ -22,7 +22,7 @@ LegoBool32 MenuFramedSceneView::CreateFrame(CreateParams* p_createParams)
 {
 	MenuFrame::CreateParams createParams;
 	::memset(&createParams, 0, sizeof(createParams));
-	::memcpy(&createParams, p_createParams->m_unk0x84, sizeof(createParams));
+	::memcpy(&createParams, p_createParams->m_frameParams, sizeof(createParams));
 
 	createParams.m_rect = p_createParams->m_rect;
 	createParams.m_parent = p_createParams->m_parent;

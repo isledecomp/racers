@@ -103,7 +103,7 @@ public:
 	virtual void ClearLights();                                                   // vtable+0x28
 	virtual void SetAmbient(const MaterialColor* p_param);                        // vtable+0x2c
 	virtual void AddLight(const Light* p_param);                                  // vtable+0x30
-	virtual void SetViewportRect(LegoS32 p_unk0x04, const LegoFloat* p_unk0x08);  // vtable+0x34
+	virtual void SetViewportRect(LegoS32, const LegoFloat*);                      // vtable+0x34
 	virtual void VTable0x38();                                                    // vtable+0x38
 	virtual void EnableMipmaps(LegoU32);                                          // vtable+0x3c
 	virtual void DisableMipmaps();                                                // vtable+0x40

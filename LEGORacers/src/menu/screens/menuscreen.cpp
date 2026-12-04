@@ -660,8 +660,8 @@ LegoBool32 MenuScreen::CreateFramedSceneView(MenuFramedSceneView* p_source, unde
 	MenuFramedSceneView::CreateParams createParams = *sourceParams;
 	ApplyWidgetDefaults(&createParams);
 
-	if (createParams.m_unk0x84) {
-		ApplyWidgetDefaults(createParams.m_unk0x84);
+	if (createParams.m_frameParams) {
+		ApplyWidgetDefaults(createParams.m_frameParams);
 	}
 
 	createParams.m_eventCode = p_event;

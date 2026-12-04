@@ -63,7 +63,7 @@ public:
 
 	// SIZE 0x30
 	struct Entry {
-		LegoU16 m_unk0x00;           // 0x00
+		LegoU16 m_stringId;          // 0x00
 		GolName m_materialName;      // 0x02
 		GolName m_textureName;       // 0x0a
 		GolName m_modelName;         // 0x12

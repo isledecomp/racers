@@ -57,25 +57,25 @@ public:
 		const GolSurfaceFormat& p_requestedTextureFormat,
 		GolSurfaceFormat* p_actualTextureFormat,
 		LegoBool32
-	) override;                                                                   // vtable+0x0c
-	GolCommonDrawState* GetDrawState() override;                                  // vtable+0x10
-	GolRenderTarget* GetRenderTargetInfo() override;                              // vtable+0x14
-	void Shutdown() override;                                                     // vtable+0x18
-	void SetClearColor(const ColorRGBA&) override;                                // vtable+0x1c
-	void SetCamera(GolCamera*) override;                                          // vtable+0x20
-	void ClearLights() override;                                                  // vtable+0x28
-	void SetAmbient(const MaterialColor*) override;                               // vtable+0x2c
-	void AddLight(const Light*) override;                                         // vtable+0x30
-	void SetViewportRect(LegoS32 p_unk0x04, const LegoFloat* p_unk0x08) override; // vtable+0x34
-	void VTable0x38() override;                                                   // vtable+0x38
-	void EnableMipmaps(LegoU32) override;                                         // vtable+0x3c
-	void DisableMipmaps() override;                                               // vtable+0x40
-	GolRenderTarget* CreateRenderTarget(undefined2, undefined2) override;         // vtable+0x4c
-	void DestroyRenderTarget(GolRenderTarget*) override;                          // vtable+0x50
-	void BeginFrame(undefined4) override;                                         // vtable+0x54
-	void SetRenderTarget(GolRenderTarget*, undefined4) override;                  // vtable+0x58
-	void ApplyCamera() override;                                                  // vtable+0x5c
-	void ApplyLights() override;                                                  // vtable+0x60
+	) override;                                                           // vtable+0x0c
+	GolCommonDrawState* GetDrawState() override;                          // vtable+0x10
+	GolRenderTarget* GetRenderTargetInfo() override;                      // vtable+0x14
+	void Shutdown() override;                                             // vtable+0x18
+	void SetClearColor(const ColorRGBA&) override;                        // vtable+0x1c
+	void SetCamera(GolCamera*) override;                                  // vtable+0x20
+	void ClearLights() override;                                          // vtable+0x28
+	void SetAmbient(const MaterialColor*) override;                       // vtable+0x2c
+	void AddLight(const Light*) override;                                 // vtable+0x30
+	void SetViewportRect(LegoS32, const LegoFloat*) override;             // vtable+0x34
+	void VTable0x38() override;                                           // vtable+0x38
+	void EnableMipmaps(LegoU32) override;                                 // vtable+0x3c
+	void DisableMipmaps() override;                                       // vtable+0x40
+	GolRenderTarget* CreateRenderTarget(undefined2, undefined2) override; // vtable+0x4c
+	void DestroyRenderTarget(GolRenderTarget*) override;                  // vtable+0x50
+	void BeginFrame(undefined4) override;                                 // vtable+0x54
+	void SetRenderTarget(GolRenderTarget*, undefined4) override;          // vtable+0x58
+	void ApplyCamera() override;                                          // vtable+0x5c
+	void ApplyLights() override;                                          // vtable+0x60
 	void DrawString(
 		GolString*,
 		GolFontBase*,

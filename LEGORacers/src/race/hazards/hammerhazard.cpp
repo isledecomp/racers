@@ -82,7 +82,7 @@ LegoS32 HammerHazard::Reset()
 // FUNCTION: LEGORACERS 0x0048d130
 void HammerHazard::OnActivate(void*)
 {
-	m_unk0x14 = 7;
+	m_strikeFlags = 7;
 	m_state = c_stateActive;
 }
 
@@ -99,17 +99,17 @@ void HammerHazard::Update(undefined4 p_elapsedMs)
 	}
 
 	LegoFloat frame = m_entity->GetPartTimeMs();
-	LegoU32 state = m_unk0x14;
+	LegoU32 state = m_strikeFlags;
 	if ((state & 1) && ((frame > g_hammerStrikeStart0 && frame < g_hammerStrikeEnd0) ||
 						(frame > g_hammerStrikeStart1 && frame < g_hammerStrikeEnd1))) {
 		m_eventTable->FireEventsAt(0x2b, 0x2b, NULL);
-		m_unk0x14 &= ~1;
+		m_strikeFlags &= ~1;
 	}
 	else if (
 		!(state & 1) && ((frame > g_hammerRaisedStart0 && frame < g_hammerRaisedEnd0) ||
 						 (frame > g_hammerRaisedStart1 && frame < g_hammerRaisedEnd1))
 	) {
-		m_unk0x14 = state | 1;
+		m_strikeFlags = state | 1;
 	}
 }
 

@@ -70,7 +70,7 @@ LegoS32 LavaGeyserHazard::ClearFields()
 	m_soundSource = NULL;
 	m_smokeMs = 0;
 	m_eventMs = 0;
-	m_unk0x58 = 0;
+	m_mirror = 0;
 
 	return 0;
 }
@@ -87,7 +87,7 @@ void LavaGeyserHazard::Load(HazardContext* p_context, GolFileParser*)
 	m_eventQueue = p_context->GetEventQueue();
 	m_particleAnimation = p_context->GetParticleAnimation();
 	m_soundSource = p_context->GetSoundSource();
-	m_unk0x58 = p_context->GetMirror();
+	m_mirror = p_context->GetMirror();
 	m_entity = p_context->GetTrackDatabase()->FindAnimatedEntity(g_mmlavblName);
 	m_trigger.SetBoundsRadius(m_entity->GetModel(0)->GetRadius());
 	m_state = c_stateLoaded;
@@ -171,7 +171,7 @@ void LavaGeyserHazard::Update(undefined4 p_elapsedMs)
 		for (LegoS32 i = 0; i < c_lavaPositionCount; i++) {
 			if (frame > g_lavaGeyserLavaStartFrames[i] && frame < g_lavaGeyserLavaEndFrames[i]) {
 				effectPosition = g_lavaGeyserLavaPositions[i];
-				if (m_unk0x58) {
+				if (m_mirror) {
 					effectPosition.m_y = -effectPosition.m_y;
 				}
 
@@ -193,7 +193,7 @@ void LavaGeyserHazard::Update(undefined4 p_elapsedMs)
 			startFrame += 10.0f;
 			if (frame > g_lavaGeyserLavaStartFrames[i] && startFrame > frame) {
 				effectPosition = g_lavaGeyserLavaPositions[i];
-				if (m_unk0x58) {
+				if (m_mirror) {
 					effectPosition.m_y = -effectPosition.m_y;
 				}
 
@@ -209,7 +209,7 @@ void LavaGeyserHazard::Update(undefined4 p_elapsedMs)
 			endFrame += 10.0f;
 			if (frame > g_lavaGeyserLavaEndFrames[i] && endFrame > frame) {
 				effectPosition = g_lavaGeyserLavaPositions[i];
-				if (m_unk0x58) {
+				if (m_mirror) {
 					effectPosition.m_y = -effectPosition.m_y;
 				}
 

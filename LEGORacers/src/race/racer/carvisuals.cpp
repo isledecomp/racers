@@ -40,7 +40,7 @@ extern const LegoFloat g_landingSoundMinDistance = 30.0f;
 extern const LegoFloat g_landingSoundMaxDistance = 300.0f;
 
 // GLOBAL: LEGORACERS 0x004b0af0
-extern const LegoFloat g_unk0x004b0af0 = 15.0f;
+extern const LegoFloat g_shadowDecalDepth = 15.0f;
 
 // GLOBAL: LEGORACERS 0x004b0af4
 extern const LegoFloat g_shadowProbeHeight = 6.0f;
@@ -64,7 +64,7 @@ extern const LegoFloat g_curseOrbitRadius = 6.0f;
 extern const LegoFloat g_curseHoverHeight = 9.0f;
 
 // GLOBAL: LEGORACERS 0x004b0b18
-extern const LegoFloat g_unk0x004b0b18 = 0.0099999998f;
+extern const LegoFloat g_curseShrinkTimeScale = 0.0099999998f;
 
 // GLOBAL: LEGORACERS 0x004b0b1c
 extern const LegoFloat g_curseShrinkRate = 0.065999999f;
@@ -1378,7 +1378,7 @@ void CarVisuals::UpdateCurseEntity(LegoU32 p_elapsedMs)
 	LegoFloat scale = m_curseEntity.GetScale();
 	if (scale > g_curseMinScale) {
 		LegoFloat shrink = elapsed;
-		shrink *= g_unk0x004b0b18;
+		shrink *= g_curseShrinkTimeScale;
 		shrink *= g_curseShrinkRate;
 		scale -= shrink;
 		if (scale < g_curseMinScale) {
@@ -1430,7 +1430,7 @@ void CarVisuals::UpdateShadow(GolCamera* p_camera)
 		}
 		m_shadowDecal.SetLength(length);
 
-		m_shadowDecal.SetDepth(g_unk0x004b0af0);
+		m_shadowDecal.SetDepth(g_shadowDecalDepth);
 		center.m_z += g_shadowProbeHeight;
 
 		DecalGeometry* field = &m_shadowDecal;

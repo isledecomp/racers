@@ -24,9 +24,9 @@ extern const LegoFloat g_ghostAnimationRateScale;
 extern const LegoChar* const g_positionDigits[8];
 extern const LegoS16 g_positionStringIds[8];
 
-extern const LegoFloat g_unk0x004b02e4;
-extern const LegoFloat g_unk0x004b02e8;
-extern const LegoFloat g_unk0x004b02ec;
+extern const LegoFloat g_hudPositionPulseRate;
+extern const LegoFloat g_hudLapLabelPadding;
+extern const LegoFloat g_hudLabelPadding;
 
 // GLOBAL: LEGORACERS 0x004b02d4
 extern const LegoFloat g_hudTopTextOffset = -7.0f;
@@ -35,7 +35,7 @@ extern const LegoFloat g_hudTopTextOffset = -7.0f;
 extern const LegoFloat g_hudBaseScale = 0.0020833334f;
 
 // GLOBAL: LEGORACERS 0x004b02dc
-extern const LegoFloat g_unk0x004b02dc = 0.80000001f;
+extern const LegoFloat g_hudSpeedRetainFactor = 0.80000001f;
 
 // GLOBAL: LEGORACERS 0x004be8a8
 const LegoChar* g_hudFontName = "font_ths";
@@ -557,7 +557,7 @@ void RaceHud::Draw()
 
 		textWidth = static_cast<LegoS32>(GOL_MUL((static_cast<LegoFloat>(textWidth)), m_textScale));
 		LegoFloat paddingScale = m_textScale;
-		paddingScale *= g_unk0x004b02ec;
+		paddingScale *= g_hudLabelPadding;
 		LegoS32 labelPadding = static_cast<LegoS32>(paddingScale);
 		LegoS32 labelOffset =
 			static_cast<LegoS32>(GOL_MUL(static_cast<LegoFloat>(textWidth - labelPadding), m_textScaleX));
@@ -571,7 +571,7 @@ void RaceHud::Draw()
 		m_font->MeasureString(&m_labelString, &textWidth, &textHeight);
 		textWidth = static_cast<LegoS32>(GOL_MUL(static_cast<LegoFloat>(textWidth), m_textScale));
 		paddingScale = m_textScale;
-		paddingScale *= g_unk0x004b02e8;
+		paddingScale *= g_hudLapLabelPadding;
 		labelPadding = static_cast<LegoS32>(paddingScale);
 		labelOffset = static_cast<LegoS32>(static_cast<LegoFloat>(textWidth - labelPadding) * m_textScaleX);
 		lapLabelX -= labelOffset;
@@ -589,7 +589,7 @@ void RaceHud::Draw()
 			m_font->MeasureString(&m_labelString, &textWidth, &textHeight);
 			textWidth = static_cast<LegoS32>(static_cast<LegoFloat>(textWidth) * m_textScale);
 			paddingScale = m_textScale;
-			paddingScale *= g_unk0x004b02ec;
+			paddingScale *= g_hudLabelPadding;
 			labelPadding = static_cast<LegoS32>(paddingScale);
 			labelOffset = static_cast<LegoS32>(static_cast<LegoFloat>(textWidth - labelPadding) * m_textScaleX);
 			scaleY = m_scaleY;
@@ -643,11 +643,11 @@ void RaceHud::Draw()
 				}
 				else if (m_positionPulseMs > 175) {
 					LegoU32 timer = m_positionPulseMs - 175;
-					positionScale = 2.0f - static_cast<LegoFloat>(static_cast<LegoS32>(timer)) * g_unk0x004b02e4;
+					positionScale = 2.0f - static_cast<LegoFloat>(static_cast<LegoS32>(timer)) * g_hudPositionPulseRate;
 				}
 				else {
 					positionScale =
-						static_cast<LegoFloat>(static_cast<LegoS32>(m_positionPulseMs)) * g_unk0x004b02e4 + 1.0f;
+						static_cast<LegoFloat>(static_cast<LegoS32>(m_positionPulseMs)) * g_hudPositionPulseRate + 1.0f;
 				}
 				positionScale *= m_textScale;
 
@@ -811,7 +811,7 @@ void RaceHud::Draw()
 	LegoFloat newSpeed = m_racer->m_physics.m_forwardSpeed;
 	newSpeed *= 0.2f;
 	LegoFloat retainedSpeed = m_speedValue;
-	retainedSpeed *= g_unk0x004b02dc;
+	retainedSpeed *= g_hudSpeedRetainFactor;
 	m_speedValue = newSpeed + retainedSpeed;
 
 	switch (m_gadgetMode) {

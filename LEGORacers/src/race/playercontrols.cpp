@@ -33,7 +33,7 @@ extern const LegoFloat g_slideTurnRate = 16.0f;
 extern const LegoFloat g_steeringLimit = 1.0f;
 
 // GLOBAL: LEGORACERS 0x004b0758
-extern const LegoFloat g_unk0x004b0758 = 0.5f;
+extern const LegoFloat g_throttleReverseDriveValue = 0.5f;
 
 // FUNCTION: LEGORACERS 0x00430020
 PlayerControls::PlayerControls()
@@ -274,7 +274,7 @@ void PlayerControls::UpdateThrottle()
 	}
 
 	if (!(m_racer->m_flags & Racer::c_flagDrifting) && reverseValue < 0.0f && throttleValue > 0.0f) {
-		driveValue = g_unk0x004b0758;
+		driveValue = g_throttleReverseDriveValue;
 	}
 
 	if (!(m_input.m_stateFlags & c_stateControlMask)) {

@@ -107,17 +107,90 @@ extern const __int64 g_unk0x10057a00 = 0x0020000000010400i64;
 
 // GLOBAL: GOLDP 0x10057a08
 extern const GolSoftwareRenderer::SpanRasterizerCallback g_spanRasterizers[84] = {
-	FUN_10034db0, FUN_10036330, FUN_100378b0, FUN_10038e30, FUN_1003a3b0, FUN_1003b930, FUN_10034c40, FUN_100361c0,
-	FUN_10037740, FUN_10038cc0, FUN_1003a240, FUN_1003b7c0, FUN_10034b10, FUN_10036090, FUN_10037610, FUN_10038b90,
-	FUN_1003a110, FUN_1003b690, FUN_10034980, FUN_10035f00, FUN_10037480, FUN_10038a00, FUN_10039f80, FUN_1003b500,
-	FUN_100345e0, FUN_10035b60, FUN_100370e0, FUN_10038660, FUN_10039be0, FUN_1003b160, FUN_100344a0, FUN_10035a20,
-	FUN_10036fa0, FUN_10038520, FUN_10039aa0, FUN_1003b020, FUN_10034850, FUN_10035dd0, FUN_10037350, FUN_100388d0,
-	FUN_10039e50, FUN_1003b3d0, FUN_10034720, FUN_10035ca0, FUN_10037220, FUN_100387a0, FUN_10039d20, FUN_1003b2a0,
-	FUN_10033a20, FUN_10034fc0, FUN_10036540, FUN_10037ac0, FUN_10039040, FUN_1003a5c0, FUN_10033900, FUN_10034ea0,
-	FUN_10036420, FUN_100379a0, FUN_10038f20, FUN_1003a4a0, FUN_10033d90, FUN_10035330, FUN_100368b0, FUN_10037e30,
-	FUN_100393b0, FUN_1003a930, FUN_10033b40, FUN_100350e0, FUN_10036660, FUN_10037be0, FUN_10039160, FUN_1003a6e0,
-	FUN_10034240, FUN_100357d0, FUN_10036d50, FUN_100382d0, FUN_10039850, FUN_1003add0, FUN_10033fe0, FUN_10035580,
-	FUN_10036b00, FUN_10038080, FUN_10039600, FUN_1003ab80,
+	DrawSpan16Texture256,
+	DrawSpan16Texture128,
+	DrawSpan16Texture64,
+	DrawSpan16Texture32,
+	DrawSpan16Texture16,
+	DrawSpan16Texture8,
+	DrawSpan16Texture256ColorKey,
+	DrawSpan16Texture128ColorKey,
+	DrawSpan16Texture64ColorKey,
+	DrawSpan16Texture32ColorKey,
+	DrawSpan16Texture16ColorKey,
+	DrawSpan16Texture8ColorKey,
+	DrawSpan16Palette256,
+	DrawSpan16Palette128,
+	DrawSpan16Palette64,
+	DrawSpan16Palette32,
+	DrawSpan16Palette16,
+	DrawSpan16Palette8,
+	DrawSpan16Palette256ColorKey,
+	DrawSpan16Palette128ColorKey,
+	DrawSpan16Palette64ColorKey,
+	DrawSpan16Palette32ColorKey,
+	DrawSpan16Palette16ColorKey,
+	DrawSpan16Palette8ColorKey,
+	DrawSpan565Palette256Modulated,
+	DrawSpan565Palette128Modulated,
+	DrawSpan565Palette64Modulated,
+	DrawSpan565Palette32Modulated,
+	DrawSpan565Palette16Modulated,
+	DrawSpan565Palette8Modulated,
+	DrawSpan555Palette256Modulated,
+	DrawSpan555Palette128Modulated,
+	DrawSpan555Palette64Modulated,
+	DrawSpan555Palette32Modulated,
+	DrawSpan555Palette16Modulated,
+	DrawSpan555Palette8Modulated,
+	DrawSpan565Palette256ModulatedMMX,
+	DrawSpan565Palette128ModulatedMMX,
+	DrawSpan565Palette64ModulatedMMX,
+	DrawSpan565Palette32ModulatedMMX,
+	DrawSpan565Palette16ModulatedMMX,
+	DrawSpan565Palette8ModulatedMMX,
+	DrawSpan555Palette256ModulatedMMX,
+	DrawSpan555Palette128ModulatedMMX,
+	DrawSpan555Palette64ModulatedMMX,
+	DrawSpan555Palette32ModulatedMMX,
+	DrawSpan555Palette16ModulatedMMX,
+	DrawSpan555Palette8ModulatedMMX,
+	DrawSpan565Texture32Blend256,
+	DrawSpan565Texture32Blend128,
+	DrawSpan565Texture32Blend64,
+	DrawSpan565Texture32Blend32,
+	DrawSpan565Texture32Blend16,
+	DrawSpan565Texture32Blend8,
+	DrawSpan555Texture32Blend256,
+	DrawSpan555Texture32Blend128,
+	DrawSpan555Texture32Blend64,
+	DrawSpan555Texture32Blend32,
+	DrawSpan555Texture32Blend16,
+	DrawSpan555Texture32Blend8,
+	DrawSpan565Palette256Blend,
+	DrawSpan565Palette128Blend,
+	DrawSpan565Palette64Blend,
+	DrawSpan565Palette32Blend,
+	DrawSpan565Palette16Blend,
+	DrawSpan565Palette8Blend,
+	DrawSpan555Palette256Blend,
+	DrawSpan555Palette128Blend,
+	DrawSpan555Palette64Blend,
+	DrawSpan555Palette32Blend,
+	DrawSpan555Palette16Blend,
+	DrawSpan555Palette8Blend,
+	DrawSpan565Palette256BlendColorKey,
+	DrawSpan565Palette128BlendColorKey,
+	DrawSpan565Palette64BlendColorKey,
+	DrawSpan565Palette32BlendColorKey,
+	DrawSpan565Palette16BlendColorKey,
+	DrawSpan565Palette8BlendColorKey,
+	DrawSpan555Palette256BlendColorKey,
+	DrawSpan555Palette128BlendColorKey,
+	DrawSpan555Palette64BlendColorKey,
+	DrawSpan555Palette32BlendColorKey,
+	DrawSpan555Palette16BlendColorKey,
+	DrawSpan555Palette8BlendColorKey,
 };
 
 // GLOBAL: GOLDP 0x10057b58
@@ -197,7 +270,7 @@ extern const LegoU8 g_unk0x10057c58[1024] = {
 };
 
 // FUNCTION: GOLDP 0x10032c80
-void FUN_10032c80(GolSoftwareRenderer* p_renderer)
+void SelectSoftwareRasterizers(GolSoftwareRenderer* p_renderer)
 {
 	LegoS32 sizeLog2;
 
@@ -206,12 +279,12 @@ void FUN_10032c80(GolSoftwareRenderer* p_renderer)
 	case 0:
 		if ((p_renderer->GetCurrentMipmap() == NULL) || ((p_renderer->GetRasterizerFlags() & 0x100) == 0)) {
 			if (p_renderer->GetRasterizerFlags() & 1) {
-				p_renderer->SetTriangleRasterizer(FUN_1003fce0);
-				p_renderer->SetSpanRasterizer(FUN_100332d0);
+				p_renderer->SetTriangleRasterizer(DrawTriangle555Gouraud);
+				p_renderer->SetSpanRasterizer(DrawSpan555Gouraud);
 			}
 			else {
-				p_renderer->SetTriangleRasterizer(FUN_1003f790);
-				p_renderer->SetSpanRasterizer(FUN_10033270);
+				p_renderer->SetTriangleRasterizer(DrawTriangle16Flat);
+				p_renderer->SetSpanRasterizer(DrawSpan555Flat);
 			}
 		}
 		else {
@@ -284,21 +357,21 @@ void FUN_10032c80(GolSoftwareRenderer* p_renderer)
 				if (p_renderer->GetCurrentMipmap()->m_paletteData) {
 					if (p_renderer->GetRasterizerFlags() & 0x200) {
 						p_renderer->SetTriangleRasterizer(FUN_1003e590);
-						p_renderer->SetSpanRasterizer(FUN_10033890);
+						p_renderer->SetSpanRasterizer(DrawSpan16PaletteGeneric);
 					}
 					else {
 						p_renderer->SetTriangleRasterizer(FUN_1003c780);
-						p_renderer->SetSpanRasterizer(FUN_10033890);
+						p_renderer->SetSpanRasterizer(DrawSpan16PaletteGeneric);
 					}
 				}
 				else {
 					if (p_renderer->GetRasterizerFlags() & 0x200) {
 						p_renderer->SetTriangleRasterizer(FUN_1003ee90);
-						p_renderer->SetSpanRasterizer(FUN_100336d0);
+						p_renderer->SetSpanRasterizer(DrawSpan16TextureGeneric);
 					}
 					else {
 						p_renderer->SetTriangleRasterizer(FUN_1003cf40);
-						p_renderer->SetSpanRasterizer(FUN_100336d0);
+						p_renderer->SetSpanRasterizer(DrawSpan16TextureGeneric);
 					}
 				}
 			}
@@ -307,12 +380,12 @@ void FUN_10032c80(GolSoftwareRenderer* p_renderer)
 	case 1:
 		if ((p_renderer->GetCurrentMipmap() == NULL) || ((p_renderer->GetRasterizerFlags() & 0x100) == 0)) {
 			if (p_renderer->GetRasterizerFlags() & 1) {
-				p_renderer->SetTriangleRasterizer(FUN_10040670);
-				p_renderer->SetSpanRasterizer(FUN_100334d0);
+				p_renderer->SetTriangleRasterizer(DrawTriangle565Gouraud);
+				p_renderer->SetSpanRasterizer(DrawSpan565Gouraud);
 			}
 			else {
-				p_renderer->SetTriangleRasterizer(FUN_1003f790);
-				p_renderer->SetSpanRasterizer(FUN_100332a0);
+				p_renderer->SetTriangleRasterizer(DrawTriangle16Flat);
+				p_renderer->SetSpanRasterizer(DrawSpan565Flat);
 			}
 			break;
 		}
@@ -385,21 +458,21 @@ void FUN_10032c80(GolSoftwareRenderer* p_renderer)
 			if (p_renderer->GetCurrentMipmap()->m_paletteData) {
 				if (p_renderer->GetRasterizerFlags() & 0x200) {
 					p_renderer->SetTriangleRasterizer(FUN_1003e590);
-					p_renderer->SetSpanRasterizer(FUN_10033890);
+					p_renderer->SetSpanRasterizer(DrawSpan16PaletteGeneric);
 				}
 				else {
 					p_renderer->SetTriangleRasterizer(FUN_1003c780);
-					p_renderer->SetSpanRasterizer(FUN_10033890);
+					p_renderer->SetSpanRasterizer(DrawSpan16PaletteGeneric);
 				}
 			}
 			else {
 				if (p_renderer->GetRasterizerFlags() & 0x200) {
 					p_renderer->SetTriangleRasterizer(FUN_1003ee90);
-					p_renderer->SetSpanRasterizer(FUN_100336d0);
+					p_renderer->SetSpanRasterizer(DrawSpan16TextureGeneric);
 				}
 				else {
 					p_renderer->SetTriangleRasterizer(FUN_1003cf40);
-					p_renderer->SetSpanRasterizer(FUN_100336d0);
+					p_renderer->SetSpanRasterizer(DrawSpan16TextureGeneric);
 				}
 			}
 		}
@@ -414,7 +487,7 @@ void FUN_10032c80(GolSoftwareRenderer* p_renderer)
 }
 
 // FUNCTION: GOLDP 0x100330d0
-void FUN_100330d0(GolSoftwareRenderer* p_renderer, MipmapLevel* p_mipmap)
+void SetSoftwareRasterizerMipmap(GolSoftwareRenderer* p_renderer, MipmapLevel* p_mipmap)
 {
 	LegoS32 previousSizeLog2;
 
@@ -429,7 +502,7 @@ void FUN_100330d0(GolSoftwareRenderer* p_renderer, MipmapLevel* p_mipmap)
 
 	if (!p_mipmap) {
 #pragma inline_depth(0)
-		FUN_10032c80(p_renderer);
+		SelectSoftwareRasterizers(p_renderer);
 #pragma inline_depth()
 		return;
 	}
@@ -467,459 +540,459 @@ void FUN_100330d0(GolSoftwareRenderer* p_renderer, MipmapLevel* p_mipmap)
 
 	if (previousSizeLog2 != p_mipmap->m_sizeLog2) {
 #pragma inline_depth(0)
-		FUN_10032c80(p_renderer);
+		SelectSoftwareRasterizers(p_renderer);
 #pragma inline_depth()
 	}
 }
 
 #ifdef COMPAT_MODE
 
-void FUN_10033270()
+void DrawSpan555Flat()
 {
 	STUB(0x10033270);
 }
 
-void FUN_100332a0()
+void DrawSpan565Flat()
 {
 	STUB(0x100332a0);
 }
 
-void FUN_100332d0()
+void DrawSpan555Gouraud()
 {
 	STUB(0x100332d0);
 }
 
-void FUN_100334d0()
+void DrawSpan565Gouraud()
 {
 	STUB(0x100334d0);
 }
 
-void FUN_100336d0()
+void DrawSpan16TextureGeneric()
 {
 	STUB(0x100336d0);
 }
 
-void FUN_10033890()
+void DrawSpan16PaletteGeneric()
 {
 	STUB(0x10033890);
 }
 
-void FUN_10033900()
+void DrawSpan555Texture32Blend256()
 {
 	STUB(0x10033900);
 }
 
-void FUN_10033a20()
+void DrawSpan565Texture32Blend256()
 {
 	STUB(0x10033a20);
 }
 
-void FUN_10033b40()
+void DrawSpan555Palette256Blend()
 {
 	STUB(0x10033b40);
 }
 
-void FUN_10033d90()
+void DrawSpan565Palette256Blend()
 {
 	STUB(0x10033d90);
 }
 
-void FUN_10033fe0()
+void DrawSpan555Palette256BlendColorKey()
 {
 	STUB(0x10033fe0);
 }
 
-void FUN_10034240()
+void DrawSpan565Palette256BlendColorKey()
 {
 	STUB(0x10034240);
 }
 
-void FUN_100344a0()
+void DrawSpan555Palette256Modulated()
 {
 	STUB(0x100344a0);
 }
 
-void FUN_100345e0()
+void DrawSpan565Palette256Modulated()
 {
 	STUB(0x100345e0);
 }
 
-void FUN_10034720()
+void DrawSpan555Palette256ModulatedMMX()
 {
 	STUB(0x10034720);
 }
 
-void FUN_10034850()
+void DrawSpan565Palette256ModulatedMMX()
 {
 	STUB(0x10034850);
 }
 
-void FUN_10034980()
+void DrawSpan16Palette256ColorKey()
 {
 	STUB(0x10034980);
 }
 
-void FUN_10034b10()
+void DrawSpan16Palette256()
 {
 	STUB(0x10034b10);
 }
 
-void FUN_10034c40()
+void DrawSpan16Texture256ColorKey()
 {
 	STUB(0x10034c40);
 }
 
-void FUN_10034db0()
+void DrawSpan16Texture256()
 {
 	STUB(0x10034db0);
 }
 
-void FUN_10034ea0()
+void DrawSpan555Texture32Blend128()
 {
 	STUB(0x10034ea0);
 }
 
-void FUN_10034fc0()
+void DrawSpan565Texture32Blend128()
 {
 	STUB(0x10034fc0);
 }
 
-void FUN_100350e0()
+void DrawSpan555Palette128Blend()
 {
 	STUB(0x100350e0);
 }
 
-void FUN_10035330()
+void DrawSpan565Palette128Blend()
 {
 	STUB(0x10035330);
 }
 
-void FUN_10035580()
+void DrawSpan555Palette128BlendColorKey()
 {
 	STUB(0x10035580);
 }
 
-void FUN_100357d0()
+void DrawSpan565Palette128BlendColorKey()
 {
 	STUB(0x100357d0);
 }
 
-void FUN_10035a20()
+void DrawSpan555Palette128Modulated()
 {
 	STUB(0x10035a20);
 }
 
-void FUN_10035b60()
+void DrawSpan565Palette128Modulated()
 {
 	STUB(0x10035b60);
 }
 
-void FUN_10035ca0()
+void DrawSpan555Palette128ModulatedMMX()
 {
 	STUB(0x10035ca0);
 }
 
-void FUN_10035dd0()
+void DrawSpan565Palette128ModulatedMMX()
 {
 	STUB(0x10035dd0);
 }
 
-void FUN_10035f00()
+void DrawSpan16Palette128ColorKey()
 {
 	STUB(0x10035f00);
 }
 
-void FUN_10036090()
+void DrawSpan16Palette128()
 {
 	STUB(0x10036090);
 }
 
-void FUN_100361c0()
+void DrawSpan16Texture128ColorKey()
 {
 	STUB(0x100361c0);
 }
 
-void FUN_10036330()
+void DrawSpan16Texture128()
 {
 	STUB(0x10036330);
 }
 
-void FUN_10036420()
+void DrawSpan555Texture32Blend64()
 {
 	STUB(0x10036420);
 }
 
-void FUN_10036540()
+void DrawSpan565Texture32Blend64()
 {
 	STUB(0x10036540);
 }
 
-void FUN_10036660()
+void DrawSpan555Palette64Blend()
 {
 	STUB(0x10036660);
 }
 
-void FUN_100368b0()
+void DrawSpan565Palette64Blend()
 {
 	STUB(0x100368b0);
 }
 
-void FUN_10036b00()
+void DrawSpan555Palette64BlendColorKey()
 {
 	STUB(0x10036b00);
 }
 
-void FUN_10036d50()
+void DrawSpan565Palette64BlendColorKey()
 {
 	STUB(0x10036d50);
 }
 
-void FUN_10036fa0()
+void DrawSpan555Palette64Modulated()
 {
 	STUB(0x10036fa0);
 }
 
-void FUN_100370e0()
+void DrawSpan565Palette64Modulated()
 {
 	STUB(0x100370e0);
 }
 
-void FUN_10037220()
+void DrawSpan555Palette64ModulatedMMX()
 {
 	STUB(0x10037220);
 }
 
-void FUN_10037350()
+void DrawSpan565Palette64ModulatedMMX()
 {
 	STUB(0x10037350);
 }
 
-void FUN_10037480()
+void DrawSpan16Palette64ColorKey()
 {
 	STUB(0x10037480);
 }
 
-void FUN_10037610()
+void DrawSpan16Palette64()
 {
 	STUB(0x10037610);
 }
 
-void FUN_10037740()
+void DrawSpan16Texture64ColorKey()
 {
 	STUB(0x10037740);
 }
 
-void FUN_100378b0()
+void DrawSpan16Texture64()
 {
 	STUB(0x100378b0);
 }
 
-void FUN_100379a0()
+void DrawSpan555Texture32Blend32()
 {
 	STUB(0x100379a0);
 }
 
-void FUN_10037ac0()
+void DrawSpan565Texture32Blend32()
 {
 	STUB(0x10037ac0);
 }
 
-void FUN_10037be0()
+void DrawSpan555Palette32Blend()
 {
 	STUB(0x10037be0);
 }
 
-void FUN_10037e30()
+void DrawSpan565Palette32Blend()
 {
 	STUB(0x10037e30);
 }
 
-void FUN_10038080()
+void DrawSpan555Palette32BlendColorKey()
 {
 	STUB(0x10038080);
 }
 
-void FUN_100382d0()
+void DrawSpan565Palette32BlendColorKey()
 {
 	STUB(0x100382d0);
 }
 
-void FUN_10038520()
+void DrawSpan555Palette32Modulated()
 {
 	STUB(0x10038520);
 }
 
-void FUN_10038660()
+void DrawSpan565Palette32Modulated()
 {
 	STUB(0x10038660);
 }
 
-void FUN_100387a0()
+void DrawSpan555Palette32ModulatedMMX()
 {
 	STUB(0x100387a0);
 }
 
-void FUN_100388d0()
+void DrawSpan565Palette32ModulatedMMX()
 {
 	STUB(0x100388d0);
 }
 
-void FUN_10038a00()
+void DrawSpan16Palette32ColorKey()
 {
 	STUB(0x10038a00);
 }
 
-void FUN_10038b90()
+void DrawSpan16Palette32()
 {
 	STUB(0x10038b90);
 }
 
-void FUN_10038cc0()
+void DrawSpan16Texture32ColorKey()
 {
 	STUB(0x10038cc0);
 }
 
-void FUN_10038e30()
+void DrawSpan16Texture32()
 {
 	STUB(0x10038e30);
 }
 
-void FUN_10038f20()
+void DrawSpan555Texture32Blend16()
 {
 	STUB(0x10038f20);
 }
 
-void FUN_10039040()
+void DrawSpan565Texture32Blend16()
 {
 	STUB(0x10039040);
 }
 
-void FUN_10039160()
+void DrawSpan555Palette16Blend()
 {
 	STUB(0x10039160);
 }
 
-void FUN_100393b0()
+void DrawSpan565Palette16Blend()
 {
 	STUB(0x100393b0);
 }
 
-void FUN_10039600()
+void DrawSpan555Palette16BlendColorKey()
 {
 	STUB(0x10039600);
 }
 
-void FUN_10039850()
+void DrawSpan565Palette16BlendColorKey()
 {
 	STUB(0x10039850);
 }
 
-void FUN_10039aa0()
+void DrawSpan555Palette16Modulated()
 {
 	STUB(0x10039aa0);
 }
 
-void FUN_10039be0()
+void DrawSpan565Palette16Modulated()
 {
 	STUB(0x10039be0);
 }
 
-void FUN_10039d20()
+void DrawSpan555Palette16ModulatedMMX()
 {
 	STUB(0x10039d20);
 }
 
-void FUN_10039e50()
+void DrawSpan565Palette16ModulatedMMX()
 {
 	STUB(0x10039e50);
 }
 
-void FUN_10039f80()
+void DrawSpan16Palette16ColorKey()
 {
 	STUB(0x10039f80);
 }
 
-void FUN_1003a110()
+void DrawSpan16Palette16()
 {
 	STUB(0x1003a110);
 }
 
-void FUN_1003a240()
+void DrawSpan16Texture16ColorKey()
 {
 	STUB(0x1003a240);
 }
 
-void FUN_1003a3b0()
+void DrawSpan16Texture16()
 {
 	STUB(0x1003a3b0);
 }
 
-void FUN_1003a4a0()
+void DrawSpan555Texture32Blend8()
 {
 	STUB(0x1003a4a0);
 }
 
-void FUN_1003a5c0()
+void DrawSpan565Texture32Blend8()
 {
 	STUB(0x1003a5c0);
 }
 
-void FUN_1003a6e0()
+void DrawSpan555Palette8Blend()
 {
 	STUB(0x1003a6e0);
 }
 
-void FUN_1003a930()
+void DrawSpan565Palette8Blend()
 {
 	STUB(0x1003a930);
 }
 
-void FUN_1003ab80()
+void DrawSpan555Palette8BlendColorKey()
 {
 	STUB(0x1003ab80);
 }
 
-void FUN_1003add0()
+void DrawSpan565Palette8BlendColorKey()
 {
 	STUB(0x1003add0);
 }
 
-void FUN_1003b020()
+void DrawSpan555Palette8Modulated()
 {
 	STUB(0x1003b020);
 }
 
-void FUN_1003b160()
+void DrawSpan565Palette8Modulated()
 {
 	STUB(0x1003b160);
 }
 
-void FUN_1003b2a0()
+void DrawSpan555Palette8ModulatedMMX()
 {
 	STUB(0x1003b2a0);
 }
 
-void FUN_1003b3d0()
+void DrawSpan565Palette8ModulatedMMX()
 {
 	STUB(0x1003b3d0);
 }
 
-void FUN_1003b500()
+void DrawSpan16Palette8ColorKey()
 {
 	STUB(0x1003b500);
 }
 
-void FUN_1003b690()
+void DrawSpan16Palette8()
 {
 	STUB(0x1003b690);
 }
 
-void FUN_1003b7c0()
+void DrawSpan16Texture8ColorKey()
 {
 	STUB(0x1003b7c0);
 }
 
-void FUN_1003b930()
+void DrawSpan16Texture8()
 {
 	STUB(0x1003b930);
 	// no implementation for modern compilers yet
@@ -985,7 +1058,7 @@ void FUN_1003ee90(
 	STUB(0x1003ee90);
 }
 
-void FUN_1003f790(
+void DrawTriangle16Flat(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -995,7 +1068,7 @@ void FUN_1003f790(
 	STUB(0x1003f790);
 }
 
-void FUN_1003fce0(
+void DrawTriangle555Gouraud(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -1005,7 +1078,7 @@ void FUN_1003fce0(
 	STUB(0x1003fce0);
 }
 
-void FUN_10040670(
+void DrawTriangle565Gouraud(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -1018,7 +1091,7 @@ void FUN_10040670(
 #else
 
 // FUNCTION: GOLDP 0x10033270
-__declspec(naked) void FUN_10033270()
+__declspec(naked) void DrawSpan555Flat()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -1047,7 +1120,7 @@ jmp_1003329b:
 }
 
 // FUNCTION: GOLDP 0x100332a0
-__declspec(naked) void FUN_100332a0()
+__declspec(naked) void DrawSpan565Flat()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -1076,7 +1149,7 @@ jmp_100332cb:
 }
 
 // FUNCTION: GOLDP 0x100332d0
-__declspec(naked) void FUN_100332d0()
+__declspec(naked) void DrawSpan555Gouraud()
 {
 	__asm {
 		mov eax, dword ptr [esp + 0x158]
@@ -1236,7 +1309,7 @@ jmp_100334ca:
 }
 
 // FUNCTION: GOLDP 0x100334d0
-__declspec(naked) void FUN_100334d0()
+__declspec(naked) void DrawSpan565Gouraud()
 {
 	__asm {
 		mov eax, dword ptr [esp + 0x158]
@@ -1396,7 +1469,7 @@ jmp_100336ca:
 }
 
 // FUNCTION: GOLDP 0x100336d0
-__declspec(naked) void FUN_100336d0()
+__declspec(naked) void DrawSpan16TextureGeneric()
 {
 	__asm {
 		mov eax, dword ptr [esp + 0x74]
@@ -1520,7 +1593,7 @@ jmp_10033888:
 }
 
 // FUNCTION: GOLDP 0x10033890
-__declspec(naked) void FUN_10033890()
+__declspec(naked) void DrawSpan16PaletteGeneric()
 {
 	__asm {
 		mov eax, dword ptr [esp + 0x74]
@@ -1559,7 +1632,7 @@ jmp_100338bf:
 }
 
 // FUNCTION: GOLDP 0x10033900
-__declspec(naked) void FUN_10033900()
+__declspec(naked) void DrawSpan555Texture32Blend256()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -1649,7 +1722,7 @@ jmp_10033a03:
 }
 
 // FUNCTION: GOLDP 0x10033a20
-__declspec(naked) void FUN_10033a20()
+__declspec(naked) void DrawSpan565Texture32Blend256()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -1739,7 +1812,7 @@ jmp_10033b23:
 }
 
 // FUNCTION: GOLDP 0x10033b40
-__declspec(naked) void FUN_10033b40()
+__declspec(naked) void DrawSpan555Palette256Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -1912,7 +1985,7 @@ jmp_10033d5f:
 }
 
 // FUNCTION: GOLDP 0x10033d90
-__declspec(naked) void FUN_10033d90()
+__declspec(naked) void DrawSpan565Palette256Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -2085,7 +2158,7 @@ jmp_10033faf:
 }
 
 // FUNCTION: GOLDP 0x10033fe0
-__declspec(naked) void FUN_10033fe0()
+__declspec(naked) void DrawSpan555Palette256BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -2260,7 +2333,7 @@ jmp_1003420b:
 }
 
 // FUNCTION: GOLDP 0x10034240
-__declspec(naked) void FUN_10034240()
+__declspec(naked) void DrawSpan565Palette256BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -2435,7 +2508,7 @@ jmp_1003446b:
 }
 
 // FUNCTION: GOLDP 0x100344a0
-__declspec(naked) void FUN_100344a0()
+__declspec(naked) void DrawSpan555Palette256Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -2516,7 +2589,7 @@ jmp_100344d6:
 }
 
 // FUNCTION: GOLDP 0x100345e0
-__declspec(naked) void FUN_100345e0()
+__declspec(naked) void DrawSpan565Palette256Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -2598,7 +2671,7 @@ jmp_10034616:
 }
 
 // FUNCTION: GOLDP 0x10034720
-__declspec(naked) void FUN_10034720()
+__declspec(naked) void DrawSpan555Palette256ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -2684,7 +2757,7 @@ jmp_100347b7:
 }
 
 // FUNCTION: GOLDP 0x10034850
-__declspec(naked) void FUN_10034850()
+__declspec(naked) void DrawSpan565Palette256ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -2770,7 +2843,7 @@ jmp_100348e7:
 }
 
 // FUNCTION: GOLDP 0x10034980
-__declspec(naked) void FUN_10034980()
+__declspec(naked) void DrawSpan16Palette256ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -2892,7 +2965,7 @@ jmp_10034b0b:
 }
 
 // FUNCTION: GOLDP 0x10034b10
-__declspec(naked) void FUN_10034b10()
+__declspec(naked) void DrawSpan16Palette256()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -2983,7 +3056,7 @@ jmp_10034c3a:
 }
 
 // FUNCTION: GOLDP 0x10034c40
-__declspec(naked) void FUN_10034c40()
+__declspec(naked) void DrawSpan16Texture256ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -3098,7 +3171,7 @@ jmp_10034da9:
 }
 
 // FUNCTION: GOLDP 0x10034db0
-__declspec(naked) void FUN_10034db0()
+__declspec(naked) void DrawSpan16Texture256()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -3179,7 +3252,7 @@ jmp_10034e9a:
 }
 
 // FUNCTION: GOLDP 0x10034ea0
-__declspec(naked) void FUN_10034ea0()
+__declspec(naked) void DrawSpan555Texture32Blend128()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -3269,7 +3342,7 @@ jmp_10034fa3:
 }
 
 // FUNCTION: GOLDP 0x10034fc0
-__declspec(naked) void FUN_10034fc0()
+__declspec(naked) void DrawSpan565Texture32Blend128()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -3359,7 +3432,7 @@ jmp_100350c3:
 }
 
 // FUNCTION: GOLDP 0x100350e0
-__declspec(naked) void FUN_100350e0()
+__declspec(naked) void DrawSpan555Palette128Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -3532,7 +3605,7 @@ jmp_100352fb:
 }
 
 // FUNCTION: GOLDP 0x10035330
-__declspec(naked) void FUN_10035330()
+__declspec(naked) void DrawSpan565Palette128Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -3705,7 +3778,7 @@ jmp_1003554b:
 }
 
 // FUNCTION: GOLDP 0x10035580
-__declspec(naked) void FUN_10035580()
+__declspec(naked) void DrawSpan555Palette128BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -3880,7 +3953,7 @@ jmp_100357a7:
 }
 
 // FUNCTION: GOLDP 0x100357d0
-__declspec(naked) void FUN_100357d0()
+__declspec(naked) void DrawSpan565Palette128BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -4055,7 +4128,7 @@ jmp_100359f7:
 }
 
 // FUNCTION: GOLDP 0x10035a20
-__declspec(naked) void FUN_10035a20()
+__declspec(naked) void DrawSpan555Palette128Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4136,7 +4209,7 @@ jmp_10035a56:
 }
 
 // FUNCTION: GOLDP 0x10035b60
-__declspec(naked) void FUN_10035b60()
+__declspec(naked) void DrawSpan565Palette128Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4218,7 +4291,7 @@ jmp_10035b96:
 }
 
 // FUNCTION: GOLDP 0x10035ca0
-__declspec(naked) void FUN_10035ca0()
+__declspec(naked) void DrawSpan555Palette128ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4304,7 +4377,7 @@ jmp_10035d35:
 }
 
 // FUNCTION: GOLDP 0x10035dd0
-__declspec(naked) void FUN_10035dd0()
+__declspec(naked) void DrawSpan565Palette128ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4390,7 +4463,7 @@ jmp_10035e65:
 }
 
 // FUNCTION: GOLDP 0x10035f00
-__declspec(naked) void FUN_10035f00()
+__declspec(naked) void DrawSpan16Palette128ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4512,7 +4585,7 @@ jmp_10036083:
 }
 
 // FUNCTION: GOLDP 0x10036090
-__declspec(naked) void FUN_10036090()
+__declspec(naked) void DrawSpan16Palette128()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4603,7 +4676,7 @@ jmp_100361b1:
 }
 
 // FUNCTION: GOLDP 0x100361c0
-__declspec(naked) void FUN_100361c0()
+__declspec(naked) void DrawSpan16Texture128ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4718,7 +4791,7 @@ jmp_10036329:
 }
 
 // FUNCTION: GOLDP 0x10036330
-__declspec(naked) void FUN_10036330()
+__declspec(naked) void DrawSpan16Texture128()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4799,7 +4872,7 @@ jmp_1003641a:
 }
 
 // FUNCTION: GOLDP 0x10036420
-__declspec(naked) void FUN_10036420()
+__declspec(naked) void DrawSpan555Texture32Blend64()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4889,7 +4962,7 @@ jmp_10036523:
 }
 
 // FUNCTION: GOLDP 0x10036540
-__declspec(naked) void FUN_10036540()
+__declspec(naked) void DrawSpan565Texture32Blend64()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -4979,7 +5052,7 @@ jmp_10036643:
 }
 
 // FUNCTION: GOLDP 0x10036660
-__declspec(naked) void FUN_10036660()
+__declspec(naked) void DrawSpan555Palette64Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -5152,7 +5225,7 @@ jmp_1003687b:
 }
 
 // FUNCTION: GOLDP 0x100368b0
-__declspec(naked) void FUN_100368b0()
+__declspec(naked) void DrawSpan565Palette64Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -5325,7 +5398,7 @@ jmp_10036acb:
 }
 
 // FUNCTION: GOLDP 0x10036b00
-__declspec(naked) void FUN_10036b00()
+__declspec(naked) void DrawSpan555Palette64BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -5500,7 +5573,7 @@ jmp_10036d27:
 }
 
 // FUNCTION: GOLDP 0x10036d50
-__declspec(naked) void FUN_10036d50()
+__declspec(naked) void DrawSpan565Palette64BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -5675,7 +5748,7 @@ jmp_10036f77:
 }
 
 // FUNCTION: GOLDP 0x10036fa0
-__declspec(naked) void FUN_10036fa0()
+__declspec(naked) void DrawSpan555Palette64Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -5756,7 +5829,7 @@ jmp_10036fd6:
 }
 
 // FUNCTION: GOLDP 0x100370e0
-__declspec(naked) void FUN_100370e0()
+__declspec(naked) void DrawSpan565Palette64Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -5838,7 +5911,7 @@ jmp_10037116:
 }
 
 // FUNCTION: GOLDP 0x10037220
-__declspec(naked) void FUN_10037220()
+__declspec(naked) void DrawSpan555Palette64ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -5924,7 +5997,7 @@ jmp_100372b5:
 }
 
 // FUNCTION: GOLDP 0x10037350
-__declspec(naked) void FUN_10037350()
+__declspec(naked) void DrawSpan565Palette64ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -6010,7 +6083,7 @@ jmp_100373e5:
 }
 
 // FUNCTION: GOLDP 0x10037480
-__declspec(naked) void FUN_10037480()
+__declspec(naked) void DrawSpan16Palette64ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -6132,7 +6205,7 @@ jmp_10037603:
 }
 
 // FUNCTION: GOLDP 0x10037610
-__declspec(naked) void FUN_10037610()
+__declspec(naked) void DrawSpan16Palette64()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -6223,7 +6296,7 @@ jmp_10037731:
 }
 
 // FUNCTION: GOLDP 0x10037740
-__declspec(naked) void FUN_10037740()
+__declspec(naked) void DrawSpan16Texture64ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -6338,7 +6411,7 @@ jmp_100378a1:
 }
 
 // FUNCTION: GOLDP 0x100378b0
-__declspec(naked) void FUN_100378b0()
+__declspec(naked) void DrawSpan16Texture64()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -6419,7 +6492,7 @@ jmp_10037992:
 }
 
 // FUNCTION: GOLDP 0x100379a0
-__declspec(naked) void FUN_100379a0()
+__declspec(naked) void DrawSpan555Texture32Blend32()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -6509,7 +6582,7 @@ jmp_10037aa1:
 }
 
 // FUNCTION: GOLDP 0x10037ac0
-__declspec(naked) void FUN_10037ac0()
+__declspec(naked) void DrawSpan565Texture32Blend32()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -6599,7 +6672,7 @@ jmp_10037bc1:
 }
 
 // FUNCTION: GOLDP 0x10037be0
-__declspec(naked) void FUN_10037be0()
+__declspec(naked) void DrawSpan555Palette32Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -6772,7 +6845,7 @@ jmp_10037dfb:
 }
 
 // FUNCTION: GOLDP 0x10037e30
-__declspec(naked) void FUN_10037e30()
+__declspec(naked) void DrawSpan565Palette32Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -6945,7 +7018,7 @@ jmp_1003804b:
 }
 
 // FUNCTION: GOLDP 0x10038080
-__declspec(naked) void FUN_10038080()
+__declspec(naked) void DrawSpan555Palette32BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -7120,7 +7193,7 @@ jmp_100382a7:
 }
 
 // FUNCTION: GOLDP 0x100382d0
-__declspec(naked) void FUN_100382d0()
+__declspec(naked) void DrawSpan565Palette32BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -7295,7 +7368,7 @@ jmp_100384f7:
 }
 
 // FUNCTION: GOLDP 0x10038520
-__declspec(naked) void FUN_10038520()
+__declspec(naked) void DrawSpan555Palette32Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -7376,7 +7449,7 @@ jmp_10038556:
 }
 
 // FUNCTION: GOLDP 0x10038660
-__declspec(naked) void FUN_10038660()
+__declspec(naked) void DrawSpan565Palette32Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -7458,7 +7531,7 @@ jmp_10038696:
 }
 
 // FUNCTION: GOLDP 0x100387a0
-__declspec(naked) void FUN_100387a0()
+__declspec(naked) void DrawSpan555Palette32ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -7544,7 +7617,7 @@ jmp_10038835:
 }
 
 // FUNCTION: GOLDP 0x100388d0
-__declspec(naked) void FUN_100388d0()
+__declspec(naked) void DrawSpan565Palette32ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -7630,7 +7703,7 @@ jmp_10038965:
 }
 
 // FUNCTION: GOLDP 0x10038a00
-__declspec(naked) void FUN_10038a00()
+__declspec(naked) void DrawSpan16Palette32ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -7752,7 +7825,7 @@ jmp_10038b83:
 }
 
 // FUNCTION: GOLDP 0x10038b90
-__declspec(naked) void FUN_10038b90()
+__declspec(naked) void DrawSpan16Palette32()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -7843,7 +7916,7 @@ jmp_10038cb1:
 }
 
 // FUNCTION: GOLDP 0x10038cc0
-__declspec(naked) void FUN_10038cc0()
+__declspec(naked) void DrawSpan16Texture32ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -7958,7 +8031,7 @@ jmp_10038e21:
 }
 
 // FUNCTION: GOLDP 0x10038e30
-__declspec(naked) void FUN_10038e30()
+__declspec(naked) void DrawSpan16Texture32()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -8039,7 +8112,7 @@ jmp_10038f12:
 }
 
 // FUNCTION: GOLDP 0x10038f20
-__declspec(naked) void FUN_10038f20()
+__declspec(naked) void DrawSpan555Texture32Blend16()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -8129,7 +8202,7 @@ jmp_10039021:
 }
 
 // FUNCTION: GOLDP 0x10039040
-__declspec(naked) void FUN_10039040()
+__declspec(naked) void DrawSpan565Texture32Blend16()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -8219,7 +8292,7 @@ jmp_10039141:
 }
 
 // FUNCTION: GOLDP 0x10039160
-__declspec(naked) void FUN_10039160()
+__declspec(naked) void DrawSpan555Palette16Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -8392,7 +8465,7 @@ jmp_1003937b:
 }
 
 // FUNCTION: GOLDP 0x100393b0
-__declspec(naked) void FUN_100393b0()
+__declspec(naked) void DrawSpan565Palette16Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -8565,7 +8638,7 @@ jmp_100395cb:
 }
 
 // FUNCTION: GOLDP 0x10039600
-__declspec(naked) void FUN_10039600()
+__declspec(naked) void DrawSpan555Palette16BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -8740,7 +8813,7 @@ jmp_10039827:
 }
 
 // FUNCTION: GOLDP 0x10039850
-__declspec(naked) void FUN_10039850()
+__declspec(naked) void DrawSpan565Palette16BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -8915,7 +8988,7 @@ jmp_10039a77:
 }
 
 // FUNCTION: GOLDP 0x10039aa0
-__declspec(naked) void FUN_10039aa0()
+__declspec(naked) void DrawSpan555Palette16Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -8996,7 +9069,7 @@ jmp_10039ad6:
 }
 
 // FUNCTION: GOLDP 0x10039be0
-__declspec(naked) void FUN_10039be0()
+__declspec(naked) void DrawSpan565Palette16Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -9078,7 +9151,7 @@ jmp_10039c16:
 }
 
 // FUNCTION: GOLDP 0x10039d20
-__declspec(naked) void FUN_10039d20()
+__declspec(naked) void DrawSpan555Palette16ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -9164,7 +9237,7 @@ jmp_10039db5:
 }
 
 // FUNCTION: GOLDP 0x10039e50
-__declspec(naked) void FUN_10039e50()
+__declspec(naked) void DrawSpan565Palette16ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -9250,7 +9323,7 @@ jmp_10039ee5:
 }
 
 // FUNCTION: GOLDP 0x10039f80
-__declspec(naked) void FUN_10039f80()
+__declspec(naked) void DrawSpan16Palette16ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -9372,7 +9445,7 @@ jmp_1003a103:
 }
 
 // FUNCTION: GOLDP 0x1003a110
-__declspec(naked) void FUN_1003a110()
+__declspec(naked) void DrawSpan16Palette16()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -9463,7 +9536,7 @@ jmp_1003a231:
 }
 
 // FUNCTION: GOLDP 0x1003a240
-__declspec(naked) void FUN_1003a240()
+__declspec(naked) void DrawSpan16Texture16ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -9578,7 +9651,7 @@ jmp_1003a3a1:
 }
 
 // FUNCTION: GOLDP 0x1003a3b0
-__declspec(naked) void FUN_1003a3b0()
+__declspec(naked) void DrawSpan16Texture16()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -9659,7 +9732,7 @@ jmp_1003a492:
 }
 
 // FUNCTION: GOLDP 0x1003a4a0
-__declspec(naked) void FUN_1003a4a0()
+__declspec(naked) void DrawSpan555Texture32Blend8()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -9749,7 +9822,7 @@ jmp_1003a5a1:
 }
 
 // FUNCTION: GOLDP 0x1003a5c0
-__declspec(naked) void FUN_1003a5c0()
+__declspec(naked) void DrawSpan565Texture32Blend8()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -9839,7 +9912,7 @@ jmp_1003a6c1:
 }
 
 // FUNCTION: GOLDP 0x1003a6e0
-__declspec(naked) void FUN_1003a6e0()
+__declspec(naked) void DrawSpan555Palette8Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -10012,7 +10085,7 @@ jmp_1003a8fb:
 }
 
 // FUNCTION: GOLDP 0x1003a930
-__declspec(naked) void FUN_1003a930()
+__declspec(naked) void DrawSpan565Palette8Blend()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -10185,7 +10258,7 @@ jmp_1003ab4b:
 }
 
 // FUNCTION: GOLDP 0x1003ab80
-__declspec(naked) void FUN_1003ab80()
+__declspec(naked) void DrawSpan555Palette8BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -10360,7 +10433,7 @@ jmp_1003ada7:
 }
 
 // FUNCTION: GOLDP 0x1003add0
-__declspec(naked) void FUN_1003add0()
+__declspec(naked) void DrawSpan565Palette8BlendColorKey()
 {
 	__asm {
 		mov eax, dword ptr [esp + 4]
@@ -10535,7 +10608,7 @@ jmp_1003aff7:
 }
 
 // FUNCTION: GOLDP 0x1003b020
-__declspec(naked) void FUN_1003b020()
+__declspec(naked) void DrawSpan555Palette8Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -10616,7 +10689,7 @@ jmp_1003b056:
 }
 
 // FUNCTION: GOLDP 0x1003b160
-__declspec(naked) void FUN_1003b160()
+__declspec(naked) void DrawSpan565Palette8Modulated()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -10698,7 +10771,7 @@ jmp_1003b196:
 }
 
 // FUNCTION: GOLDP 0x1003b2a0
-__declspec(naked) void FUN_1003b2a0()
+__declspec(naked) void DrawSpan555Palette8ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -10784,7 +10857,7 @@ jmp_1003b335:
 }
 
 // FUNCTION: GOLDP 0x1003b3d0
-__declspec(naked) void FUN_1003b3d0()
+__declspec(naked) void DrawSpan565Palette8ModulatedMMX()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -10870,7 +10943,7 @@ jmp_1003b465:
 }
 
 // FUNCTION: GOLDP 0x1003b500
-__declspec(naked) void FUN_1003b500()
+__declspec(naked) void DrawSpan16Palette8ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -10992,7 +11065,7 @@ jmp_1003b683:
 }
 
 // FUNCTION: GOLDP 0x1003b690
-__declspec(naked) void FUN_1003b690()
+__declspec(naked) void DrawSpan16Palette8()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -11083,7 +11156,7 @@ jmp_1003b7b1:
 }
 
 // FUNCTION: GOLDP 0x1003b7c0
-__declspec(naked) void FUN_1003b7c0()
+__declspec(naked) void DrawSpan16Texture8ColorKey()
 {
 	__asm {
 		lea edi, [ebx + edx*2]
@@ -11198,7 +11271,7 @@ jmp_1003b921:
 }
 
 // FUNCTION: GOLDP 0x1003b930
-__declspec(naked) void FUN_1003b930()
+__declspec(naked) void DrawSpan16Texture8()
 {
 	/*
 	This function does not really fit any known calling convention; see also the invocation sites in `FUN_1003ba30`.
@@ -11296,7 +11369,7 @@ __declspec(naked) void FUN_1003ba30(
 )
 {
 	// We are fairly certain that this was not compiled with MSVC. It is not clear if this code was written
-	// using inline assembly or using a different C compiler. See also FUN_1003b930.
+	// using inline assembly or using a different C compiler. See also DrawSpan16Texture8.
 	__asm {
 		mov eax, dword ptr [esp + 8]
 		mov ecx, dword ptr [esp + 0xc]
@@ -11834,7 +11907,7 @@ jmp_1003c297:
 		sub ecx, edx
 		mov dword ptr [esp + 0x150], ebx
 		jl jmp_1003c2cb
-		; See the explanation in FUN_1003b930
+		; See the explanation in DrawSpan16Texture8
 		call ebp
 jmp_1003c2cb:
 		mov esi, dword ptr [esp + 0x6c]
@@ -15429,7 +15502,7 @@ jmp_1003f77a:
 }
 
 // FUNCTION: GOLDP 0x1003f790
-__declspec(naked) void FUN_1003f790(
+__declspec(naked) void DrawTriangle16Flat(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -15846,7 +15919,7 @@ jmp_1003fcd1:
 }
 
 // FUNCTION: GOLDP 0x1003fce0
-__declspec(naked) void FUN_1003fce0(
+__declspec(naked) void DrawTriangle555Gouraud(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -16495,7 +16568,7 @@ jmp_10040658:
 }
 
 // FUNCTION: GOLDP 0x10040670
-__declspec(naked) void FUN_10040670(
+__declspec(naked) void DrawTriangle565Gouraud(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,

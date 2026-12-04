@@ -19,7 +19,7 @@ DECOMP_SIZE_ASSERT(DriverCosmeticTable::LoadParams, 0x14)
 DECOMP_SIZE_ASSERT(DriverCosmeticTable::Entry, 0x30)
 
 // GLOBAL: LEGORACERS 0x004b00a0
-extern const LegoFloat g_unk0x004b00a0 = 250000.0f;
+extern const LegoFloat g_driverCosmeticModelDistance = 250000.0f;
 
 // FUNCTION: LEGORACERS 0x00420680
 DriverCosmeticTable::DriverCosmeticTable()
@@ -148,7 +148,7 @@ void DriverCosmeticTable::Load(LoadParams* p_params)
 		for (LegoU32 i = 0; i < entryCount; i++) {
 			GolName name;
 
-			m_entries[i].m_unk0x00 = 0;
+			m_entries[i].m_stringId = 0;
 			m_entries[i].m_materialName[0] = '\0';
 			m_entries[i].m_textureName[0] = '\0';
 			m_entries[i].m_modelName[0] = '\0';
@@ -176,7 +176,7 @@ void DriverCosmeticTable::Load(LoadParams* p_params)
 			while ((token = parser->GetNextToken()) != GolFileParser::e_rightCurly) {
 				switch (token) {
 				case DdfTxtParser::e_unknown0x33:
-					m_entries[i].m_unk0x00 = parser->ReadInteger();
+					m_entries[i].m_stringId = parser->ReadInteger();
 					break;
 				case DdfTxtParser::e_material:
 					::strncpy(
@@ -339,7 +339,7 @@ GolAnimatedEntity* DriverCosmeticTable::LoadEntry(Entry* p_entry)
 	m_models[m_loadedEntryCount]->Load(m_renderer, name, m_binary);
 
 	m_loadedEntries[m_loadedEntryCount]
-		.SetModel(m_models[m_loadedEntryCount], m_rootNode, &m_modelParts, g_unk0x004b00a0);
+		.SetModel(m_models[m_loadedEntryCount], m_rootNode, &m_modelParts, g_driverCosmeticModelDistance);
 	m_loadedEntryCount++;
 
 	return &m_loadedEntries[m_loadedEntryCount - 1];
@@ -373,5 +373,5 @@ void DriverCosmeticTable::CopyCosmetics(LegoU32 p_index, DriverCosmetics* p_cosm
 undefined2* DriverCosmeticTable::GetStringBuffer(const LegoChar* p_name)
 {
 	Entry* entry = static_cast<Entry*>(GetName(p_name));
-	return m_strings.GetStringBuffer(entry->m_unk0x00);
+	return m_strings.GetStringBuffer(entry->m_stringId);
 }

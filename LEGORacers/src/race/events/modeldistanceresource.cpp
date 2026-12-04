@@ -6,7 +6,7 @@
 #include <stddef.h>
 
 // GLOBAL: LEGORACERS 0x004b1c1c
-const LegoFloat g_unk0x004b1c1c = -1.0f;
+const LegoFloat g_eventHiddenModelDistance = -1.0f;
 
 DECOMP_SIZE_ASSERT(ModelDistanceResource::InitParams, 0x24)
 DECOMP_SIZE_ASSERT(ModelDistanceResource, 0x34)
@@ -61,7 +61,7 @@ void ModelDistanceResource::Initialize(InitParams* p_params)
 	for (i = 0; i < sizeOfArray(m_modelDistances); i++) {
 		m_modelDistances[i] = m_modelEntity->GetModelDistance(i);
 		if (!m_hideWhenActive) {
-			LegoFloat modelDistance = g_unk0x004b1c1c;
+			LegoFloat modelDistance = g_eventHiddenModelDistance;
 			m_modelEntity->SetModelDistance(i, modelDistance);
 		}
 	}
@@ -81,7 +81,7 @@ void ModelDistanceResource::OnStartAt(GolVec3*)
 {
 	for (LegoU32 i = 0; i < sizeOfArray(m_modelDistances); i++) {
 		if (m_hideWhenActive) {
-			m_modelEntity->SetModelDistance(i, g_unk0x004b1c1c);
+			m_modelEntity->SetModelDistance(i, g_eventHiddenModelDistance);
 		}
 		else {
 			m_modelEntity->SetModelDistance(i, m_modelDistances[i]);
@@ -99,7 +99,7 @@ void ModelDistanceResource::OnEnd()
 			m_modelEntity->SetModelDistance(i, m_modelDistances[i]);
 		}
 		else {
-			m_modelEntity->SetModelDistance(i, g_unk0x004b1c1c);
+			m_modelEntity->SetModelDistance(i, g_eventHiddenModelDistance);
 		}
 	}
 

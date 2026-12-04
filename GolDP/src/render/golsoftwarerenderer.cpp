@@ -332,7 +332,10 @@ void GolSoftwareRenderer::SetupPipeline(RasterizerPipeline* p_buffer, GolMateria
 
 	if (texture) {
 		m_currentMipmap = NULL;
-		FUN_100330d0(this, &reinterpret_cast<GolD3DTexture*>(p_material->GetTexture())->GetMipmaps()[p_index]);
+		SetSoftwareRasterizerMipmap(
+			this,
+			&reinterpret_cast<GolD3DTexture*>(p_material->GetTexture())->GetMipmaps()[p_index]
+		);
 		rasterizerMode = c_flag0x2cBit8;
 
 		if (flags & GolMaterial::c_flagBit19) {
@@ -369,7 +372,7 @@ void GolSoftwareRenderer::SetupPipeline(RasterizerPipeline* p_buffer, GolMateria
 		}
 	}
 	else {
-		FUN_100330d0(this, NULL);
+		SetSoftwareRasterizerMipmap(this, NULL);
 		if (flags & GolMaterial::c_flagGouraudShading) {
 			rasterizerMode = c_flag0x2cBit0;
 		}
@@ -385,38 +388,38 @@ void GolSoftwareRenderer::SetupPipeline(RasterizerPipeline* p_buffer, GolMateria
 		if (m_currentMipmap) {
 			switch (m_currentMipmap->m_sizeLog2) {
 			case MipmapLevel::c_size8:
-				p_buffer->m_triangleRasterizer = FUN_10045520;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture8;
 				break;
 			case MipmapLevel::c_size16:
-				p_buffer->m_triangleRasterizer = FUN_10044ce0;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture16;
 				break;
 			case MipmapLevel::c_size32:
-				p_buffer->m_triangleRasterizer = FUN_100444a0;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture32;
 				break;
 			case MipmapLevel::c_size64:
-				p_buffer->m_triangleRasterizer = FUN_10043c60;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture64;
 				break;
 			case MipmapLevel::c_size128:
-				p_buffer->m_triangleRasterizer = FUN_10043420;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture128;
 				break;
 			case MipmapLevel::c_size256:
-				p_buffer->m_triangleRasterizer = FUN_10042bd0;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Texture256;
 				break;
 			default:
-				p_buffer->m_triangleRasterizer = FUN_10041a50;
+				p_buffer->m_triangleRasterizer = NoopTriangle8Rasterizer;
 			}
 		}
 		else {
 			if (rasterizerMode & c_flag0x2cBit0) {
-				p_buffer->m_triangleRasterizer = FUN_10042020;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Gouraud;
 			}
 			else {
-				p_buffer->m_triangleRasterizer = FUN_10041a60;
+				p_buffer->m_triangleRasterizer = DrawTriangle8Flat;
 			}
 		}
 	}
 	else {
-		FUN_10032c80(this);
+		SelectSoftwareRasterizers(this);
 		p_buffer->m_triangleRasterizer = m_triangleRasterizer;
 		p_buffer->m_spanRasterizer = m_spanRasterizer;
 	}
@@ -425,80 +428,80 @@ void GolSoftwareRenderer::SetupPipeline(RasterizerPipeline* p_buffer, GolMateria
 		if (flags & GolMaterial::c_flagBit21) {
 			if (m_currentMipmap->m_paletteData) {
 				if ((rasterizerMode & c_flag0x2cBit1)) {
-					if (m_spanRasterizer == FUN_10034980) {
+					if (m_spanRasterizer == DrawSpan16Palette256ColorKey) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_100463b0;
 					}
-					else if (m_spanRasterizer == FUN_10035f00) {
+					else if (m_spanRasterizer == DrawSpan16Palette128ColorKey) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_10046340;
 					}
-					else if (m_spanRasterizer == FUN_10037480) {
+					else if (m_spanRasterizer == DrawSpan16Palette64ColorKey) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_100462d0;
 					}
-					else if (m_spanRasterizer == FUN_10038a00) {
+					else if (m_spanRasterizer == DrawSpan16Palette32ColorKey) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_10046260;
 					}
-					else if (m_spanRasterizer == FUN_10039f80) {
+					else if (m_spanRasterizer == DrawSpan16Palette16ColorKey) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_100461f0;
 					}
-					else if (m_spanRasterizer == FUN_1003b500) {
+					else if (m_spanRasterizer == DrawSpan16Palette8ColorKey) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_10046180;
 					}
 				}
 				else {
-					if (m_spanRasterizer == FUN_10034b10) {
+					if (m_spanRasterizer == DrawSpan16Palette256) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_10046120;
 					}
-					else if (m_spanRasterizer == FUN_10036090) {
+					else if (m_spanRasterizer == DrawSpan16Palette128) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_100460c0;
 					}
-					else if (m_spanRasterizer == FUN_10037610) {
+					else if (m_spanRasterizer == DrawSpan16Palette64) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_10046060;
 					}
-					else if (m_spanRasterizer == FUN_10038b90) {
+					else if (m_spanRasterizer == DrawSpan16Palette32) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_10046000;
 					}
-					else if (m_spanRasterizer == FUN_1003a110) {
+					else if (m_spanRasterizer == DrawSpan16Palette16) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_10045fa0;
 					}
-					else if (m_spanRasterizer == FUN_1003b690) {
+					else if (m_spanRasterizer == DrawSpan16Palette8) {
 						p_buffer->m_triangleRasterizer = FUN_10046420;
 						p_buffer->m_spanRasterizer = FUN_10045f40;
 					}
 				}
 			}
 			else {
-				if (m_spanRasterizer == FUN_10034db0) {
+				if (m_spanRasterizer == DrawSpan16Texture256) {
 					p_buffer->m_triangleRasterizer = FUN_10046420;
 					p_buffer->m_spanRasterizer = FUN_10045ef0;
 				}
-				else if (m_spanRasterizer == FUN_10036330) {
+				else if (m_spanRasterizer == DrawSpan16Texture128) {
 					p_buffer->m_triangleRasterizer = FUN_10046420;
 					p_buffer->m_spanRasterizer = FUN_10045ea0;
 				}
-				else if (m_spanRasterizer == FUN_100378b0) {
+				else if (m_spanRasterizer == DrawSpan16Texture64) {
 					p_buffer->m_triangleRasterizer = FUN_10046420;
 					p_buffer->m_spanRasterizer = FUN_10045e50;
 				}
-				else if (m_spanRasterizer == FUN_10038e30) {
+				else if (m_spanRasterizer == DrawSpan16Texture32) {
 					p_buffer->m_triangleRasterizer = FUN_10046420;
 					p_buffer->m_spanRasterizer = FUN_10045e00;
 				}
-				else if (m_spanRasterizer == FUN_1003a3b0) {
+				else if (m_spanRasterizer == DrawSpan16Texture16) {
 					p_buffer->m_triangleRasterizer = FUN_10046420;
 					p_buffer->m_spanRasterizer = FUN_10045db0;
 				}
-				else if (m_spanRasterizer == FUN_1003b930) {
+				else if (m_spanRasterizer == DrawSpan16Texture8) {
 					p_buffer->m_triangleRasterizer = FUN_10046420;
 					p_buffer->m_spanRasterizer = FUN_10045d60;
 				}
@@ -509,28 +512,28 @@ void GolSoftwareRenderer::SetupPipeline(RasterizerPipeline* p_buffer, GolMateria
 		}
 		else {
 			if (!(rasterizerMode & c_flag0x2cBit9)) {
-				if (m_spanRasterizer == FUN_10034b10) {
+				if (m_spanRasterizer == DrawSpan16Palette256) {
 					p_buffer->m_triangleRasterizer = FUN_1004a6d0;
 				}
-				else if (m_spanRasterizer == FUN_10036090) {
+				else if (m_spanRasterizer == DrawSpan16Palette128) {
 					p_buffer->m_triangleRasterizer = FUN_10049e40;
 				}
-				else if (m_spanRasterizer == FUN_10037610) {
+				else if (m_spanRasterizer == DrawSpan16Palette64) {
 					p_buffer->m_triangleRasterizer = FUN_100495b0;
 				}
-				else if (m_spanRasterizer == FUN_10038b90) {
+				else if (m_spanRasterizer == DrawSpan16Palette32) {
 					p_buffer->m_triangleRasterizer = FUN_10048d20;
 				}
-				else if (m_spanRasterizer == FUN_1003a110) {
+				else if (m_spanRasterizer == DrawSpan16Palette16) {
 					p_buffer->m_triangleRasterizer = FUN_10048490;
 				}
-				else if (m_spanRasterizer == FUN_10038e30) {
+				else if (m_spanRasterizer == DrawSpan16Texture32) {
 					p_buffer->m_triangleRasterizer = FUN_10046ba0;
 				}
-				else if (m_spanRasterizer == FUN_1003a3b0) {
+				else if (m_spanRasterizer == DrawSpan16Texture16) {
 					p_buffer->m_triangleRasterizer = FUN_100473f0;
 				}
-				else if (m_spanRasterizer == FUN_1003b930) {
+				else if (m_spanRasterizer == DrawSpan16Texture8) {
 					p_buffer->m_triangleRasterizer = FUN_10047c40;
 				}
 			}
@@ -611,10 +614,10 @@ GolSoftwareRenderer::~GolSoftwareRenderer()
 }
 
 // FUNCTION: GOLDP 0x100417a0
-void GolSoftwareRenderer::FUN_100417a0(TriangleCommand* p_cmds, LegoU32 p_count, LegoFloat p_arg3)
+void GolSoftwareRenderer::SetCommandSortKeys(TriangleCommand* p_cmds, LegoU32 p_count, LegoFloat p_sortKey)
 {
 	while (p_count) {
-		p_cmds->m_sortKey.m_value = p_arg3;
+		p_cmds->m_sortKey.m_value = p_sortKey;
 		p_cmds++;
 		p_count--;
 	}
@@ -622,7 +625,7 @@ void GolSoftwareRenderer::FUN_100417a0(TriangleCommand* p_cmds, LegoU32 p_count,
 
 #ifdef COMPAT_MODE
 
-void GolSoftwareRenderer::FUN_100417c0(TriangleCommand* p_cmds, LegoU32 p_count)
+void GolSoftwareRenderer::ComputeCommandDepthSortKeys(TriangleCommand* p_cmds, LegoU32 p_count)
 {
 	while (p_count != 0) {
 		LegoS32 sortKey = *reinterpret_cast<LegoS32*>(&m_tlVertices[p_cmds->m_vertexIndex0].sz);
@@ -643,7 +646,7 @@ void GolSoftwareRenderer::FUN_100417c0(TriangleCommand* p_cmds, LegoU32 p_count)
 #else
 
 // FUNCTION: GOLDP 0x100417c0
-__declspec(naked) void GolSoftwareRenderer::FUN_100417c0(TriangleCommand* p_cmds, LegoU32 p_count)
+__declspec(naked) void GolSoftwareRenderer::ComputeCommandDepthSortKeys(TriangleCommand* p_cmds, LegoU32 p_count)
 {
 	__asm {
 		mov edx, dword ptr [esp + 8]
@@ -696,7 +699,7 @@ __declspec(naked) void GolSoftwareRenderer::FUN_100417c0(TriangleCommand* p_cmds
 #endif
 
 // FUNCTION: GOLDP 0x10041830
-void GolSoftwareRenderer::FUN_10041830(LegoS32 p_count, LegoBool p_sort)
+void GolSoftwareRenderer::BuildCommandList(LegoS32 p_count, LegoBool p_sort)
 {
 	TriangleCommand* buckets0[256];
 	TriangleCommand* buckets1[256];
@@ -899,7 +902,7 @@ __declspec(naked) void GolSoftwareRenderer::DrawCommandList()
 #endif
 
 // FUNCTION: GOLDP 0x10041a20
-void GolSoftwareRenderer::FUN_10041a20(LegoBool p_sort)
+void GolSoftwareRenderer::DrawCommands(LegoBool p_sort)
 {
 	if (m_commandHead == NULL) {
 		return;

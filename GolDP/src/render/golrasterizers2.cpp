@@ -4,7 +4,7 @@
 
 #ifdef COMPAT_MODE
 
-void FUN_10041a50(
+void NoopTriangle8Rasterizer(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -14,7 +14,7 @@ void FUN_10041a50(
 	STUB(0x10041a50);
 }
 
-void FUN_10041a60(
+void DrawTriangle8Flat(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -24,7 +24,7 @@ void FUN_10041a60(
 	STUB(0x10041a60);
 }
 
-void FUN_10042020(
+void DrawTriangle8Gouraud(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -34,7 +34,7 @@ void FUN_10042020(
 	STUB(0x10042020);
 }
 
-void FUN_10042bd0(
+void DrawTriangle8Texture256(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -44,7 +44,7 @@ void FUN_10042bd0(
 	STUB(0x10042bd0);
 }
 
-void FUN_10043420(
+void DrawTriangle8Texture128(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -54,7 +54,7 @@ void FUN_10043420(
 	STUB(0x10043420);
 }
 
-void FUN_10043c60(
+void DrawTriangle8Texture64(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -64,7 +64,7 @@ void FUN_10043c60(
 	STUB(0x10043c60);
 }
 
-void FUN_100444a0(
+void DrawTriangle8Texture32(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -74,7 +74,7 @@ void FUN_100444a0(
 	STUB(0x100444a0);
 }
 
-void FUN_10044ce0(
+void DrawTriangle8Texture16(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -84,7 +84,7 @@ void FUN_10044ce0(
 	STUB(0x10044ce0);
 }
 
-void FUN_10045520(
+void DrawTriangle8Texture8(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -277,12 +277,12 @@ void FUN_1004a6d0(
 #else
 
 // FUNCTION: GOLDP 0x10041a50
-void FUN_10041a50(GolSoftwareRenderer*, D3DTLVERTEX*, D3DTLVERTEX*, D3DTLVERTEX*)
+void NoopTriangle8Rasterizer(GolSoftwareRenderer*, D3DTLVERTEX*, D3DTLVERTEX*, D3DTLVERTEX*)
 {
 }
 
 // FUNCTION: GOLDP 0x10041a60
-__declspec(naked) void FUN_10041a60(
+__declspec(naked) void DrawTriangle8Flat(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -747,7 +747,7 @@ jmp_10042008:
 }
 
 // FUNCTION: GOLDP 0x10042020
-__declspec(naked) void FUN_10042020(
+__declspec(naked) void DrawTriangle8Gouraud(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -1569,7 +1569,7 @@ jmp_10042bbf:
 }
 
 // FUNCTION: GOLDP 0x10042bd0
-__declspec(naked) void FUN_10042bd0(
+__declspec(naked) void DrawTriangle8Texture256(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -2177,7 +2177,7 @@ jmp_10043406:
 }
 
 // FUNCTION: GOLDP 0x10043420
-__declspec(naked) void FUN_10043420(
+__declspec(naked) void DrawTriangle8Texture128(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -2785,7 +2785,7 @@ jmp_10043c4e:
 }
 
 // FUNCTION: GOLDP 0x10043c60
-__declspec(naked) void FUN_10043c60(
+__declspec(naked) void DrawTriangle8Texture64(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -3393,7 +3393,7 @@ jmp_1004448e:
 }
 
 // FUNCTION: GOLDP 0x100444a0
-__declspec(naked) void FUN_100444a0(
+__declspec(naked) void DrawTriangle8Texture32(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -4001,7 +4001,7 @@ jmp_10044cce:
 }
 
 // FUNCTION: GOLDP 0x10044ce0
-__declspec(naked) void FUN_10044ce0(
+__declspec(naked) void DrawTriangle8Texture16(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,
@@ -4609,7 +4609,7 @@ jmp_1004550e:
 }
 
 // FUNCTION: GOLDP 0x10045520
-__declspec(naked) void FUN_10045520(
+__declspec(naked) void DrawTriangle8Texture8(
 	GolSoftwareRenderer* p_renderer,
 	D3DTLVERTEX* p_vertex0,
 	D3DTLVERTEX* p_vertex1,

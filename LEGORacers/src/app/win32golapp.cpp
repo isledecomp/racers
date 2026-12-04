@@ -121,7 +121,7 @@ void Win32GolApp::Initialize(const LegoChar* p_windowName, const LegoChar* p_fil
 // FUNCTION: LEGORACERS 0x004167b0
 void Win32GolApp::ShutdownDisplay()
 {
-	m_unk0x808 = 0;
+	m_displaySurface = 0;
 	m_renderer = NULL;
 
 	if (m_golDrawState && (m_golDrawState->GetFlags() & GolDrawState::c_flagCreated)) {
@@ -299,7 +299,7 @@ LegoS32 Win32GolApp::InitializeDisplay(LegoU32 p_width, LegoU32 p_height, LegoU3
 
 	GolCommonDrawState* commonState = static_cast<GolCommonDrawState*>(m_golDrawState);
 	Win32GolApp::m_renderer = commonState->m_currentRenderer;
-	m_unk0x808 = (undefined4) m_golDrawState->m_displaySurface;
+	m_displaySurface = (undefined4) m_golDrawState->m_displaySurface;
 
 	if (m_golDrawState->m_flags & GolDrawState::c_flagHardwareDevice) {
 		m_flags |= c_flagFullscreen;

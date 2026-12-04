@@ -52,7 +52,7 @@ private:
 	RacerSoundSource* m_soundSource;         // 0x4c
 	LegoU32 m_smokeMs;                       // 0x50
 	LegoU32 m_eventMs;                       // 0x54
-	LegoU32 m_unk0x58;                       // 0x58
+	LegoU32 m_mirror;                        // 0x58
 };
 
 #endif // LAVAGEYSERHAZARD_H

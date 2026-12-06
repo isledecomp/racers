@@ -229,7 +229,9 @@ jobs:
       run: |
         ./upload.sh \
           build/LEGORacers.exe \
+          build/LEGORacers.pdb \
           build/GolDP.dll \
+          build/GolDP.pdb \
           LEGORACERSPROGRESS* \
           GOLDPPROGRESS*
 

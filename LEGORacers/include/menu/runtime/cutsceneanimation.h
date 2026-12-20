@@ -61,7 +61,7 @@ public:
 			MabMaterialAnimation* p_materialAnimation,
 			GolD3DRenderDevice* p_renderer,
 			GolFileParser* p_parser,
-			CutsceneAnimation* p_param4
+			CutsceneAnimation* p_animation
 		);
 		void GetVectorAt(GolVec3* p_vec, int p_index);
 		void GetOrigin(GolVec3* p_vec) const;
@@ -108,15 +108,15 @@ public:
 
 	void Clear() override; // vtable+0x08
 
-	LegoBool32 HasEmitter(const LegoChar* p_param);
+	LegoBool32 HasEmitter(const LegoChar* p_name);
 	CutsceneParticleRef* SpawnParticle(
-		const LegoChar* p_param1,
-		GolVec3* p_param2,
-		GolVec3* p_param3,
-		GolVec3* p_param4
+		const LegoChar* p_emitterName,
+		GolVec3* p_position,
+		GolVec3* p_direction,
+		GolVec3* p_up
 	);
-	void ReleaseRef(CutsceneParticleRef* p_param);
-	void FinishRef(CutsceneParticleRef* p_param);
+	void ReleaseRef(CutsceneParticleRef* p_ref);
+	void FinishRef(CutsceneParticleRef* p_ref);
 	LegoU32 StopAllParticles();
 	void Update(LegoU32 p_elapsedMs);
 	void Draw(GolD3DRenderDevice* p_renderer);

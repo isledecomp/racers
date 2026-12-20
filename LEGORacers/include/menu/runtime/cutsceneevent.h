@@ -15,16 +15,16 @@ class CutsceneEvent {
 public:
 	CutsceneEvent();
 	virtual ~CutsceneEvent();                                             // vtable+0x00
-	virtual void StartOnJointed(GolWorldEntity* p_arg);                   // vtable+0x04
-	virtual void StartOnModel(GolWorldEntity* p_arg);                     // vtable+0x08
-	virtual void StartOnBsp(GolWorldEntity* p_arg);                       // vtable+0x0c
+	virtual void StartOnJointed(GolWorldEntity* p_entity);                // vtable+0x04
+	virtual void StartOnModel(GolWorldEntity* p_entity);                  // vtable+0x08
+	virtual void StartOnBsp(GolWorldEntity* p_entity);                    // vtable+0x0c
 	virtual void StartAt(const GolVec3*, const GolVec3*, const GolVec3*); // vtable+0x10
 	virtual void Start();                                                 // vtable+0x14
 	virtual void Stop();                                                  // vtable+0x18
 
 	void Reset();
-	void GetJointPosition(undefined4 p_param1, GolVec3* p_param2);
-	void GetJointAxes(undefined4 p_param1, GolVec3* p_param2, GolVec3* p_param3);
+	void GetJointPosition(undefined4 p_jointIndex, GolVec3* p_position);
+	void GetJointAxes(undefined4 p_jointIndex, GolVec3* p_direction, GolVec3* p_up);
 	void ParseCommonToken(GolFileParser* p_parser, CutscenePlayer* p_owner, GolFileParser::ParserTokenType p_token);
 	void SetDisabled(LegoBool32 p_disabled) { m_disabled = p_disabled; }
 

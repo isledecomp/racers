@@ -16,9 +16,9 @@ public:
 
 	CutsceneColorEvent();
 
-	void Start() override;                             // vtable+0x14
-	void Stop() override;                              // vtable+0x18
-	void StartOnModel(GolWorldEntity* p_arg) override; // vtable+0x08
+	void Start() override;                                // vtable+0x14
+	void Stop() override;                                 // vtable+0x18
+	void StartOnModel(GolWorldEntity* p_entity) override; // vtable+0x08
 
 	void Reset();
 	void Parse(GolFileParser* p_parser, CutscenePlayer* p_owner);

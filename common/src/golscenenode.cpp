@@ -207,26 +207,26 @@ void GolSceneNode::GetWorldMatrix(LegoU32 p_index, GolMatrix34* p_dest) const
 }
 
 // FUNCTION: LEGORACERS 0x00413230
-void GolSceneNode::TransformPointToWorld(undefined4 p_param1, GolVec3* p_param2, GolVec3* p_param3)
+void GolSceneNode::TransformPointToWorld(undefined4 p_index, GolVec3* p_src, GolVec3* p_dest)
 {
-	*p_param3 = *p_param2;
+	*p_dest = *p_src;
 
 	GolVec3 vec;
-	for (GolTransformBase* current = GetTransform(p_param1); current != NULL; current = current->m_parent) {
-		vec = *p_param3;
-		current->TransformPoint(&vec, p_param3);
+	for (GolTransformBase* current = GetTransform(p_index); current != NULL; current = current->m_parent) {
+		vec = *p_dest;
+		current->TransformPoint(&vec, p_dest);
 	}
 }
 
 // FUNCTION: LEGORACERS 0x004132a0
-void GolSceneNode::TransformVectorToWorld(undefined4 p_param1, GolVec3* p_param2, GolVec3* p_param3)
+void GolSceneNode::TransformVectorToWorld(undefined4 p_index, GolVec3* p_src, GolVec3* p_dest)
 {
-	*p_param3 = *p_param2;
+	*p_dest = *p_src;
 
 	GolVec3 vec;
-	for (GolTransformBase* current = GetTransform(p_param1); current != NULL; current = current->m_parent) {
-		vec = *p_param3;
-		current->TransformVector(&vec, p_param3);
+	for (GolTransformBase* current = GetTransform(p_index); current != NULL; current = current->m_parent) {
+		vec = *p_dest;
+		current->TransformVector(&vec, p_dest);
 	}
 }
 

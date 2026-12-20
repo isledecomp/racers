@@ -175,11 +175,11 @@ void CutsceneStreamingSoundEvent::StartAt(const GolVec3* p_a, const GolVec3*, co
 }
 
 // FUNCTION: LEGORACERS 0x004a4480
-void CutsceneStreamingSoundEvent::StartOnBsp(GolWorldEntity* p_arg)
+void CutsceneStreamingSoundEvent::StartOnBsp(GolWorldEntity* p_entity)
 {
 	if (m_streamInstance == NULL) {
 		if (m_parsedEntity == NULL) {
-			m_parsedEntity = p_arg;
+			m_parsedEntity = p_entity;
 		}
 
 		Start();
@@ -187,12 +187,12 @@ void CutsceneStreamingSoundEvent::StartOnBsp(GolWorldEntity* p_arg)
 }
 
 // FUNCTION: LEGORACERS 0x004a44a0
-void CutsceneStreamingSoundEvent::StartOnJointed(GolWorldEntity* p_arg)
+void CutsceneStreamingSoundEvent::StartOnJointed(GolWorldEntity* p_entity)
 {
 	if (m_streamInstance == NULL) {
 		if (m_animatedEntity == NULL) {
-			m_animatedEntity = static_cast<GolAnimatedEntity*>(p_arg);
-			m_parsedEntity = p_arg;
+			m_animatedEntity = static_cast<GolAnimatedEntity*>(p_entity);
+			m_parsedEntity = p_entity;
 		}
 
 		Start();

@@ -88,7 +88,7 @@ void CutsceneAnimation::Emitter::Parse(
 	MabMaterialAnimation* p_materialAnimation,
 	GolD3DRenderDevice* p_renderer,
 	GolFileParser* p_parser,
-	CutsceneAnimation* p_param4
+	CutsceneAnimation* p_animation
 )
 {
 	if (m_points) {
@@ -108,7 +108,7 @@ void CutsceneAnimation::Emitter::Parse(
 	LegoChar name[8];
 	strncpy(name, p_parser->ReadStringWithMaxLength(8), 8);
 
-	p_param4->AddName(name, this);
+	p_animation->AddName(name, this);
 	p_parser->ReadLeftCurly();
 
 	GolFileParser::ParserTokenType token;

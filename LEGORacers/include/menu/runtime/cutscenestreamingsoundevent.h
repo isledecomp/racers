@@ -27,8 +27,8 @@ public:
 
 	CutsceneStreamingSoundEvent();
 
-	void StartOnJointed(GolWorldEntity* p_arg) override;                               // vtable+0x04
-	void StartOnBsp(GolWorldEntity* p_arg) override;                                   // vtable+0x0c
+	void StartOnJointed(GolWorldEntity* p_entity) override;                            // vtable+0x04
+	void StartOnBsp(GolWorldEntity* p_entity) override;                                // vtable+0x0c
 	void StartAt(const GolVec3* p_a, const GolVec3* p_b, const GolVec3* p_c) override; // vtable+0x10
 	void Start() override;                                                             // vtable+0x14
 	void Stop() override;                                                              // vtable+0x18

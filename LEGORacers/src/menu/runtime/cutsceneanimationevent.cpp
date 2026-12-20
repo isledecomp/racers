@@ -159,11 +159,11 @@ void CutsceneAnimationEvent::StartAt(const GolVec3* p_a, const GolVec3* p_b, con
 }
 
 // FUNCTION: LEGORACERS 0x004a3d70
-void CutsceneAnimationEvent::StartOnBsp(GolWorldEntity* p_arg)
+void CutsceneAnimationEvent::StartOnBsp(GolWorldEntity* p_entity)
 {
 	if (m_particleRef == NULL) {
 		if (m_parsedEntity == NULL) {
-			m_parsedEntity = p_arg;
+			m_parsedEntity = p_entity;
 		}
 
 		Start();
@@ -171,11 +171,11 @@ void CutsceneAnimationEvent::StartOnBsp(GolWorldEntity* p_arg)
 }
 
 // FUNCTION: LEGORACERS 0x004a3d90
-void CutsceneAnimationEvent::StartOnJointed(GolWorldEntity* p_arg)
+void CutsceneAnimationEvent::StartOnJointed(GolWorldEntity* p_entity)
 {
 	if (m_particleRef == NULL) {
 		if (m_animatedEntity == NULL) {
-			m_animatedEntity = static_cast<GolAnimatedEntity*>(p_arg);
+			m_animatedEntity = static_cast<GolAnimatedEntity*>(p_entity);
 		}
 
 		Start();

@@ -57,8 +57,8 @@ public:
 	// SYNTHETIC: GOLDP 0x100299a0
 	// GolSceneNode::`scalar deleting destructor'
 
-	void TransformPointToWorld(undefined4 p_param1, GolVec3* p_param2, GolVec3* p_param3);
-	void TransformVectorToWorld(undefined4 p_param1, GolVec3* p_param2, GolVec3* p_param3);
+	void TransformPointToWorld(undefined4 p_index, GolVec3* p_src, GolVec3* p_dest);
+	void TransformVectorToWorld(undefined4 p_index, GolVec3* p_src, GolVec3* p_dest);
 	void MirrorY();
 	LegoU32 GetUpdateSerial() const { return m_updateSerial; }
 	LegoU32 GetCapacity() const { return m_capacity; }

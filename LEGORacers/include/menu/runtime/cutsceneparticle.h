@@ -26,7 +26,7 @@ public:
 	void Destroy();
 	void Reset();
 	void Initialize(GolExport* p_golExport, GolD3DRenderDevice* p_renderer);
-	void SetOrientation(GolVec3* p_param1, GolVec3* p_param2);
+	void SetOrientation(GolVec3* p_direction, GolVec3* p_up);
 	void SetPosition(GolVec3* p_vec);
 	void SetVelocity(GolVec3* p_vec);
 	void ActivateEmitter(CutsceneAnimation::Emitter* p_runtime);

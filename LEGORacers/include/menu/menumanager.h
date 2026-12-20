@@ -94,7 +94,7 @@ private:
 		LegoRacers::Context::PlayerSetupSlot* p_slot,
 		GolModelRenderState* p_rendererState
 	);
-	void LoadPartResources(LegoBool32 p_arg);
+	void LoadPartResources(LegoBool32 p_resourceIndex);
 	void ReleasePartResources();
 	void BuildPlayerDriverModel(
 		SaveRecordList::Record* p_record,

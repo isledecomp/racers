@@ -92,7 +92,7 @@ protected:
 	void DestroyPieceResources(MenuGameContext* p_context);
 	void LoadChampionResources(LegoS32 p_entryCapacity);
 	void DestroyChampionResources();
-	void LoadPartResources(MenuGameContext* p_context, undefined4 p_event);
+	void LoadPartResources(MenuGameContext* p_context, undefined4 p_resourceIndex);
 	void LoadCosmeticTable();
 	void ClearCosmeticTable();
 

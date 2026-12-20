@@ -972,7 +972,7 @@ void MenuManager::BuildPlayerCarModel(
 }
 
 // FUNCTION: LEGORACERS 0x0042de90
-void MenuManager::LoadPartResources(LegoBool32 p_arg)
+void MenuManager::LoadPartResources(LegoBool32 p_resourceIndex)
 {
 	if (g_hashTable) {
 		g_hashTable->SetCurrentEntryFromString("MENUDATA\\PARTDB");
@@ -985,8 +985,8 @@ void MenuManager::LoadPartResources(LegoBool32 p_arg)
 	partParams.m_renderer = m_gameContext.m_context->m_golApp->GetRenderer();
 	partParams.m_partCatalog = &m_gameContext.m_partCatalog;
 	partParams.m_binary = m_gameContext.m_context->m_useBinaryFiles;
-	partParams.m_textureBinaryMode = p_arg == FALSE;
-	m_gameContext.m_partResources.Load(&partParams, p_arg);
+	partParams.m_textureBinaryMode = p_resourceIndex == FALSE;
+	m_gameContext.m_partResources.Load(&partParams, p_resourceIndex);
 
 	DriverModelBuilder::LoadParams menuParams;
 	menuParams.m_golExport = partParams.m_golExport;

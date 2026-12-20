@@ -53,7 +53,7 @@ LegoRacers::LegoRacers()
 	m_soundManager = &m_nullSoundManager;
 	m_cutscenes = TRUE;
 	m_unk0xa1c = 0;
-	m_videoFlags = c_videoFullScreen | c_videoBit4;
+	m_videoFlags = c_videoFullScreen | c_videoZBuffer;
 	m_bpp = 16;
 
 	memset(&m_context, 0, sizeof(m_context));

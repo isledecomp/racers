@@ -1172,8 +1172,8 @@ void MenuManager::ApplySettings()
 			if (appFlags & GolApp::c_flagFullscreen) {
 				displayFlags = GolApp::c_flagFullscreen;
 			}
-			if (appFlags & GolApp::c_flagBit4) {
-				displayFlags |= GolApp::c_flagBit4;
+			if (appFlags & GolApp::c_flagZBuffer) {
+				displayFlags |= GolApp::c_flagZBuffer;
 			}
 			if (appFlags & GolApp::c_flagBit8) {
 				displayFlags |= GolApp::c_flagBit8;

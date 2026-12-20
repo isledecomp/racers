@@ -796,10 +796,10 @@ LegoU32 Win32GolApp::BuildDrawStateFlags(LegoU32 p_flags)
 	if (p_flags & c_flagBit5) {
 		result |= GolDrawState::c_flagBit11;
 	}
-	if (p_flags & c_flagBit4) {
+	if (p_flags & c_flagZBuffer) {
 		result |= GolDrawState::c_flagZBuffer;
 	}
-	if (p_flags & c_flagBit6) {
+	if (p_flags & c_flagAntialias) {
 		result |= GolDrawState::c_flagAntialias;
 	}
 	if (p_flags & c_flagPrimaryDriver) {
@@ -817,7 +817,7 @@ LegoU32 Win32GolApp::BuildDrawStateFlags(LegoU32 p_flags)
 	if (p_flags & c_flagDeviceSelected) {
 		result |= GolDrawState::c_flagDeviceSelected;
 	}
-	if (p_flags & c_flagBit12) {
+	if (p_flags & c_flagTexturePalettes) {
 		result |= GolDrawState::c_flagTexturePalettes;
 	}
 	if (p_flags & c_flagSystemMemorySurfaces) {

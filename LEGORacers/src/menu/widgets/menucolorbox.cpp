@@ -97,21 +97,21 @@ void MenuColorBox::SetRect(Rect* p_rect)
 }
 
 // FUNCTION: LEGORACERS 0x004680b0
-MenuWidget* MenuColorBox::DrawSelf(Rect* p_param1, Rect* p_param2)
+MenuWidget* MenuColorBox::DrawSelf(Rect* p_rect, Rect* p_destRect)
 {
 	if (!m_visible) {
 		return NULL;
 	}
 
-	return MenuTriangle::DrawSelf(p_param1, p_param2);
+	return MenuTriangle::DrawSelf(p_rect, p_destRect);
 }
 
 // FUNCTION: LEGORACERS 0x004680e0
-undefined4 MenuColorBox::OnEvent(undefined4 p_param)
+undefined4 MenuColorBox::OnEvent(undefined4 p_elapsedMs)
 {
 	if (m_blinkEnabled) {
-		if (p_param < m_blinkMs) {
-			m_blinkMs -= p_param;
+		if (p_elapsedMs < m_blinkMs) {
+			m_blinkMs -= p_elapsedMs;
 		}
 		else {
 			m_visible = (m_visible == 0);

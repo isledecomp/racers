@@ -214,7 +214,7 @@ LegoBool32 MenuSelectorBase::DispatchCursorEvent(MenuInputDispatcher::Cursor* p_
 }
 
 // FUNCTION: LEGORACERS 0x004674c0
-LegoBool32 MenuSelectorBase::DispatchKeyDown(InputEventQueue::Event* p_param1, undefined4 p_x, undefined4 p_y)
+LegoBool32 MenuSelectorBase::DispatchKeyDown(InputEventQueue::Event* p_event, undefined4 p_x, undefined4 p_y)
 {
 	undefined4 x = p_x;
 	undefined4 y = p_y;
@@ -225,11 +225,11 @@ LegoBool32 MenuSelectorBase::DispatchKeyDown(InputEventQueue::Event* p_param1, u
 
 	ScreenToLocal(x, y);
 
-	return MenuEventResult(OnKeyDown(p_param1, x, y));
+	return MenuEventResult(OnKeyDown(p_event, x, y));
 }
 
 // FUNCTION: LEGORACERS 0x00467510
-LegoBool32 MenuSelectorBase::DispatchKeyUp(InputEventQueue::Event* p_param1, undefined4 p_x, undefined4 p_y)
+LegoBool32 MenuSelectorBase::DispatchKeyUp(InputEventQueue::Event* p_event, undefined4 p_x, undefined4 p_y)
 {
 	undefined4 x = p_x;
 	undefined4 y = p_y;
@@ -240,7 +240,7 @@ LegoBool32 MenuSelectorBase::DispatchKeyUp(InputEventQueue::Event* p_param1, und
 
 	ScreenToLocal(x, y);
 
-	return MenuEventResult(OnKeyUp(p_param1, x, y));
+	return MenuEventResult(OnKeyUp(p_event, x, y));
 }
 
 // FUNCTION: LEGORACERS 0x00467560
@@ -391,7 +391,7 @@ void MenuSelector::SetColor(VisualStateColor* p_visualState)
 }
 
 // FUNCTION: LEGORACERS 0x004678e0
-LegoBool32 MenuSelector::DispatchKeyDown(InputEventQueue::Event* p_param1, undefined4 p_x, undefined4 p_y)
+LegoBool32 MenuSelector::DispatchKeyDown(InputEventQueue::Event* p_event, undefined4 p_x, undefined4 p_y)
 {
 	undefined4 x = p_x;
 	undefined4 y = p_y;
@@ -402,11 +402,11 @@ LegoBool32 MenuSelector::DispatchKeyDown(InputEventQueue::Event* p_param1, undef
 
 	ScreenToLocal(x, y);
 
-	if (OnKeyDown(p_param1, x, y)) {
+	if (OnKeyDown(p_event, x, y)) {
 		return TRUE;
 	}
 
-	return m_carousel->DispatchKeyDown(p_param1, x, y);
+	return m_carousel->DispatchKeyDown(p_event, x, y);
 }
 
 // FUNCTION: LEGORACERS 0x00467960
@@ -494,21 +494,21 @@ undefined4 MenuSelector::TranslateNavigationEvent(undefined4 p_event)
 }
 
 // FUNCTION: LEGORACERS 0x00467b50
-MenuWidget* MenuSelector::OnKeyDown(InputEventQueue::Event* p_param1, undefined4 p_x, undefined4 p_y)
+MenuWidget* MenuSelector::OnKeyDown(InputEventQueue::Event* p_event, undefined4 p_x, undefined4 p_y)
 {
 	LegoU8 stateFlags = m_stateFlags;
-	LegoU32 keyCode = p_param1->m_keyCode;
+	LegoU32 keyCode = p_event->m_keyCode;
 
 	if ((stateFlags & c_flagEnabled) && (!m_activeKeyCode || m_activeKeyCode == keyCode) &&
-		((stateFlags & c_flagFocused) || !p_param1->m_isRepeat)) {
+		((stateFlags & c_flagFocused) || !p_event->m_isRepeat)) {
 
 		undefined4 mappedEvent = MapCursorToNavigation(keyCode, p_x, p_y);
 		undefined4 result = TranslateNavigationEvent(mappedEvent);
 
 		stateFlags = m_stateFlags;
 		if ((stateFlags & c_flagEnabled) && ((stateFlags & c_flagSelected) || m_acceptUnfocusedInput) &&
-			HandleNavigationKeyDown(p_param1, result)) {
-			m_activeKeyCode = p_param1->m_keyCode;
+			HandleNavigationKeyDown(p_event, result)) {
+			m_activeKeyCode = p_event->m_keyCode;
 			return this;
 		}
 	}
@@ -517,9 +517,9 @@ MenuWidget* MenuSelector::OnKeyDown(InputEventQueue::Event* p_param1, undefined4
 }
 
 // FUNCTION: LEGORACERS 0x00467be0
-MenuWidget* MenuSelector::OnKeyUp(InputEventQueue::Event* p_param1, undefined4 p_x, undefined4 p_y)
+MenuWidget* MenuSelector::OnKeyUp(InputEventQueue::Event* p_event, undefined4 p_x, undefined4 p_y)
 {
-	LegoU32 keyCode = p_param1->m_keyCode;
+	LegoU32 keyCode = p_event->m_keyCode;
 
 	if (m_activeKeyCode != keyCode) {
 		return NULL;
@@ -533,7 +533,7 @@ MenuWidget* MenuSelector::OnKeyUp(InputEventQueue::Event* p_param1, undefined4 p
 
 	if ((stateFlags & c_flagEnabled) && (stateFlags & c_flagFocused) &&
 		((stateFlags & c_flagSelected) || m_acceptUnfocusedInput)) {
-		HandleNavigationKeyUp(p_param1, result);
+		HandleNavigationKeyUp(p_event, result);
 	}
 
 	Unfocus(0);

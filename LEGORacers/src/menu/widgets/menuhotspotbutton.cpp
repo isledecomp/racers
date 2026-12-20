@@ -79,10 +79,10 @@ void MenuHotspotButton::SelectHotspotByCode(LegoU32 p_code)
 }
 
 // FUNCTION: LEGORACERS 0x00466700
-MenuWidget* MenuHotspotButton::DrawSelf(Rect* p_arg1, Rect* p_arg2)
+MenuWidget* MenuHotspotButton::DrawSelf(Rect* p_rect, Rect* p_destRect)
 {
-	MenuButton::DrawSelf(p_arg1, p_arg2);
-	m_imageWidget.DrawSelf(p_arg1, p_arg2);
+	MenuButton::DrawSelf(p_rect, p_destRect);
+	m_imageWidget.DrawSelf(p_rect, p_destRect);
 
 	if (m_hotspotIndex) {
 		LegoS32 index = 0;
@@ -93,16 +93,16 @@ MenuWidget* MenuHotspotButton::DrawSelf(Rect* p_arg1, Rect* p_arg2)
 		Rect rect = m_hotspotStyle->m_hotspotRects[index];
 
 		Rect sourceRect;
-		IntersectRects(&rect, p_arg1, &sourceRect);
+		IntersectRects(&rect, p_rect, &sourceRect);
 
-		LegoS32 yOffset = p_arg2->m_top;
+		LegoS32 yOffset = p_destRect->m_top;
 		rect.m_top += yOffset;
-		rect.m_left += p_arg2->m_left;
-		rect.m_right += p_arg2->m_left;
+		rect.m_left += p_destRect->m_left;
+		rect.m_right += p_destRect->m_left;
 		rect.m_bottom += yOffset;
 
 		Rect destRect;
-		IntersectRects(&rect, p_arg2, &destRect);
+		IntersectRects(&rect, p_destRect, &destRect);
 
 		DrawImage(&destRect, &sourceRect, m_highlightImage);
 	}
@@ -124,9 +124,9 @@ MenuWidget* MenuHotspotButton::HitTestHotspots(InputEventQueue::Event*, undefine
 }
 
 // FUNCTION: LEGORACERS 0x00466880
-MenuWidget* MenuHotspotButton::OnKeyDown(InputEventQueue::Event* p_item, undefined4 p_x, undefined4 p_y)
+MenuWidget* MenuHotspotButton::OnKeyDown(InputEventQueue::Event* p_event, undefined4 p_x, undefined4 p_y)
 {
-	LegoU32 keyCode = p_item->m_keyCode;
+	LegoU32 keyCode = p_event->m_keyCode;
 	LegoU32 source = keyCode & InputDevice::c_sourceMask;
 	LegoU8 stateFlags = m_stateFlags;
 
@@ -140,10 +140,10 @@ MenuWidget* MenuHotspotButton::OnKeyDown(InputEventQueue::Event* p_item, undefin
 		}
 
 		if (source == InputDevice::c_sourceMouse && HitTest(p_x, p_y)) {
-			return HitTestHotspots(p_item, p_x, p_y);
+			return HitTestHotspots(p_event, p_x, p_y);
 		}
 
-		if (p_item->m_isRepeat) {
+		if (p_event->m_isRepeat) {
 			return NULL;
 		}
 
@@ -175,9 +175,9 @@ MenuWidget* MenuHotspotButton::OnKeyDown(InputEventQueue::Event* p_item, undefin
 }
 
 // FUNCTION: LEGORACERS 0x00466980
-MenuWidget* MenuHotspotButton::OnKeyUp(InputEventQueue::Event* p_item, undefined4, undefined4)
+MenuWidget* MenuHotspotButton::OnKeyUp(InputEventQueue::Event* p_event, undefined4, undefined4)
 {
-	LegoU32 source = p_item->m_keyCode & InputDevice::c_sourceMask;
+	LegoU32 source = p_event->m_keyCode & InputDevice::c_sourceMask;
 	LegoU8 stateFlags = m_stateFlags;
 
 	if (stateFlags & c_flagEnabled) {

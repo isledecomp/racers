@@ -106,7 +106,7 @@ public:
 	virtual LegoBool32 Initialize(MenuScreenCreateParams*);            // vtable+0x70
 	virtual LegoBool32 Destroy();                                      // vtable+0x74
 	virtual LegoBool32 Update(undefined4);                             // vtable+0x78
-	virtual LegoBool32 Draw(Rect* p_arg1, Rect* p_arg2);               // vtable+0x7c
+	virtual LegoBool32 Draw(Rect* p_rect, Rect* p_destRect);           // vtable+0x7c
 
 	LegoBool32 CreateRootIcon();
 	LegoBool32 LoadImagesAndFonts(MenuScreenCreateParams*);

@@ -41,17 +41,17 @@ LegoBool32 MenuTriangle::Create(CreateParams* p_createParams)
 }
 
 // FUNCTION: LEGORACERS 0x004735c0
-void MenuTriangle::SetColor(VisualStateColor* p_param)
+void MenuTriangle::SetColor(VisualStateColor* p_color)
 {
-	m_vertices[0].m_color = p_param->m_color;
-	m_vertices[1].m_color = p_param->m_color;
-	m_vertices[2].m_color = p_param->m_color;
+	m_vertices[0].m_color = p_color->m_color;
+	m_vertices[1].m_color = p_color->m_color;
+	m_vertices[2].m_color = p_color->m_color;
 
-	MenuWidget::SetColor(p_param);
+	MenuWidget::SetColor(p_color);
 }
 
 // FUNCTION: LEGORACERS 0x004735f0
-MenuWidget* MenuTriangle::DrawSelf(Rect*, Rect* p_rect)
+MenuWidget* MenuTriangle::DrawSelf(Rect*, Rect* p_destRect)
 {
 	LegoU32 alphaFlags = 0;
 	LegoU32 alphaOverride = m_alphaOverride;
@@ -59,12 +59,12 @@ MenuWidget* MenuTriangle::DrawSelf(Rect*, Rect* p_rect)
 		alphaFlags = 1;
 	}
 
-	m_vertices[0].m_x = static_cast<LegoFloat>(p_rect->m_left);
-	m_vertices[0].m_y = static_cast<LegoFloat>(p_rect->m_top);
-	m_vertices[1].m_x = static_cast<LegoFloat>(p_rect->m_right);
+	m_vertices[0].m_x = static_cast<LegoFloat>(p_destRect->m_left);
+	m_vertices[0].m_y = static_cast<LegoFloat>(p_destRect->m_top);
+	m_vertices[1].m_x = static_cast<LegoFloat>(p_destRect->m_right);
 	m_vertices[1].m_y = m_vertices[0].m_y;
 	m_vertices[2].m_x = m_vertices[0].m_x;
-	m_vertices[2].m_y = static_cast<LegoFloat>(p_rect->m_bottom);
+	m_vertices[2].m_y = static_cast<LegoFloat>(p_destRect->m_bottom);
 
 	if (alphaOverride) {
 		m_renderer->SetAlphaOverride(alphaOverride, alphaFlags);

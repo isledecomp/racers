@@ -109,9 +109,9 @@ void MenuStyleTable::Clear()
 }
 
 // FUNCTION: LEGORACERS 0x0046fc40
-void MenuStyleTable::CreateParser(undefined4 p_param)
+void MenuStyleTable::CreateParser(undefined4 p_binary)
 {
-	if (p_param) {
+	if (p_binary) {
 		// TODO: Subclass of GolFileParser. GolFormatParser?
 		m_parser = new GolBinParser();
 		if (m_parser == NULL) {
@@ -141,9 +141,9 @@ void MenuStyleTable::ParseFile(ResourceLoadParams* p_params)
 }
 
 // FUNCTION: LEGORACERS 0x0046fd80
-void MenuStyleTable::ParseSection(undefined4 p_arg1)
+void MenuStyleTable::ParseSection(undefined4 p_token)
 {
-	switch (p_arg1) {
+	switch (p_token) {
 	case 0x32:
 		LoadImageStyles();
 		break;

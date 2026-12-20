@@ -42,9 +42,9 @@ void MenuGameScreen::ButtonBindingTable::Clear()
 }
 
 // FUNCTION: LEGORACERS 0x0047f1a0
-void MenuGameScreen::ButtonBindingTable::CreateParser(undefined4 p_param)
+void MenuGameScreen::ButtonBindingTable::CreateParser(undefined4 p_binary)
 {
-	if (p_param) {
+	if (p_binary) {
 		m_parser = new GolBinParser();
 		if (m_parser == NULL) {
 			GOL_FATALERROR(c_golErrorOutOfMemory);
@@ -61,10 +61,10 @@ void MenuGameScreen::ButtonBindingTable::CreateParser(undefined4 p_param)
 }
 
 // FUNCTION: LEGORACERS 0x0047f290
-void MenuGameScreen::ButtonBindingTable::ParseSection(undefined4 p_arg1)
+void MenuGameScreen::ButtonBindingTable::ParseSection(undefined4 p_token)
 {
-	if (p_arg1 != 0x46) {
-		MenuInputBindingTable::ParseSection(p_arg1);
+	if (p_token != 0x46) {
+		MenuInputBindingTable::ParseSection(p_token);
 		return;
 	}
 

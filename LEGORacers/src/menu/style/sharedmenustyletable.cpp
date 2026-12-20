@@ -43,9 +43,9 @@ void SharedMenuStyleTable::Clear()
 }
 
 // FUNCTION: LEGORACERS 0x00480650
-void SharedMenuStyleTable::CreateParser(undefined4 p_param)
+void SharedMenuStyleTable::CreateParser(undefined4 p_binary)
 {
-	if (p_param) {
+	if (p_binary) {
 		m_parser = new GolBinParser();
 		if (!m_parser) {
 			GOL_FATALERROR(c_golErrorOutOfMemory);
@@ -62,11 +62,11 @@ void SharedMenuStyleTable::CreateParser(undefined4 p_param)
 }
 
 // FUNCTION: LEGORACERS 0x00480740
-void SharedMenuStyleTable::ParseSection(undefined4 p_arg1)
+void SharedMenuStyleTable::ParseSection(undefined4 p_token)
 {
-	switch (p_arg1) {
+	switch (p_token) {
 	default:
-		MenuStyleTable::ParseSection(p_arg1);
+		MenuStyleTable::ParseSection(p_token);
 		return;
 	case c_styleBlockTextButton:
 		LoadTextButtonStyles();

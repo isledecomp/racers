@@ -127,9 +127,9 @@ void MenuInputBindingTable::Clear()
 }
 
 // FUNCTION: LEGORACERS 0x00469810
-void MenuInputBindingTable::CreateParser(undefined4 p_param)
+void MenuInputBindingTable::CreateParser(undefined4 p_binary)
 {
-	if (p_param) {
+	if (p_binary) {
 		m_parser = new GolBinParser();
 		if (m_parser == NULL) {
 			GOL_FATALERROR(c_golErrorOutOfMemory);
@@ -158,9 +158,9 @@ void MenuInputBindingTable::ParseFile(ResourceLoadParams* p_params)
 }
 
 // FUNCTION: LEGORACERS 0x00469950
-void MenuInputBindingTable::ParseSection(undefined4 p_arg1)
+void MenuInputBindingTable::ParseSection(undefined4 p_token)
 {
-	switch (p_arg1) {
+	switch (p_token) {
 	case c_blockRegion:
 		ParseRegionBindings();
 		break;

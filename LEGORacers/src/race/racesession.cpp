@@ -376,7 +376,7 @@ void RaceSession::Initialize(
 	}
 
 	m_loadingScreen.Initialize(m_golExport, m_renderer, &m_stringTable, m_loadingFont, p_context->m_useBinaryFiles);
-	m_golApp->ClearFlags(GolApp::c_flagBit14);
+	m_golApp->ClearFlags(GolApp::c_flagPauseRequested);
 	DrawLoadProgress(0.0f);
 
 	m_timeRaceManager = p_timeRaceManager;
@@ -427,10 +427,10 @@ void RaceSession::Run()
 			break;
 		}
 
-		if (m_golApp->GetFlags() & GolApp::c_flagBit14) {
+		if (m_golApp->GetFlags() & GolApp::c_flagPauseRequested) {
 			m_pauseState = 1;
 			OpenPauseDialog();
-			m_golApp->ClearFlags(GolApp::c_flagBit14);
+			m_golApp->ClearFlags(GolApp::c_flagPauseRequested);
 		}
 
 		while (m_inputEvents.GetSize()) {

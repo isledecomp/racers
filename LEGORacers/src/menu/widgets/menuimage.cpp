@@ -43,7 +43,7 @@ LegoBool32 MenuImage::Create(CreateParams* p_createParams)
 }
 
 // FUNCTION: LEGORACERS 0x0046f1a0
-MenuWidget* MenuImage::DrawSelf(Rect* p_rect, Rect* p_arg)
+MenuWidget* MenuImage::DrawSelf(Rect* p_rect, Rect* p_destRect)
 {
 	Rect sourceRect;
 	sourceRect.m_top = 0;
@@ -53,7 +53,7 @@ MenuWidget* MenuImage::DrawSelf(Rect* p_rect, Rect* p_arg)
 
 	ComputeScale(&sourceRect, &m_rect);
 	ScaleRect(p_rect, &sourceRect);
-	DrawImage(p_arg, &sourceRect, m_image);
+	DrawImage(p_destRect, &sourceRect, m_image);
 
 	return NULL;
 }

@@ -280,7 +280,7 @@ void MenuGameScreen::DestroyChampionResources()
 }
 
 // FUNCTION: LEGORACERS 0x00480210
-void MenuGameScreen::LoadPartResources(MenuGameContext* p_context, undefined4 p_event)
+void MenuGameScreen::LoadPartResources(MenuGameContext* p_context, undefined4 p_resourceIndex)
 {
 	if (!p_context) {
 		p_context = m_context;
@@ -301,7 +301,7 @@ void MenuGameScreen::LoadPartResources(MenuGameContext* p_context, undefined4 p_
 	resourceParams.m_partCatalog = &p_context->m_partCatalog;
 	resourceParams.m_binary = p_context->m_context->m_useBinaryFiles;
 	resourceParams.m_textureBinaryMode = TRUE;
-	p_context->m_partResources.Load(&resourceParams, p_event);
+	p_context->m_partResources.Load(&resourceParams, p_resourceIndex);
 
 	menuResourceParams.m_golExport = resourceParams.m_golExport;
 	menuResourceParams.m_renderer = resourceParams.m_renderer;

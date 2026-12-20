@@ -48,9 +48,9 @@ HazardActionBase::HazardActionBase()
 }
 
 // FUNCTION: LEGORACERS 0x00456320
-void HazardActionBase::OnEvent(LegoEventQueue::CallbackData* p_param)
+void HazardActionBase::OnEvent(LegoEventQueue::CallbackData* p_data)
 {
-	Racer* racer = static_cast<Racer*>(p_param->m_data);
+	Racer* racer = static_cast<Racer*>(p_data->m_data);
 	if (racer != m_ownerRacer) {
 		if (racer->GetFlags() & Racer::c_flagShielded) {
 			racer->AbsorbShieldHit();

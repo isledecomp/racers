@@ -167,8 +167,8 @@ void TriggeredAnimationHazard::Update(undefined4 p_elapsedMs)
 		Hazard::Update(p_elapsedMs);
 
 		if (m_collider != NULL) {
-			m_collider->m_flags |= ColliderRecord::c_flagBit16;
-			m_collider->m_flags |= ColliderRecord::c_flagBit17;
+			m_collider->m_flags |= ColliderRecord::c_flagNonSolid;
+			m_collider->m_flags |= ColliderRecord::c_flagProjectilePassThrough;
 		}
 
 		if (m_entities[0]->IsPartAnimationDone()) {
@@ -214,8 +214,8 @@ void TriggeredAnimationHazard::Draw(GolD3DRenderDevice* p_renderer)
 void TriggeredAnimationHazard::ResetState()
 {
 	if (m_collider != NULL) {
-		m_collider->m_flags &= ~ColliderRecord::c_flagBit16;
-		m_collider->m_flags &= ~ColliderRecord::c_flagBit17;
+		m_collider->m_flags &= ~ColliderRecord::c_flagNonSolid;
+		m_collider->m_flags &= ~ColliderRecord::c_flagProjectilePassThrough;
 	}
 
 	GolAnimatedEntity** entity = m_entities;

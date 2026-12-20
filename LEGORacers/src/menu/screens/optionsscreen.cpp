@@ -200,8 +200,8 @@ void OptionsScreen::ApplyVideoDriver()
 	if (appFlags & GolApp::c_flagFullscreen) {
 		drawStateFlags = GolApp::c_flagFullscreen;
 	}
-	if (appFlags & GolApp::c_flagBit4) {
-		drawStateFlags |= GolApp::c_flagBit4;
+	if (appFlags & GolApp::c_flagZBuffer) {
+		drawStateFlags |= GolApp::c_flagZBuffer;
 	}
 	if (appFlags & GolApp::c_flagBit8) {
 		drawStateFlags |= GolApp::c_flagBit8;

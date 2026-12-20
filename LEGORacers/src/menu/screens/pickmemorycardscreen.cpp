@@ -126,10 +126,10 @@ void PickMemoryCardScreen::Navigate()
 }
 
 // FUNCTION: LEGORACERS 0x00484be0
-LegoBool32 PickMemoryCardScreen::Update(undefined4 p_arg)
+LegoBool32 PickMemoryCardScreen::Update(undefined4 p_elapsedMs)
 {
 	m_context->m_modelBuilder.SetSaveSlot(0);
 	m_nextMenuId = 15;
 	m_navPending = TRUE;
-	return MenuGameScreen::Update(p_arg);
+	return MenuGameScreen::Update(p_elapsedMs);
 }

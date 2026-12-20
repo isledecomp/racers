@@ -63,25 +63,25 @@ void CutsceneParticle::Initialize(GolExport* p_golExport, GolD3DRenderDevice* p_
 }
 
 // FUNCTION: LEGORACERS 0x00489540
-void CutsceneParticle::SetOrientation(GolVec3* p_param1, GolVec3* p_param2)
+void CutsceneParticle::SetOrientation(GolVec3* p_direction, GolVec3* p_up)
 {
 	GolVec3 forward;
 	GolVec3 direction;
 	GolVec3 up;
 	GolVec3 projection;
 
-	GolMath::NormalizeVector3(*p_param1, &forward);
-	GolMath::NormalizeVector3(*p_param1, &direction);
-	LegoFloat dot = p_param2->m_y;
+	GolMath::NormalizeVector3(*p_direction, &forward);
+	GolMath::NormalizeVector3(*p_direction, &direction);
+	LegoFloat dot = p_up->m_y;
 	dot = (((((((((((dot * direction.m_y)))))))))));
-	dot += ((direction.m_z * p_param2->m_z));
-	dot += direction.m_x * p_param2->m_x;
+	dot += ((direction.m_z * p_up->m_z));
+	dot += direction.m_x * p_up->m_x;
 
 	projection = dot * direction;
 
-	up.m_x = p_param2->m_x - projection.m_x;
-	up.m_y = p_param2->m_y - projection.m_y;
-	up.m_z = p_param2->m_z - projection.m_z;
+	up.m_x = p_up->m_x - projection.m_x;
+	up.m_y = p_up->m_y - projection.m_y;
+	up.m_z = p_up->m_z - projection.m_z;
 
 	GolMath::NormalizeVector3(up, &up);
 

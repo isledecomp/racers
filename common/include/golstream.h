@@ -93,7 +93,7 @@ public:
 	static LegoS32 FindFile(const LegoChar* p_fileName);
 #ifdef BUILDING_GOL
 	static void ClearSearchPaths();
-	static void AddSearchPath(const LegoChar* p_arg1);
+	static void AddSearchPath(const LegoChar* p_path);
 #endif
 
 	static const LegoChar* ErrorCodeToString(LegoS32 p_code);

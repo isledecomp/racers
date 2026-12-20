@@ -95,9 +95,9 @@ LegoBool32 MenuTextEntry::CreateField(CreateParams* p_createParams, const MenuIc
 }
 
 // FUNCTION: LEGORACERS 0x00471b70
-MenuWidget* MenuTextEntry::DrawSelf(Rect* p_param1, Rect* p_param2)
+MenuWidget* MenuTextEntry::DrawSelf(Rect* p_rect, Rect* p_destRect)
 {
-	MenuWidget* result = MenuTextField::DrawSelf(p_param1, p_param2);
+	MenuWidget* result = MenuTextField::DrawSelf(p_rect, p_destRect);
 	UpdateCaret();
 
 	if (m_stateFlags & 2) {
@@ -120,9 +120,9 @@ MenuWidget* MenuTextEntry::DrawSelf(Rect* p_param1, Rect* p_param2)
 }
 
 // FUNCTION: LEGORACERS 0x00471c00
-MenuWidget* MenuTextEntry::OnKeyDown(InputEventQueue::Event* p_param1, undefined4 p_param2, undefined4 p_param3)
+MenuWidget* MenuTextEntry::OnKeyDown(InputEventQueue::Event* p_event, undefined4 p_x, undefined4 p_y)
 {
-	MenuWidget* result = MenuTextField::OnKeyDown(p_param1, p_param2, p_param3);
+	MenuWidget* result = MenuTextField::OnKeyDown(p_event, p_x, p_y);
 	UpdateCaret();
 
 	return result;

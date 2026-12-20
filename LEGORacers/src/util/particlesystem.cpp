@@ -197,7 +197,7 @@ void ParticleSystem::ConfigureCommon(
 	m_modelEntity.SetModelDistance(0, radiusSquared);
 	m_materialCount = 0;
 	m_groupCount = 0;
-	m_flags |= c_flagActive | c_flagBit3;
+	m_flags |= c_flagActive | c_flagDrawnSinceUpdate;
 }
 
 // FUNCTION: LEGORACERS 0x00412760
@@ -254,7 +254,7 @@ void ParticleSystem::Deactivate()
 		m_startSizeForward = 0;
 		m_sizeGrowthUp = 0;
 		m_sizeGrowthForward = 0;
-		m_flags &= ~(c_flagActive | c_flagSizeAnimated | c_flagBit3 | c_flagPendingReset);
+		m_flags &= ~(c_flagActive | c_flagSizeAnimated | c_flagDrawnSinceUpdate | c_flagPendingReset);
 	}
 }
 
@@ -262,7 +262,7 @@ void ParticleSystem::Deactivate()
 void ParticleSystem::Update(LegoS32 p_elapsedMs)
 {
 	if ((m_flags & c_flagInitialized) && (m_flags & c_flagActive)) {
-		m_flags &= ~c_flagBit3;
+		m_flags &= ~c_flagDrawnSinceUpdate;
 		if (!m_activeList) {
 			if (m_flags & c_flagPendingReset) {
 				Deactivate();
@@ -350,11 +350,11 @@ void ParticleSystem::Draw(GolD3DRenderDevice* p_renderer)
 	if (flags & c_flagInitialized) {
 		if (flags & c_flagActive) {
 			if (m_activeList) {
-				if (flags & c_flagBit3) {
+				if (flags & c_flagDrawnSinceUpdate) {
 					Update(0);
 				}
 
-				m_flags |= c_flagBit3;
+				m_flags |= c_flagDrawnSinceUpdate;
 
 				GolCamera* camera = p_renderer->GetCurrentCamera();
 				GolVec3 center;

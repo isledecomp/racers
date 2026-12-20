@@ -21,9 +21,9 @@ public:
 	// FUNCTION: LEGORACERS 0x0044e7e0 FOLDED
 	LegoBool32 IsPlaying() override { return FALSE; } // vtable+0x0c
 
-	DirectSoundGroup* GetSoundGroup() override;     // vtable+0x10
-	void SetPriority(undefined4 p_arg) override;    // vtable+0x14
-	void UpdateSpatial(SoundNode* p_node) override; // vtable+0x18
+	DirectSoundGroup* GetSoundGroup() override;       // vtable+0x10
+	void SetPriority(undefined4 p_priority) override; // vtable+0x14
+	void UpdateSpatial(SoundNode* p_node) override;   // vtable+0x18
 
 	void SetSoundGroup(SoundGroup* p_soundGroup) { m_soundGroup = p_soundGroup; }
 

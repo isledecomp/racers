@@ -53,14 +53,14 @@ void MenuDialog::TextLine::SetString(GolString* p_string, LegoBool32 p_remeasure
 }
 
 // FUNCTION: LEGORACERS 0x0046f9b0
-MenuWidget* MenuDialog::TextLine::DrawSelf(Rect* p_rect, Rect* p_arg)
+MenuWidget* MenuDialog::TextLine::DrawSelf(Rect* p_rect, Rect* p_destRect)
 {
 	if (!m_wrapped) {
-		return MenuTextLabel::DrawSelf(p_rect, p_arg);
+		return MenuTextLabel::DrawSelf(p_rect, p_destRect);
 	}
 
-	LegoS32 xOffset = p_arg->m_left - p_rect->m_left;
-	LegoS32 yOffset = p_arg->m_top - p_rect->m_top;
+	LegoS32 xOffset = p_destRect->m_left - p_rect->m_left;
+	LegoS32 yOffset = p_destRect->m_top - p_rect->m_top;
 
 	m_string.FirstLine();
 
@@ -70,6 +70,6 @@ MenuWidget* MenuDialog::TextLine::DrawSelf(Rect* p_rect, Rect* p_arg)
 	source.m_right = xOffset + m_rect.m_right - m_rect.m_left;
 	source.m_left = xOffset;
 
-	DrawString(&source, p_arg, m_font, &m_string, m_wrapWidth, m_style->m_centered);
+	DrawString(&source, p_destRect, m_font, &m_string, m_wrapWidth, m_style->m_centered);
 	return NULL;
 }

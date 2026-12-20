@@ -709,16 +709,16 @@ void GolStream::ClearSearchPaths()
 }
 
 // FUNCTION: GOLDP 0x10032110
-void GolStream::AddSearchPath(const LegoChar* p_arg1)
+void GolStream::AddSearchPath(const LegoChar* p_path)
 {
 	if (g_searchPathCount < sizeOfArray(g_searchPaths)) {
-		g_searchPaths[g_searchPathCount] = new LegoChar[::strlen(p_arg1) + 1];
+		g_searchPaths[g_searchPathCount] = new LegoChar[::strlen(p_path) + 1];
 
 		if (g_searchPaths[g_searchPathCount] == NULL) {
 			GOL_FATALERROR(c_golErrorOutOfMemory);
 		}
 
-		strcpy(g_searchPaths[g_searchPathCount], p_arg1);
+		strcpy(g_searchPaths[g_searchPathCount], p_path);
 		g_searchPathCount++;
 	}
 }

@@ -89,8 +89,8 @@ void FallingPillarHazard::Update(undefined4 p_elapsedMs)
 		Hazard::Update(p_elapsedMs);
 
 		if (m_fallen == 0 && m_entity->GetPartTimeMs() > g_pillarFallDelayMs) {
-			m_collider->m_flags &= ~ColliderRecord::c_flagBit16;
-			m_collider->m_flags &= ~ColliderRecord::c_flagBit17;
+			m_collider->m_flags &= ~ColliderRecord::c_flagNonSolid;
+			m_collider->m_flags &= ~ColliderRecord::c_flagProjectilePassThrough;
 			m_eventTable->FireEventsAt(7, 7, NULL);
 			m_fallen = 1;
 		}
@@ -102,8 +102,8 @@ void FallingPillarHazard::ResetState()
 {
 	m_state = c_stateLoaded;
 	m_fallen = 0;
-	m_collider->m_flags |= ColliderRecord::c_flagBit16;
-	m_collider->m_flags |= ColliderRecord::c_flagBit17;
+	m_collider->m_flags |= ColliderRecord::c_flagNonSolid;
+	m_collider->m_flags |= ColliderRecord::c_flagProjectilePassThrough;
 	m_entity->SetFlags(m_entity->GetFlags() | GolAnimatedEntity::c_flagPartAnimation);
 	m_entity->PlayPartScaled(0, 0);
 	m_entity->ApplyPartAnimation(0);

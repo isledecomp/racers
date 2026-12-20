@@ -21,12 +21,12 @@ public:
 	// SYNTHETIC: LEGORACERS 0x00456300 FOLDED
 	// HazardActionBase::`scalar deleting destructor'
 
-	void OnEvent(LegoEventQueue::CallbackData* p_param) override; // vtable+0x00
-	void Update(LegoU32) override = 0;                            // vtable+0x08
-	void Draw(GolD3DRenderDevice*) override = 0;                  // vtable+0x0c
-	void AdvanceState() override = 0;                             // vtable+0x14
-	LegoS32 GetBrickColor() override;                             // vtable+0x18
-	virtual void OnHitRacer(Racer* p_racer) = 0;                  // vtable+0x20
+	void OnEvent(LegoEventQueue::CallbackData* p_data) override; // vtable+0x00
+	void Update(LegoU32) override = 0;                           // vtable+0x08
+	void Draw(GolD3DRenderDevice*) override = 0;                 // vtable+0x0c
+	void AdvanceState() override = 0;                            // vtable+0x14
+	LegoS32 GetBrickColor() override;                            // vtable+0x18
+	virtual void OnHitRacer(Racer* p_racer) = 0;                 // vtable+0x20
 
 protected:
 	void ComputeDropPosition(Racer* p_racer, GolVec3* p_position, GolBoundingVolume::HitTriangle* p_record);

@@ -255,15 +255,15 @@ void DirectInputDevice::SetBufferSize(undefined4 p_bufferSize)
 }
 
 // FUNCTION: LEGORACERS 0x0044ffc0
-const wchar_t* DirectInputDevice::GetControlName(undefined4 p_arg)
+const wchar_t* DirectInputDevice::GetControlName(undefined4 p_event)
 {
-	switch (GetKeySource(p_arg)) {
+	switch (GetKeySource(p_event)) {
 	case c_sourceKeyboard:
 	case c_sourceMouse:
 	case c_sourceJoystickButton:
-		return &m_stringBuffer[m_buttonNameIndices[LOWORD(p_arg)]];
+		return &m_stringBuffer[m_buttonNameIndices[LOWORD(p_event)]];
 	case c_sourceJoystickAxisButton:
-		return &m_stringBuffer[m_axisNameIndices[p_arg & 0xfffe]];
+		return &m_stringBuffer[m_axisNameIndices[p_event & 0xfffe]];
 	default:
 		return NULL;
 	}

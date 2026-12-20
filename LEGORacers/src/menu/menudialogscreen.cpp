@@ -287,9 +287,9 @@ LegoBool32 MenuDialog::DialogScreen::HandleKeyUp(MenuWidget*, InputEventQueue::E
 }
 
 // FUNCTION: LEGORACERS 0x00468840
-LegoBool32 MenuDialog::DialogScreen::Draw(Rect* p_arg1, Rect* p_arg2)
+LegoBool32 MenuDialog::DialogScreen::Draw(Rect* p_rect, Rect* p_destRect)
 {
-	return MenuScreen::Draw(p_arg1, p_arg2);
+	return MenuScreen::Draw(p_rect, p_destRect);
 }
 
 // FUNCTION: LEGORACERS 0x00468860

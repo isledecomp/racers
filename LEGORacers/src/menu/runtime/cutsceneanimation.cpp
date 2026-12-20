@@ -153,22 +153,22 @@ void CutsceneAnimation::Load(
 }
 
 // FUNCTION: LEGORACERS 0x00489d50
-LegoBool32 CutsceneAnimation::HasEmitter(const LegoChar* p_param)
+LegoBool32 CutsceneAnimation::HasEmitter(const LegoChar* p_name)
 {
-	return GetName(p_param) != NULL;
+	return GetName(p_name) != NULL;
 }
 
 // FUNCTION: LEGORACERS 0x00489d70
 CutsceneParticleRef* CutsceneAnimation::SpawnParticle(
-	const LegoChar* p_param1,
-	GolVec3* p_param2,
-	GolVec3* p_param3,
-	GolVec3* p_param4
+	const LegoChar* p_emitterName,
+	GolVec3* p_position,
+	GolVec3* p_direction,
+	GolVec3* p_up
 )
 {
 	CutsceneParticle* particle = NULL;
 	LegoU8 lowestPriority = 0xff;
-	Emitter* runtime = static_cast<Emitter*>(GetName(p_param1));
+	Emitter* runtime = static_cast<Emitter*>(GetName(p_emitterName));
 
 	LegoU32 refIndex = 0;
 	while (refIndex < sizeOfArray(m_refs) && (m_refs[refIndex].m_flags & CutsceneParticleRef::c_flagInUse)) {
@@ -185,11 +185,11 @@ CutsceneParticleRef* CutsceneAnimation::SpawnParticle(
 		CutsceneParticle* currentParticle = &m_particles[particleIndex];
 		if (!m_particles[particleIndex].IsActive()) {
 			m_particles[particleIndex].ActivateEmitter(runtime);
-			if (p_param3 != NULL && p_param4 != NULL) {
-				m_particles[particleIndex].SetOrientation(p_param3, p_param4);
+			if (p_direction != NULL && p_up != NULL) {
+				m_particles[particleIndex].SetOrientation(p_direction, p_up);
 			}
-			if (p_param2 != NULL) {
-				m_particles[particleIndex].SetPosition(p_param2);
+			if (p_position != NULL) {
+				m_particles[particleIndex].SetPosition(p_position);
 			}
 
 			if (runtime->IsPersistent()) {
@@ -228,11 +228,11 @@ CutsceneParticleRef* CutsceneAnimation::SpawnParticle(
 	particle->Deactivate();
 
 	particle->ActivateEmitter(runtime);
-	if (p_param3 != NULL && p_param4 != NULL) {
-		particle->SetOrientation(p_param3, p_param4);
+	if (p_direction != NULL && p_up != NULL) {
+		particle->SetOrientation(p_direction, p_up);
 	}
-	if (p_param2 != NULL) {
-		particle->SetPosition(p_param2);
+	if (p_position != NULL) {
+		particle->SetPosition(p_position);
 	}
 
 	if (runtime->IsPersistent()) {
@@ -248,25 +248,25 @@ CutsceneParticleRef* CutsceneAnimation::SpawnParticle(
 }
 
 // FUNCTION: LEGORACERS 0x00489f00
-void CutsceneAnimation::ReleaseRef(CutsceneParticleRef* p_param)
+void CutsceneAnimation::ReleaseRef(CutsceneParticleRef* p_ref)
 {
-	if (p_param->m_particle) {
-		p_param->m_particle->Deactivate();
+	if (p_ref->m_particle) {
+		p_ref->m_particle->Deactivate();
 	}
 
-	p_param->m_particle = NULL;
-	p_param->m_flags &= ~CutsceneParticleRef::c_flagInUse;
+	p_ref->m_particle = NULL;
+	p_ref->m_flags &= ~CutsceneParticleRef::c_flagInUse;
 }
 
 // FUNCTION: LEGORACERS 0x00489f30
-void CutsceneAnimation::FinishRef(CutsceneParticleRef* p_param)
+void CutsceneAnimation::FinishRef(CutsceneParticleRef* p_ref)
 {
-	if (p_param->m_particle) {
-		p_param->m_particle->Finish();
+	if (p_ref->m_particle) {
+		p_ref->m_particle->Finish();
 	}
 
-	p_param->m_particle = NULL;
-	p_param->m_flags &= ~CutsceneParticleRef::c_flagInUse;
+	p_ref->m_particle = NULL;
+	p_ref->m_flags &= ~CutsceneParticleRef::c_flagInUse;
 }
 
 // FUNCTION: LEGORACERS 0x00489f60

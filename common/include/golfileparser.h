@@ -143,7 +143,7 @@ public:
 
 	const LegoChar* ParserErrorCodeToString(LegoS32 p_code);
 
-	void SetReplayToken(undefined4 p_arg) { m_replayToken = p_arg; }
+	void SetReplayToken(undefined4 p_replayToken) { m_replayToken = p_replayToken; }
 	ParserTokenType GetCurrentToken() const { return m_currentToken; }
 	LegoS32 GetLastInt() const { return m_lastInt; }
 	LegoFloat GetLastFloat() const { return m_lastFloat; }

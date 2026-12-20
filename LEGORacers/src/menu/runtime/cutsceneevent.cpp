@@ -51,62 +51,62 @@ void CutsceneEvent::StartOnBsp(GolWorldEntity*)
 }
 
 // FUNCTION: LEGORACERS 0x0049fdf0
-void CutsceneEvent::StartOnModel(GolWorldEntity* p_arg)
+void CutsceneEvent::StartOnModel(GolWorldEntity* p_entity)
 {
 	if (m_disabled == 0) {
-		StartOnBsp(p_arg);
+		StartOnBsp(p_entity);
 	}
 }
 
 // FUNCTION: LEGORACERS 0x0049fe10
-void CutsceneEvent::StartOnJointed(GolWorldEntity* p_arg)
+void CutsceneEvent::StartOnJointed(GolWorldEntity* p_entity)
 {
 	if (m_disabled == 0) {
-		StartOnModel(p_arg);
+		StartOnModel(p_entity);
 	}
 }
 
 // FUNCTION: LEGORACERS 0x0049fe30
-void CutsceneEvent::GetJointPosition(undefined4 p_param1, GolVec3* p_param2)
+void CutsceneEvent::GetJointPosition(undefined4 p_jointIndex, GolVec3* p_position)
 {
 	m_animatedEntity->ApplyPartAnimation(0);
-	GolSceneNode* falconNode = m_animatedEntity->GetSceneNode(0);
+	GolSceneNode* sceneNode = m_animatedEntity->GetSceneNode(0);
 
-	GolVec3 vec1;
-	GolVec3 vec2;
-	vec1.m_x = 0.0f;
-	vec1.m_y = 0.0f;
-	vec1.m_z = 0.0f;
+	GolVec3 jointPoint;
+	GolVec3 modelPoint;
+	jointPoint.m_x = 0.0f;
+	jointPoint.m_y = 0.0f;
+	jointPoint.m_z = 0.0f;
 
-	falconNode->TransformPointToWorld(p_param1, &vec1, &vec2);
+	sceneNode->TransformPointToWorld(p_jointIndex, &jointPoint, &modelPoint);
 
 	LegoFloat scale = m_animatedEntity->GetModel(0)->GetScale() * m_animatedEntity->GetScale();
-	vec2.m_x *= scale;
-	vec2.m_y *= scale;
-	vec2.m_z *= scale;
-	m_animatedEntity->LocalToWorld(vec2, p_param2);
+	modelPoint.m_x *= scale;
+	modelPoint.m_y *= scale;
+	modelPoint.m_z *= scale;
+	m_animatedEntity->LocalToWorld(modelPoint, p_position);
 }
 
 // FUNCTION: LEGORACERS 0x0049fec0
-void CutsceneEvent::GetJointAxes(undefined4 p_param1, GolVec3* p_param2, GolVec3* p_param3)
+void CutsceneEvent::GetJointAxes(undefined4 p_jointIndex, GolVec3* p_direction, GolVec3* p_up)
 {
 	m_animatedEntity->ApplyPartAnimation(0);
-	GolSceneNode* falconNode = m_animatedEntity->GetSceneNode(0);
+	GolSceneNode* sceneNode = m_animatedEntity->GetSceneNode(0);
 
-	GolVec3 vec1;
-	GolVec3 vec2;
-	vec1.m_x = 1.0f;
-	vec1.m_y = 0.0f;
-	vec1.m_z = 0.0f;
+	GolVec3 jointAxis;
+	GolVec3 modelAxis;
+	jointAxis.m_x = 1.0f;
+	jointAxis.m_y = 0.0f;
+	jointAxis.m_z = 0.0f;
 
-	falconNode->TransformVectorToWorld(p_param1, &vec1, &vec2);
-	m_animatedEntity->RotateToWorld(vec2, p_param2);
+	sceneNode->TransformVectorToWorld(p_jointIndex, &jointAxis, &modelAxis);
+	m_animatedEntity->RotateToWorld(modelAxis, p_direction);
 
-	vec1.m_x = 0.0f;
-	vec1.m_y = 0.0f;
-	vec1.m_z = 1.0f;
-	falconNode->TransformVectorToWorld(p_param1, &vec1, &vec2);
-	m_animatedEntity->RotateToWorld(vec2, p_param3);
+	jointAxis.m_x = 0.0f;
+	jointAxis.m_y = 0.0f;
+	jointAxis.m_z = 1.0f;
+	sceneNode->TransformVectorToWorld(p_jointIndex, &jointAxis, &modelAxis);
+	m_animatedEntity->RotateToWorld(modelAxis, p_up);
 }
 
 // FUNCTION: LEGORACERS 0x0049ff70

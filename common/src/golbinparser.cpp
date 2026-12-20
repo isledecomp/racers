@@ -624,9 +624,9 @@ void GolBinParser::WriteToken(ParserTokenType p_token)
 
 // FUNCTION: GOLDP 0x10031100
 // FUNCTION: LEGORACERS 0x0044b4a0
-void GolBinParser::WriteByte(undefined4 p_param)
+void GolBinParser::WriteByte(undefined4 p_value)
 {
-	*m_readBuffer = p_param;
+	*m_readBuffer = p_value;
 
 	LegoS32 code = BufferedWrite(m_fileOffset, m_readBuffer, 1);
 	if (code != e_ioSuccess) {
@@ -638,7 +638,7 @@ void GolBinParser::WriteByte(undefined4 p_param)
 
 // FUNCTION: GOLDP 0x10031140
 // FUNCTION: LEGORACERS 0x0044b4e0
-void GolBinParser::WriteFloat(LegoFloat p_param)
+void GolBinParser::WriteFloat(LegoFloat p_value)
 {
 	*m_readBuffer = 3;
 
@@ -650,13 +650,13 @@ void GolBinParser::WriteFloat(LegoFloat p_param)
 	m_fileOffset++;
 
 	LegoU32 buf;
-	memcpy(&buf, &p_param, sizeof(buf));
+	memcpy(&buf, &p_value, sizeof(buf));
 	m_readBuffer[0] = (LegoU8) buf;
 	m_readBuffer[1] = (LegoU8) (buf >> 8);
 	m_readBuffer[2] = (LegoU8) (buf >> 16);
 	m_readBuffer[3] = (LegoU8) (buf >> 24);
 
-	code = BufferedWrite(m_fileOffset, m_readBuffer, sizeof(p_param));
+	code = BufferedWrite(m_fileOffset, m_readBuffer, sizeof(p_value));
 	if (code != e_ioSuccess) {
 		HandleIoError(code);
 	}
@@ -666,14 +666,14 @@ void GolBinParser::WriteFloat(LegoFloat p_param)
 
 // FUNCTION: GOLDP 0x1002fd50 FOLDED
 // FUNCTION: LEGORACERS 0x0044b570 FOLDED
-void GolBinParser::WriteFloat2(LegoFloat p_param)
+void GolBinParser::WriteFloat2(LegoFloat p_value)
 {
-	WriteFloat(p_param);
+	WriteFloat(p_value);
 }
 
 // FUNCTION: GOLDP 0x100311d0
 // FUNCTION: LEGORACERS 0x0044b580
-void GolBinParser::WriteInt4(undefined4 p_param)
+void GolBinParser::WriteInt4(undefined4 p_value)
 {
 	*m_readBuffer = 4;
 
@@ -684,12 +684,12 @@ void GolBinParser::WriteInt4(undefined4 p_param)
 
 	m_fileOffset++;
 
-	m_readBuffer[0] = (LegoU8) p_param;
-	m_readBuffer[1] = (LegoU8) (p_param >> 8);
-	m_readBuffer[2] = (LegoU8) (p_param >> 16);
-	m_readBuffer[3] = (LegoU8) (p_param >> 24);
+	m_readBuffer[0] = (LegoU8) p_value;
+	m_readBuffer[1] = (LegoU8) (p_value >> 8);
+	m_readBuffer[2] = (LegoU8) (p_value >> 16);
+	m_readBuffer[3] = (LegoU8) (p_value >> 24);
 
-	code = BufferedWrite(m_fileOffset, m_readBuffer, sizeof(p_param));
+	code = BufferedWrite(m_fileOffset, m_readBuffer, sizeof(p_value));
 	if (code != e_ioSuccess) {
 		HandleIoError(code);
 	}

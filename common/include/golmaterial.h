@@ -13,12 +13,12 @@ class GolTexture;
 // SIZE 0x04
 struct GolMaterialColor {
 	GolMaterialColor() {}
-	GolMaterialColor(undefined4 p_arg0, undefined4 p_arg1, undefined4 p_arg2, undefined4 p_arg3)
+	GolMaterialColor(undefined4 p_red, undefined4 p_grn, undefined4 p_blu, undefined4 p_alp)
 	{
-		m_red = p_arg0;
-		m_grn = p_arg1;
-		m_blu = p_arg2;
-		m_alp = p_arg3;
+		m_red = p_red;
+		m_grn = p_grn;
+		m_blu = p_blu;
+		m_alp = p_alp;
 	}
 	undefined m_red; // 0x0
 	undefined m_grn; // 0x1

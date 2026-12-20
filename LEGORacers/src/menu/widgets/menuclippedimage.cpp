@@ -45,7 +45,7 @@ void MenuClippedImage::ClipToRect(Rect* p_rect)
 }
 
 // FUNCTION: LEGORACERS 0x0046f330
-MenuWidget* MenuClippedImage::DrawSelf(Rect* p_rect, Rect* p_arg)
+MenuWidget* MenuClippedImage::DrawSelf(Rect* p_rect, Rect* p_destRect)
 {
 	LegoS32 imageWidth = m_image->GetWidth();
 	LegoS32 imageHeight = m_image->GetHeight();
@@ -61,12 +61,12 @@ MenuWidget* MenuClippedImage::DrawSelf(Rect* p_rect, Rect* p_arg)
 					m_sourceRect.m_right = imageWidth;
 					m_sourceRect.m_bottom = imageHeight;
 
-					m_clippedRect.m_top = p_arg->m_top + top;
-					m_clippedRect.m_left = p_arg->m_left + left;
-					m_clippedRect.m_right = p_arg->m_left + left + imageWidth;
-					m_clippedRect.m_bottom = p_arg->m_top + top + imageHeight;
+					m_clippedRect.m_top = p_destRect->m_top + top;
+					m_clippedRect.m_left = p_destRect->m_left + left;
+					m_clippedRect.m_right = p_destRect->m_left + left + imageWidth;
+					m_clippedRect.m_bottom = p_destRect->m_top + top + imageHeight;
 
-					ClipToRect(p_arg);
+					ClipToRect(p_destRect);
 					DrawImage(&m_clippedRect, &m_sourceRect, m_image);
 
 					left += imageWidth;

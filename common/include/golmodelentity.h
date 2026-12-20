@@ -37,12 +37,12 @@ public:
 	void GetModelBounds(LegoU32 p_index, GolVec3* p_destVec, LegoFloat* p_destScalar);
 	LegoFloat GetTextureScrollU() const;
 	LegoFloat GetTextureScrollV() const;
-	void SetTextureScrollU(LegoFloat p_arg);
-	void SetTextureScrollV(LegoFloat p_arg);
+	void SetTextureScrollU(LegoFloat p_textureScrollU);
+	void SetTextureScrollV(LegoFloat p_textureScrollV);
 	LegoFloat GetTextureScrollSpeedU() const;
 	LegoFloat GetTextureScrollSpeedV() const;
-	void SetTextureScrollSpeedU(LegoFloat p_arg);
-	void SetTextureScrollSpeedV(LegoFloat p_arg);
+	void SetTextureScrollSpeedU(LegoFloat p_textureScrollSpeedU);
+	void SetTextureScrollSpeedV(LegoFloat p_textureScrollSpeedV);
 	GolModelBase* GetModel(LegoU32 p_index) const { return m_models[p_index]; }
 	MaterialTable* GetMaterialTable(LegoU32 p_index) const { return m_materialTables[p_index]; }
 	LegoFloat GetModelDistance(LegoU32 p_index) const { return m_modelDistances[p_index]; }

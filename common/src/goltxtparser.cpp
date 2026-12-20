@@ -102,22 +102,22 @@ void GolTxtParser::WriteToken(ParserTokenType p_token)
 
 // FUNCTION: GOLDP 0x1002fcb0
 // FUNCTION: LEGORACERS 0x0044a450
-void GolTxtParser::WriteByte(undefined4 p_param)
+void GolTxtParser::WriteByte(undefined4 p_value)
 {
-	if (p_param) {
+	if (p_value) {
 		GOL_FATALERROR_MESSAGE("Cannot write invalid token");
 	}
 }
 
 // FUNCTION: GOLDP 0x1002fcd0
 // FUNCTION: LEGORACERS 0x0044a470
-void GolTxtParser::WriteFloat(LegoFloat p_param)
+void GolTxtParser::WriteFloat(LegoFloat p_value)
 {
 	if (m_bufferLength + (LegoS32) sizeof(m_formatBuffer) >= (LegoS32) sizeof(m_readBuffer) - 1) {
 		FlushLine();
 	}
 
-	sprintf(m_formatBuffer, "%f", p_param);
+	sprintf(m_formatBuffer, "%f", p_value);
 
 	LegoS32 len = strlen(m_formatBuffer);
 	memcpy(&m_readBuffer[m_bufferLength], m_formatBuffer, len);
@@ -126,13 +126,13 @@ void GolTxtParser::WriteFloat(LegoFloat p_param)
 
 // FUNCTION: GOLDP 0x1002fd60
 // FUNCTION: LEGORACERS 0x0044a4f0
-void GolTxtParser::WriteInt4(undefined4 p_param)
+void GolTxtParser::WriteInt4(undefined4 p_value)
 {
 	if (m_bufferLength + (LegoS32) sizeof(m_formatBuffer) >= (LegoS32) sizeof(m_readBuffer) - 1) {
 		FlushLine();
 	}
 
-	sprintf(m_formatBuffer, "%d", p_param);
+	sprintf(m_formatBuffer, "%d", p_value);
 
 	LegoS32 len = strlen(m_formatBuffer);
 	memcpy(&m_readBuffer[m_bufferLength], m_formatBuffer, len);
@@ -194,16 +194,16 @@ void GolTxtParser::WriteTab()
 
 // FUNCTION: GOLDP 0x1002ff20
 // FUNCTION: LEGORACERS 0x0044a6c0
-void GolTxtParser::WriteTabs(undefined4 p_param)
+void GolTxtParser::WriteTabs(undefined4 p_count)
 {
-	if (p_param + m_bufferLength + 1 >= (LegoS32) sizeof(m_readBuffer) - 1) {
+	if (p_count + m_bufferLength + 1 >= (LegoS32) sizeof(m_readBuffer) - 1) {
 		FlushLine();
 	}
 
-	while (p_param > 0) {
+	while (p_count > 0) {
 		m_readBuffer[m_bufferLength] = '\t';
 		m_bufferLength++;
-		p_param--;
+		p_count--;
 	}
 }
 
@@ -230,7 +230,7 @@ undefined4 GolTxtParser::VTable0x48(undefined4, undefined4)
 
 // FUNCTION: GOLDP 0x1002fd50 FOLDED
 // FUNCTION: LEGORACERS 0x0044b570 FOLDED
-void GolTxtParser::WriteFloat2(LegoFloat p_param)
+void GolTxtParser::WriteFloat2(LegoFloat p_value)
 {
-	WriteFloat(p_param);
+	WriteFloat(p_value);
 }

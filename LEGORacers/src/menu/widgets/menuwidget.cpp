@@ -101,14 +101,14 @@ MenuWidget* MenuWidget::DrawSelf(Rect*, Rect*)
 }
 
 // FUNCTION: LEGORACERS 0x00472b00
-void MenuWidget::SetParent(MenuWidget* p_param)
+void MenuWidget::SetParent(MenuWidget* p_parent)
 {
 	if (m_flags & 4) {
 		RemoveFromParent();
 	}
 
 	m_flags |= 4;
-	m_parent = p_param;
+	m_parent = p_parent;
 
 	if (m_parent == NULL) {
 		return;
@@ -406,9 +406,9 @@ void MenuWidget::SetRect(Rect* p_rect)
 }
 
 // FUNCTION: LEGORACERS 0x00472fc0
-void MenuWidget::SetColor(VisualStateColor* p_param)
+void MenuWidget::SetColor(VisualStateColor* p_color)
 {
-	m_color = p_param->m_color;
+	m_color = p_color->m_color;
 }
 
 // FUNCTION: LEGORACERS 0x00472fd0
@@ -442,7 +442,7 @@ void MenuWidget::ScaleRect(Rect* p_sourceRect, Rect* p_destRect)
 }
 
 // FUNCTION: LEGORACERS 0x004730a0
-LegoBool32 MenuWidget::ClipRect(Rect* p_rect, Rect* p_arg)
+LegoBool32 MenuWidget::ClipRect(Rect* p_rect, Rect* p_destRect)
 {
 	if (p_rect->m_left >= m_rect.m_right) {
 		return FALSE;
@@ -461,22 +461,22 @@ LegoBool32 MenuWidget::ClipRect(Rect* p_rect, Rect* p_arg)
 	}
 
 	if (p_rect->m_left < m_rect.m_left) {
-		p_arg->m_left += m_rect.m_left - p_rect->m_left;
+		p_destRect->m_left += m_rect.m_left - p_rect->m_left;
 		p_rect->m_left = m_rect.m_left;
 	}
 
 	if (p_rect->m_top < m_rect.m_top) {
-		p_arg->m_top += m_rect.m_top - p_rect->m_top;
+		p_destRect->m_top += m_rect.m_top - p_rect->m_top;
 		p_rect->m_top = m_rect.m_top;
 	}
 
 	if (p_rect->m_right > m_rect.m_right) {
-		p_arg->m_right += m_rect.m_right - p_rect->m_right;
+		p_destRect->m_right += m_rect.m_right - p_rect->m_right;
 		p_rect->m_right = m_rect.m_right;
 	}
 
 	if (p_rect->m_bottom > m_rect.m_bottom) {
-		p_arg->m_bottom += m_rect.m_bottom - p_rect->m_bottom;
+		p_destRect->m_bottom += m_rect.m_bottom - p_rect->m_bottom;
 		p_rect->m_bottom = m_rect.m_bottom;
 	}
 
@@ -532,19 +532,19 @@ LegoBool32 MenuWidget::BroadcastEvent(undefined4 p_elapsedMs)
 }
 
 // FUNCTION: LEGORACERS 0x00473210
-undefined4 MenuWidget::Draw(Rect* p_rect, Rect* p_arg)
+undefined4 MenuWidget::Draw(Rect* p_rect, Rect* p_destRect)
 {
 	Rect rect = *p_rect;
 	MenuWidget* child = m_firstChild;
-	Rect arg = *p_arg;
+	Rect destRect = *p_destRect;
 
-	if (ClipRect(&rect, &arg)) {
+	if (ClipRect(&rect, &destRect)) {
 		TranslateRectByOffset(&rect);
 
 		undefined flags = m_flags;
-		if ((flags & 2) && (!(flags & 0x10) || !DrawSelf(&rect, &arg))) {
+		if ((flags & 2) && (!(flags & 0x10) || !DrawSelf(&rect, &destRect))) {
 			for (; child; child = child->m_nextSibling) {
-				if (child->Draw(&rect, &arg)) {
+				if (child->Draw(&rect, &destRect)) {
 					break;
 				}
 			}
@@ -581,7 +581,7 @@ LegoBool32 MenuWidget::DispatchCursorEvent(MenuInputDispatcher::Cursor* p_cursor
 }
 
 // FUNCTION: LEGORACERS 0x00473370
-LegoBool32 MenuWidget::DispatchKeyDown(InputEventQueue::Event* p_param1, undefined4 p_x, undefined4 p_y)
+LegoBool32 MenuWidget::DispatchKeyDown(InputEventQueue::Event* p_event, undefined4 p_x, undefined4 p_y)
 {
 	MenuWidget* child = m_firstChild;
 	undefined4 x = p_x;
@@ -594,18 +594,18 @@ LegoBool32 MenuWidget::DispatchKeyDown(InputEventQueue::Event* p_param1, undefin
 	ScreenToLocal(x, y);
 
 	while (child) {
-		if (child->DispatchKeyDown(p_param1, x, y)) {
+		if (child->DispatchKeyDown(p_event, x, y)) {
 			return TRUE;
 		}
 
 		child = child->m_nextSibling;
 	}
 
-	return MenuEventResult(OnKeyDown(p_param1, x, y));
+	return MenuEventResult(OnKeyDown(p_event, x, y));
 }
 
 // FUNCTION: LEGORACERS 0x00473400
-LegoBool32 MenuWidget::DispatchKeyUp(InputEventQueue::Event* p_param1, undefined4 p_x, undefined4 p_y)
+LegoBool32 MenuWidget::DispatchKeyUp(InputEventQueue::Event* p_event, undefined4 p_x, undefined4 p_y)
 {
 	MenuWidget* child = m_firstChild;
 	undefined4 x = p_x;
@@ -618,14 +618,14 @@ LegoBool32 MenuWidget::DispatchKeyUp(InputEventQueue::Event* p_param1, undefined
 	ScreenToLocal(x, y);
 
 	while (child) {
-		if (child->DispatchKeyUp(p_param1, x, y)) {
+		if (child->DispatchKeyUp(p_event, x, y)) {
 			return TRUE;
 		}
 
 		child = child->m_nextSibling;
 	}
 
-	return MenuEventResult(OnKeyUp(p_param1, x, y));
+	return MenuEventResult(OnKeyUp(p_event, x, y));
 }
 
 // FUNCTION: LEGORACERS 0x00473490 FOLDED

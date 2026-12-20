@@ -111,14 +111,14 @@ void MenuTextLabel::WrapText(LegoS32 p_rightMargin)
 }
 
 // FUNCTION: LEGORACERS 0x0046f6f0
-MenuWidget* MenuTextLabel::DrawSelf(Rect* p_rect, Rect* p_arg)
+MenuWidget* MenuTextLabel::DrawSelf(Rect* p_rect, Rect* p_destRect)
 {
 	LegoS32 lineCount = m_string.CountLines();
 	LegoFloat lineCountFloat = static_cast<LegoFloat>(lineCount);
 	LegoFloat lineHeight = ((static_cast<LegoFloat>(m_rect.m_bottom - m_rect.m_top))) / lineCountFloat;
 	LegoFloat lineBottom = 0.0f;
-	LegoS32 xOffset = p_arg->m_left - p_rect->m_left;
-	LegoS32 yOffset = p_arg->m_top - p_rect->m_top;
+	LegoS32 xOffset = p_destRect->m_left - p_rect->m_left;
+	LegoS32 yOffset = p_destRect->m_top - p_rect->m_top;
 
 	m_string.FirstLine();
 	if (lineCount > 0) {
@@ -139,7 +139,7 @@ MenuWidget* MenuTextLabel::DrawSelf(Rect* p_rect, Rect* p_arg)
 			dest.m_bottom += yOffset;
 			dest.m_left += xOffset;
 			dest.m_right += xOffset;
-			DrawString(&dest, p_arg, m_font, &m_string, 0, 0);
+			DrawString(&dest, p_destRect, m_font, &m_string, 0, 0);
 			m_string.NextLine();
 		}
 	}

@@ -113,7 +113,7 @@ LegoS32 MenuCarouselNavigator::ScrollPrevious()
 }
 
 // FUNCTION: LEGORACERS 0x0046dc70
-MenuWidget* MenuCarouselNavigator::DrawSelf(Rect* p_param1, Rect* p_param2)
+MenuWidget* MenuCarouselNavigator::DrawSelf(Rect* p_rect, Rect* p_destRect)
 {
 	Rect* lastChildRect = m_lastChild->GetRect();
 	MenuWidget* child = m_firstChild;
@@ -123,7 +123,7 @@ MenuWidget* MenuCarouselNavigator::DrawSelf(Rect* p_param1, Rect* p_param2)
 	}
 
 	do {
-		child->Draw(p_param1, p_param2);
+		child->Draw(p_rect, p_destRect);
 		child = child->GetNextSibling();
 	} while (child);
 
@@ -141,15 +141,15 @@ MenuWidget* MenuCarouselNavigator::DrawSelf(Rect* p_param1, Rect* p_param2)
 	if (width + savedLeft > roundedExtent) {
 		m_offsetX = 0;
 
-		Rect local1 = *p_param1;
-		Rect local2 = *p_param2;
-		local2.m_left += roundedExtent - savedLeft;
+		Rect wrappedRect = *p_rect;
+		Rect wrappedDestRect = *p_destRect;
+		wrappedDestRect.m_left += roundedExtent - savedLeft;
 
-		local1.m_left = 0;
-		local1.m_right = local2.m_right - local2.m_left;
+		wrappedRect.m_left = 0;
+		wrappedRect.m_right = wrappedDestRect.m_right - wrappedDestRect.m_left;
 
 		for (child = m_firstChild; child; child = child->GetNextSibling()) {
-			child->Draw(&local1, &local2);
+			child->Draw(&wrappedRect, &wrappedDestRect);
 		}
 
 		m_offsetX = savedLeft;

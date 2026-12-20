@@ -102,11 +102,11 @@ void CutsceneColorEvent::Start()
 }
 
 // FUNCTION: LEGORACERS 0x004a4cd0
-void CutsceneColorEvent::StartOnModel(GolWorldEntity* p_arg)
+void CutsceneColorEvent::StartOnModel(GolWorldEntity* p_entity)
 {
 	if (!m_active) {
 		if (m_entity == NULL) {
-			m_entity = p_arg;
+			m_entity = p_entity;
 		}
 
 		Start();

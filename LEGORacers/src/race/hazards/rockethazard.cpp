@@ -164,8 +164,8 @@ void RocketHazard::ShowOnModel()
 	}
 
 	if (m_collider) {
-		m_collider->m_flags |= ColliderRecord::c_flagBit16;
-		m_collider->m_flags |= ColliderRecord::c_flagBit17;
+		m_collider->m_flags |= ColliderRecord::c_flagNonSolid;
+		m_collider->m_flags |= ColliderRecord::c_flagProjectilePassThrough;
 	}
 }
 
@@ -187,8 +187,8 @@ void RocketHazard::ShowOffModel()
 	}
 
 	if (m_collider) {
-		m_collider->m_flags &= ~ColliderRecord::c_flagBit16;
-		m_collider->m_flags &= ~ColliderRecord::c_flagBit17;
+		m_collider->m_flags &= ~ColliderRecord::c_flagNonSolid;
+		m_collider->m_flags &= ~ColliderRecord::c_flagProjectilePassThrough;
 	}
 }
 

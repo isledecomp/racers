@@ -301,14 +301,14 @@ undefined4 JoystickDevice::GetButtonState(undefined4 p_key)
 }
 
 // FUNCTION: LEGORACERS 0x0044f0e0
-LegoFloat JoystickDevice::GetAxisValue(undefined4 p_arg)
+LegoFloat JoystickDevice::GetAxisValue(undefined4 p_axis)
 {
 	LegoU32 flag = 0x01;
 
 	if (m_created) {
 		LegoS32 i;
 		for (i = 0; i < 7; i++, flag <<= 1) {
-			if (p_arg == flag) {
+			if (p_axis == flag) {
 				return m_axisValues[i];
 			}
 		}
@@ -360,15 +360,15 @@ void JoystickDevice::SetButtonState(undefined4 p_event, LegoU8 p_state, LegoBool
 }
 
 // FUNCTION: LEGORACERS 0x0044f1e0
-void JoystickDevice::SetAxisValue(undefined4 p_arg1, LegoFloat p_arg2)
+void JoystickDevice::SetAxisValue(undefined4 p_axis, LegoFloat p_value)
 {
 	LegoU32 flag = 0x01;
 
 	if (m_created) {
 		LegoU32 i;
 		for (i = 0; i < 7; i++, flag <<= 1) {
-			if (p_arg1 == flag) {
-				m_axisValues[i] = p_arg2;
+			if (p_axis == flag) {
+				m_axisValues[i] = p_value;
 			}
 		}
 	}
@@ -399,7 +399,7 @@ inline LegoS32 JoystickDevice::GetAxisCount()
 }
 
 // FUNCTION: LEGORACERS 0x0044f260
-LegoFloat JoystickDevice::GetAxisValueByIndex(undefined4 p_arg)
+LegoFloat JoystickDevice::GetAxisValueByIndex(undefined4 p_index)
 {
-	return m_axisValues[p_arg];
+	return m_axisValues[p_index];
 }

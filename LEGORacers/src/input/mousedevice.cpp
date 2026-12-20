@@ -134,9 +134,9 @@ undefined4 MouseDevice::GetButtonState(undefined4 p_key)
 }
 
 // FUNCTION: LEGORACERS 0x0044f890
-LegoFloat MouseDevice::GetAxisValue(undefined4 p_arg)
+LegoFloat MouseDevice::GetAxisValue(undefined4 p_axis)
 {
-	switch (p_arg) {
+	switch (p_axis) {
 	case c_axisX:
 		return m_axisValues[0];
 	case c_axisY:
@@ -149,17 +149,17 @@ LegoFloat MouseDevice::GetAxisValue(undefined4 p_arg)
 }
 
 // FUNCTION: LEGORACERS 0x0044f8d0
-void MouseDevice::SetAxisValue(undefined4 p_arg1, LegoFloat p_arg2)
+void MouseDevice::SetAxisValue(undefined4 p_axis, LegoFloat p_value)
 {
-	switch (p_arg1) {
+	switch (p_axis) {
 	case c_axisX:
-		m_axisValues[0] = p_arg2;
+		m_axisValues[0] = p_value;
 		break;
 	case c_axisY:
-		m_axisValues[1] = p_arg2;
+		m_axisValues[1] = p_value;
 		break;
 	case c_axisZ:
-		m_axisValues[2] = p_arg2;
+		m_axisValues[2] = p_value;
 		break;
 	}
 }

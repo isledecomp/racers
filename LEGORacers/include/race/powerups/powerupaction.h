@@ -28,8 +28,8 @@ public:
 	};
 
 	PowerupAction();
-	void OnEvent(LegoEventQueue::CallbackData* p_param) override; // vtable+0x00
-	virtual ~PowerupAction();                                     // vtable+0x04
+	void OnEvent(LegoEventQueue::CallbackData* p_data) override; // vtable+0x00
+	virtual ~PowerupAction();                                    // vtable+0x04
 
 	// SYNTHETIC: LEGORACERS 0x00451370
 	// PowerupAction::`scalar deleting destructor'

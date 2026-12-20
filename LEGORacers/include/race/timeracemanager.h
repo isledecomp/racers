@@ -78,7 +78,7 @@ private:
 		c_flagRunning = 1 << 1,
 		c_flagBinaryGhosts = 1 << 2,
 		c_flagRecordRunValid = 1 << 3,
-		c_flagBit4 = 1 << 4,
+		c_flagBestRunRecorded = 1 << 4,
 		c_flagMirror = 1 << 5,
 		c_lapCount = 3,
 		c_ghostSampleIntervalMs = 250,

@@ -67,7 +67,7 @@ private:
 		c_flagInitialized = 0x1 << 0,
 		c_flagActive = 0x1 << 1,
 		c_flagSizeAnimated = 0x1 << 2,
-		c_flagBit3 = 0x1 << 3,
+		c_flagDrawnSinceUpdate = 0x1 << 3,
 		c_flagPendingReset = 0x1 << 4,
 	};
 

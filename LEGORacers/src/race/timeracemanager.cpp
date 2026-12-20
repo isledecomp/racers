@@ -452,7 +452,7 @@ void TimeRaceManager::AttachRacer(Racer* p_racer)
 {
 	m_racer = p_racer;
 	m_flags |= c_flagRunning;
-	if (m_flags & c_flagBit4) {
+	if (m_flags & c_flagBestRunRecorded) {
 		m_flags |= c_flagBestRunValid;
 	}
 
@@ -549,7 +549,7 @@ void TimeRaceManager::UpdateBestRun()
 		m_scratchRun = previousBest;
 	}
 
-	m_flags = (m_flags & 0xfc) | c_flagBit4;
+	m_flags = (m_flags & 0xfc) | c_flagBestRunRecorded;
 
 	m_racer = NULL;
 }
@@ -652,7 +652,7 @@ void TimeRaceManager::LoadGhostRun(GhostRunData* p_ghostRun, const LegoChar* p_n
 // FUNCTION: LEGORACERS 0x004234b0
 LegoBool32 TimeRaceManager::HasBeatenRecord()
 {
-	if (!(HasBestRunLapTimes() || (m_flags & c_flagBit4)) || !HasRecordRunLapTimes()) {
+	if (!(HasBestRunLapTimes() || (m_flags & c_flagBestRunRecorded)) || !HasRecordRunLapTimes()) {
 		return FALSE;
 	}
 

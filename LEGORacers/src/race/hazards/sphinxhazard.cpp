@@ -117,8 +117,8 @@ void SphinxHazard::OnActivate(void*)
 		m_eventTable->StartEventsAt(0x10, &position);
 	}
 
-	m_collider->m_flags |= ColliderRecord::c_flagBit16;
-	m_collider->m_flags |= ColliderRecord::c_flagBit17;
+	m_collider->m_flags |= ColliderRecord::c_flagNonSolid;
+	m_collider->m_flags |= ColliderRecord::c_flagProjectilePassThrough;
 	m_state = c_stateActive;
 }
 
@@ -167,8 +167,8 @@ void SphinxHazard::ResetState()
 	}
 
 	int(__cdecl * compare)(const LegoChar*, const LegoChar*, size_t) = ::strncmp;
-	m_collider->m_flags &= ~ColliderRecord::c_flagBit16;
-	m_collider->m_flags &= ~ColliderRecord::c_flagBit17;
+	m_collider->m_flags &= ~ColliderRecord::c_flagNonSolid;
+	m_collider->m_flags &= ~ColliderRecord::c_flagProjectilePassThrough;
 	m_entity->SetModelDistance(0, 640000.0f);
 
 	LegoU32 i = 0;

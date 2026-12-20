@@ -700,7 +700,7 @@ LegoBool32 GolAnimatedEntity::SamplePartRotation(
 
 // FUNCTION: GOLDP 0x100241a0
 // FUNCTION: LEGORACERS 0x0040e480
-GolSceneNode* GolAnimatedEntity::GetSceneNode(LegoU32 p_arg1)
+GolSceneNode* GolAnimatedEntity::GetSceneNode(LegoU32 p_index)
 {
-	return m_nodes[p_arg1];
+	return m_nodes[p_index];
 }

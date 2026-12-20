@@ -88,11 +88,11 @@ void GdbVertexArray::DiscardNormals()
 
 // FUNCTION: GOLDP 0x10015860 FOLDED
 // FUNCTION: LEGORACERS 0x00415f60
-void GdbVertexArray::GetPosition(LegoU32 p_index, GolVec3* p_arg2) const
+void GdbVertexArray::GetPosition(LegoU32 p_index, GolVec3* p_dest) const
 {
-	p_arg2->m_x = m_positions[p_index].m_x;
-	p_arg2->m_y = m_positions[p_index].m_y;
-	p_arg2->m_z = m_positions[p_index].m_z;
+	p_dest->m_x = m_positions[p_index].m_x;
+	p_dest->m_y = m_positions[p_index].m_y;
+	p_dest->m_z = m_positions[p_index].m_z;
 }
 
 // FUNCTION: GOLDP 0x1002bfd0
@@ -105,11 +105,11 @@ void GdbVertexArray::GetTextureCoordinate(undefined4, GolVec2* p_dest) const
 
 // FUNCTION: GOLDP 0x10006230 FOLDED
 // FUNCTION: LEGORACERS 0x00415fb0
-void GdbVertexArray::GetNormal(LegoU32 p_index, GolVec3* p_arg2) const
+void GdbVertexArray::GetNormal(LegoU32 p_index, GolVec3* p_dest) const
 {
-	p_arg2->m_x = 0.0f;
-	p_arg2->m_y = 0.0f;
-	p_arg2->m_z = 0.0f;
+	p_dest->m_x = 0.0f;
+	p_dest->m_y = 0.0f;
+	p_dest->m_z = 0.0f;
 }
 
 // FUNCTION: GOLDP 0x1002bff0
@@ -124,11 +124,11 @@ void GdbVertexArray::GetColor(LegoU32 p_index, ColorRGBA* p_dest) const
 
 // FUNCTION: GOLDP 0x100158b0 FOLDED
 // FUNCTION: LEGORACERS 0x00415ff0
-void GdbVertexArray::SetPosition(LegoU32 p_index, const GolVec3& p_arg2)
+void GdbVertexArray::SetPosition(LegoU32 p_index, const GolVec3& p_position)
 {
-	m_positions[p_index].m_x = p_arg2.m_x;
-	m_positions[p_index].m_y = p_arg2.m_y;
-	m_positions[p_index].m_z = p_arg2.m_z;
+	m_positions[p_index].m_x = p_position.m_x;
+	m_positions[p_index].m_y = p_position.m_y;
+	m_positions[p_index].m_z = p_position.m_z;
 }
 
 // FUNCTION: GOLDP 0x1002c010 FOLDED

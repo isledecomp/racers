@@ -298,10 +298,10 @@ void GolModelBase::GetVertexArray(GdbVertexArray** p_dest) const
 }
 
 // FUNCTION: GOLDP 0x100277e0
-void GolModelBase::AddFlagsWithBounds(LegoU32 p_arg1, LegoBool32 p_arg2)
+void GolModelBase::AddFlagsWithBounds(LegoU32 p_dirtyFlags, LegoBool32 p_computeBounds)
 {
-	m_dirty |= p_arg1;
-	if (p_arg2) {
+	m_dirty |= p_dirtyFlags;
+	if (p_computeBounds) {
 		ComputeBounds(&m_center, &m_radius, m_scale);
 	}
 }
@@ -313,9 +313,9 @@ void GolModelBase::GetIndexArrayInto(GdbModelIndexArrayBase** p_dest) const
 }
 
 // FUNCTION: GOLDP 0x10027820
-void GolModelBase::AddFlags(LegoU32 p_arg1)
+void GolModelBase::AddFlags(LegoU32 p_dirtyFlags)
 {
-	m_dirty |= p_arg1;
+	m_dirty |= p_dirtyFlags;
 }
 
 // FUNCTION: GOLDP 0x10027830

@@ -23,16 +23,16 @@ GolModelMaterialTable::GolModelMaterialTable()
 
 // FUNCTION: GOLDP 0x10025df0 FOLDED
 // FUNCTION: LEGORACERS 0x004105d0 FOLDED
-void GolModelMaterialTable::Initialize(GolRenderDevice* p_renderer, undefined4 p_arg2)
+void GolModelMaterialTable::Initialize(GolRenderDevice* p_renderer, undefined4 p_count)
 {
 	if (m_renderer != NULL) {
 		Destroy();
 	}
 
 	m_renderer = p_renderer;
-	m_count = p_arg2;
+	m_count = p_count;
 
-	m_entries = new void*[p_arg2];
+	m_entries = new void*[p_count];
 	if (m_entries == NULL) {
 		GOL_FATALERROR(c_golErrorOutOfMemory);
 	}

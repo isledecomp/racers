@@ -37,7 +37,7 @@ extern const LegoFloat g_fltMax0x100576e4 = FLT_MAX;
 // GLOBAL: GOLDP 0x100576e8
 extern const LegoFloat g_fltMax0x100576e8 = FLT_MAX;
 
-void SetLoadTexturesImmediately(undefined4 p_arg);
+void SetLoadTexturesImmediately(undefined4 p_immediate);
 
 // FUNCTION: GOLDP 0x1002c030
 GolWorldDatabase::GolWorldDatabase()
@@ -101,14 +101,19 @@ GolWorldDatabase::~GolWorldDatabase()
 }
 
 // FUNCTION: GOLDP 0x1002c240
-void GolWorldDatabase::Load(GolRenderDevice* p_arg1, const LegoChar* p_name, LegoBool32 p_binary, LegoFloat p_arg4)
+void GolWorldDatabase::Load(
+	GolRenderDevice* p_renderer,
+	const LegoChar* p_name,
+	LegoBool32 p_binary,
+	LegoFloat p_worldScale
+)
 {
 	if (m_renderer) {
 		Destroy();
 	}
 
-	m_renderer = p_arg1;
-	m_worldScale = p_arg4;
+	m_renderer = p_renderer;
+	m_worldScale = p_worldScale;
 
 	GolFileParser* parser;
 	if (p_binary) {

@@ -301,17 +301,17 @@ LegoFloat GolModelEntity::GetTextureScrollV() const
 }
 
 // FUNCTION: LEGORACERS 0x00411680
-void GolModelEntity::SetTextureScrollU(LegoFloat p_arg)
+void GolModelEntity::SetTextureScrollU(LegoFloat p_textureScrollU)
 {
 	m_flags |= c_flagBit3;
-	m_textureScrollU = static_cast<LegoU16>(p_arg * 65536.0f);
+	m_textureScrollU = static_cast<LegoU16>(p_textureScrollU * 65536.0f);
 }
 
 // FUNCTION: LEGORACERS 0x004116b0
-void GolModelEntity::SetTextureScrollV(LegoFloat p_arg)
+void GolModelEntity::SetTextureScrollV(LegoFloat p_textureScrollV)
 {
 	m_flags |= c_flagBit3;
-	m_textureScrollV = static_cast<LegoU16>(p_arg * 65536.0f);
+	m_textureScrollV = static_cast<LegoU16>(p_textureScrollV * 65536.0f);
 }
 
 // FUNCTION: LEGORACERS 0x004116e0
@@ -328,18 +328,18 @@ LegoFloat GolModelEntity::GetTextureScrollSpeedV() const
 
 // FUNCTION: GOLDP 0x10028110
 // FUNCTION: LEGORACERS 0x00411700
-void GolModelEntity::SetTextureScrollSpeedU(LegoFloat p_arg)
+void GolModelEntity::SetTextureScrollSpeedU(LegoFloat p_textureScrollSpeedU)
 {
 	m_flags |= c_flagBit3;
-	m_textureScrollSpeedU = static_cast<LegoS32>(p_arg * 65.536f);
+	m_textureScrollSpeedU = static_cast<LegoS32>(p_textureScrollSpeedU * 65.536f);
 }
 
 // FUNCTION: GOLDP 0x10028140
 // FUNCTION: LEGORACERS 0x00411730
-void GolModelEntity::SetTextureScrollSpeedV(LegoFloat p_arg)
+void GolModelEntity::SetTextureScrollSpeedV(LegoFloat p_textureScrollSpeedV)
 {
 	m_flags |= c_flagBit3;
-	m_textureScrollSpeedV = static_cast<LegoS32>(p_arg * 65.536f);
+	m_textureScrollSpeedV = static_cast<LegoS32>(p_textureScrollSpeedV * 65.536f);
 }
 
 // FUNCTION: GOLDP 0x10028170

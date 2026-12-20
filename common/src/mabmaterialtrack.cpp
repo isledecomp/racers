@@ -23,16 +23,21 @@ MabMaterialTrack::MabMaterialTrack()
 
 // FUNCTION: GOLDP 0x10025d40
 // FUNCTION: LEGORACERS 0x00410370
-void MabMaterialTrack::Configure(undefined2 p_arg1, undefined2 p_arg2, undefined2 p_arg3, LegoS32 p_arg4)
+void MabMaterialTrack::Configure(
+	undefined2 p_firstFrame,
+	undefined2 p_frameCount,
+	undefined2 p_durationFrames,
+	LegoS32 p_frameRate
+)
 {
 	if (m_flags & c_flagConfigured) {
 		Reset();
 	}
 
-	LegoFloat framesPerMs = static_cast<LegoFloat>(p_arg4) / 1000.0f;
-	m_firstFrame = p_arg1;
-	m_frameCount = p_arg2;
-	m_durationFrames = p_arg3;
+	LegoFloat framesPerMs = static_cast<LegoFloat>(p_frameRate) / 1000.0f;
+	m_firstFrame = p_firstFrame;
+	m_frameCount = p_frameCount;
+	m_durationFrames = p_durationFrames;
 	m_frameCursor = 0.0f;
 	m_framesPerMs = framesPerMs;
 	m_flags = c_flagConfigured;
@@ -68,11 +73,11 @@ void MabMaterialTrack::Reset()
 
 // FUNCTION: GOLDP 0x10025da0
 // FUNCTION: LEGORACERS 0x00410430
-void MabMaterialTrack::Assign(MaterialTable* p_arg1, LegoU32 p_arg2, LegoBool32 p_arg3)
+void MabMaterialTrack::Assign(MaterialTable* p_materialTable, LegoU32 p_materialIndex, LegoBool32 p_looping)
 {
-	m_materialTable = p_arg1;
-	m_materialIndex = p_arg2;
-	if (p_arg3) {
+	m_materialTable = p_materialTable;
+	m_materialIndex = p_materialIndex;
+	if (p_looping) {
 		m_flags |= c_flagLooping;
 	}
 	else {

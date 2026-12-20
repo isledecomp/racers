@@ -331,7 +331,7 @@ void GolMaterialLibrary::CreateMaterials()
 // FUNCTION: GOLDP 0x10026a00
 void GolMaterialLibrary::InitializeFromSource(
 	GolRenderDevice* p_renderer,
-	GolMaterialSource* p_arg2,
+	GolMaterialSource* p_materialSource,
 	LegoU32 p_capacity
 )
 {
@@ -341,7 +341,7 @@ void GolMaterialLibrary::InitializeFromSource(
 
 	m_renderer = p_renderer;
 	p_renderer->AddMaterialList(this);
-	m_materialSource = p_arg2;
+	m_materialSource = p_materialSource;
 	m_itemCount = p_capacity;
 	GolNameTable::Allocate(p_capacity);
 	AllocateItems();
